@@ -50,11 +50,14 @@ validate_body() {
   local sha=$1
 
   # Every commit this gate sees is newly selected work (a PR range or a
-  # pushed range), so each one carries the attribution body line that the
-  # contribution rules require. History before the attribution audit is
-  # exempt and is never fed to this gate: ranges always start at the
-  # boundary of the change under review.
-  if ! git log -1 --format=%B "$sha" | grep -q '^AI-assisted:'; then
+  # pushed range), so each human-authored one carries the attribution body
+  # line the contribution rules require. Dependabot bumps are
+  # machine-generated upstream metadata and cannot carry it; they are
+  # exempt by exact author name, not a bot wildcard, so any new automation
+  # gets a conscious decision here (CONTRIBUTING section 4.5). History
+  # before the attribution audit is exempt and never reaches this gate:
+  # ranges always start at the boundary of the change under review.
+  if [ "$(git log -1 --format=%an "$sha")" != "dependabot[bot]" ] && ! git log -1 --format=%B "$sha" | grep -q '^AI-assisted:'; then
     echo "missing AI-assisted: body line"
     return 1
   fi
@@ -188,6 +191,18 @@ run_range_self_test() {
       exit 1
     fi
     printf 'missing-body self-test passed\n'
+
+    local bump_base
+    bump_base=$(git rev-parse HEAD)
+    printf 'dependabot bump\n' > file.txt
+    git add file.txt
+    git commit -q --author="dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>" -m 'ci(deps): bump actions/upload-artifact from 7.0.1 to 7.0.2'
+    if bash "$checker" "$bump_base" HEAD >/dev/null 2>&1; then
+      printf 'dependabot-exemption self-test passed\n'
+    else
+      printf 'dependabot-exemption self-test rejected a machine bump\n' >&2
+      exit 1
+    fi
   )
   local status=$?
   rm -rf "$temp"

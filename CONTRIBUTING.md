@@ -26,7 +26,7 @@ All green before merge. `ci.yml` is the authority for command text, versions and
 | `node .github/scripts/check-doc-refs.mjs` | `lint` | a section pointer that no longer resolves, or a required check in §2.1 that drifted from `ci.yml` |
 | `node .github/scripts/check-source-hygiene.mjs` | `lint` | a plan marker or a control byte on a source or CI surface (section 3.4) |
 | `bash .github/scripts/check-commit-messages.sh --self-test` | `lint` | a checker regression in subject parsing or rejection behavior |
-| `bash .github/scripts/check-commit-messages.sh` | `lint` | missing scope, invalid type/scope, oversized subject, merge subject, a commit without its `AI-assisted:` body line, or an empty selected commit range |
+| `bash .github/scripts/check-commit-messages.sh` | `lint` | missing scope, invalid type/scope, oversized subject, merge subject, a commit without its `AI-assisted:` body line (dependabot excepted, §4.5), or an empty selected commit range |
 | `quint` parse/typecheck/run + anti-vacuity mutation | `lint` | a formal model that stops compiling, an invariant that fails, or one that would still hold without its guard |
 | gate 1 · `moon check --deny-warn --target all` | `stable` | stale doc tests, deprecated syntax, unused code |
 | gate 2 · `moon build --target all` | `stable` | targets `check` alone never compiles |
@@ -313,7 +313,7 @@ Before adding anything, check whether `moonbitlang/core` or the MoonBit standard
 - **Review is not optional.** The committer has read and understood every line before commit — AI assistance reduces no warranty in CLA §5, and the committer carries all of them.
 - AI does not introduce a dependency, a license claim, a third-party attribution, or a `THIRD_PARTY_NOTICES.md` row. Those are human decisions under §4.3.
 - AI does not author evidence. Every claim carries a source a reader can check; AI-drafted prose is not evidence, and a change to how the system is designed carries the reasoning that produced it in the pull request.
-- Commit messages carry `AI-assisted: <scope>` so the generated range stays auditable from history.
+- Commit messages carry `AI-assisted: <scope>` so the generated range stays auditable from history. Machine-authored dependency bumps are exempt: a commit whose author is exactly `dependabot[bot]` carries upstream release metadata, not human attribution, and must stay mergeable without a human rewriting it.
 
 ### 4.6 What will be rejected outright
 
