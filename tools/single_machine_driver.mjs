@@ -59,24 +59,35 @@ function frameWith(op, body) {
 }
 function frame(op) { return frameWith(op, Buffer.alloc(2)); }
 
-function sendOne(buf) {
+function runSeq(seq) {
   return new Promise((resolve, reject) => {
-    const c = net.connect(port, host, () => c.write(buf));
-    let data = '';
-    c.on('data', (d) => (data += d.toString()));
-    c.on('end', () => resolve(data));
+    const c = net.connect(port, host);
+    let idx = 0;
+    let buf = '';
+    let ok = true;
+    c.on('connect', () => c.write(seq[0][0]));
+    c.on('data', (d) => {
+      buf += d.toString();
+      while (true) {
+        const j = buf.indexOf('\n');
+        if (j < 0) break;
+        const line = buf.slice(0, j + 1);
+        buf = buf.slice(j + 1);
+        const want = seq[idx][1];
+        const pass = line === want;
+        if (!pass) ok = false;
+        console.log((pass ? 'PASS ' : 'FAIL ') + seq[idx][0][4].toString(16) + ' got ' + JSON.stringify(line));
+        idx += 1;
+        if (idx < seq.length) c.write(seq[idx][0]);
+        else { c.end(); resolve(ok); return; }
+      }
+    });
     c.on('error', reject);
     setTimeout(() => reject(new Error('timeout')), 5000);
   });
 }
 
 const seq = [[frameWith(0x01, connectBody()), 'CONNECT-OK\n'], [frameWith(0x03, pubBody()), 'PUB-OK\n'], [frameWith(0x0b, pullBody()), 'MSG\n'], [frameWith(0x05, ackBody()), 'ACK-OK\n'], [frameWith(0x0b, pullBody()), 'EMPTY\n']];
-let ok = true;
-for (const [buf, want] of seq) {
-  const got = await sendOne(buf);
-  const pass = got === want;
-  if (!pass) ok = false;
-  console.log((pass ? 'PASS ' : 'FAIL ') + buf[4].toString(16) + ' got ' + JSON.stringify(got));
-}
-console.log(ok ? 'single-machine driver: sequence PASS' : 'single-machine driver: sequence FAIL');
+const ok = await runSeq(seq);
+console.log(ok ? 'single-machine driver: one-connection sequence PASS' : 'single-machine driver: one-connection sequence FAIL');
 process.exit(ok ? 0 : 1);

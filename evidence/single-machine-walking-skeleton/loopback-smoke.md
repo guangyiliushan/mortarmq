@@ -34,3 +34,6 @@ The brokerlet now decodes PULL through protocol.parse_pull (5-tag table). The dr
 
 ## After wiring the real ACK decoder
 The brokerlet now decodes ACK through protocol.parse_ack (6-tag table incl. A(D) one item) and answers ACK-BAD for invalid. The driver sends the real ACK body. CONNECT, PUB, PULL, ACK now all parse their full meta field tables; the full sequence still PASSes.
+
+## After the per-connection session loop
+One TCP connection now carries multiple frames: driver runs CONNECT → PUB → PULL → ACK → PULL on one connection and all five replies PASS (one-connection sequence). A fresh connection that sends PUB before CONNECT gets AUTH-REQUIRED and changes no state. `has_connected` only means a CONNECT field body parsed; it is not credential auth.

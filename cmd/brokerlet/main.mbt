@@ -1,7 +1,7 @@
 ///|
 /// In-memory placeholder state for the single-machine walking skeleton,
 /// plus a tiny file nudge for the restart case. It is not a store, ledger,
-/// protocol field decoder, auth or metrics.
+/// auth or metrics.
 struct LoopState {
   mut visible_tail : UInt64
   mut acked : UInt64
@@ -19,69 +19,72 @@ async fn read_flag(path : String) -> Bool {
 }
 
 ///|
-async fn serve_one(tcp : @socket.Tcp, state : LoopState) -> Unit {
-  let head = @io.Reader::read_exactly(tcp, 10) catch { _ => b"" }
-  if head.length() < 10 {
-    tcp.close()
-    return
-  }
-  let n = (head[0].to_uint() << 24) + (head[1].to_uint() << 16) + (head[2].to_uint() << 8) + head[3].to_uint()
-  if n < 8U || n > 16777216U {
-    @io.Writer::write(tcp, "BAD-FRAME\n") catch { _ => () }
-    tcp.close()
-    return
-  }
-  let rest = @io.Reader::read_exactly(tcp, n.reinterpret_as_int() - 6) catch { _ => b"" }
-  let full = Bytes::makei(10 + rest.length(), i => if i < 10 { head[i] } else { rest[i - 10] })
-  let mut connect_ok = true
-  if head[4] == b'\x01' {
-    connect_ok = match @protocol.decode_frame(full[:]) {
-      @protocol.Full(v) => match @protocol.parse_connect(v.body) {
-        @protocol.Connect(_) => true
+/// One loopback connection may carry several frames now: after each reply the
+/// same socket is read again for the next 10-byte header.
+async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
+  let mut has_connected = false
+  while true {
+    let head = @io.Reader::read_exactly(tcp, 10) catch { _ => b"" }
+    if head.length() < 10 { break }
+    let n = (head[0].to_uint() << 24) + (head[1].to_uint() << 16) + (head[2].to_uint() << 8) + head[3].to_uint()
+    if n < 8U || n > 16777216U {
+      @io.Writer::write(tcp, "BAD-FRAME\n") catch { _ => () }
+      break
+    }
+    let rest = @io.Reader::read_exactly(tcp, n.reinterpret_as_int() - 6) catch { _ => b"" }
+    let full = Bytes::makei(10 + rest.length(), i => if i < 10 { head[i] } else { rest[i - 10] })
+    let mut connect_ok = true
+    if head[4] == b'\x01' {
+      connect_ok = match @protocol.decode_frame(full[:]) {
+        @protocol.Full(v) => match @protocol.parse_connect(v.body) {
+          @protocol.Connect(_) => true
+          _ => false
+        }
         _ => false
       }
-      _ => false
     }
-  }
-  let mut pub_ok = true
-  if head[4] == b'\x03' {
-    pub_ok = match @protocol.decode_frame(full[:]) {
-      @protocol.Full(v) => match @protocol.parse_pub(v.body) {
-        @protocol.Pub(_) => true
+    let mut pub_ok = true
+    if head[4] == b'\x03' {
+      pub_ok = match @protocol.decode_frame(full[:]) {
+        @protocol.Full(v) => match @protocol.parse_pub(v.body) {
+          @protocol.Pub(_) => true
+          _ => false
+        }
         _ => false
       }
-      _ => false
     }
-  }
-  let mut pull_ok = true
-  if head[4] == b'\x0B' {
-    pull_ok = match @protocol.decode_frame(full[:]) {
-      @protocol.Full(v) => match @protocol.parse_pull(v.body) {
-        @protocol.Pull(_) => true
+    let mut pull_ok = true
+    if head[4] == b'\x0B' {
+      pull_ok = match @protocol.decode_frame(full[:]) {
+        @protocol.Full(v) => match @protocol.parse_pull(v.body) {
+          @protocol.Pull(_) => true
+          _ => false
+        }
         _ => false
       }
-      _ => false
     }
-  }
-  let mut ack_ok = true
-  if head[4] == b'\x05' {
-    ack_ok = match @protocol.decode_frame(full[:]) {
-      @protocol.Full(v) => match @protocol.parse_ack(v.body) {
-        @protocol.Ack(_) => true
+    let mut ack_ok = true
+    if head[4] == b'\x05' {
+      ack_ok = match @protocol.decode_frame(full[:]) {
+        @protocol.Full(v) => match @protocol.parse_ack(v.body) {
+          @protocol.Ack(_) => true
+          _ => false
+        }
         _ => false
       }
-      _ => false
     }
+    if head[4] == b'\x01' && connect_ok { has_connected = true }
+    if head[4] == b'\x03' && pub_ok && has_connected {
+      state.visible_tail = state.visible_tail + 1UL
+      @fs.write_file(state.visible_path, "1", sync=Full)
+    } else if head[4] == b'\x05' && ack_ok && has_connected {
+      state.acked = state.acked + 1UL
+      @fs.write_file(state.acked_path, "1", sync=Full)
+    }
+    let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
+    @io.Writer::write(tcp, reply) catch { _ => () }
+    if head[4] == b'\x01' && !connect_ok { break }
   }
-  if head[4] == b'\x03' && pub_ok {
-    state.visible_tail = state.visible_tail + 1UL
-    @fs.write_file(state.visible_path, "1", sync=Full)
-  } else if head[4] == b'\x05' && ack_ok {
-    state.acked = state.acked + 1UL
-    @fs.write_file(state.acked_path, "1", sync=Full)
-  }
-  let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
-  @io.Writer::write(tcp, reply) catch { _ => () }
   tcp.close()
 }
 
@@ -100,7 +103,7 @@ fn main {
     println("brokerlet listening on " + addr)
     while true {
       let (tcp, _) = server.accept()
-      serve_one(tcp, state)
+      serve_session(tcp, state)
     }
   })
 }
