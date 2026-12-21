@@ -19,6 +19,7 @@ test "PUB fields decode from the meta table" {
       assert_eq(r.sequence, 1U)
       assert_eq(r.key.length(), 2)
       assert_eq(r.header_count, 0U)
+      assert_eq(r.value.length(), 0)
     }
     _ => fail("expected Pub")
   }

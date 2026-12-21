@@ -151,6 +151,7 @@ pub(all) struct PubRequest {
   key : BytesView
   header_count : UInt32
   headers_raw : BytesView
+  value : BytesView
 }
 
 pub enum PubResult {

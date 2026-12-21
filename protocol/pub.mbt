@@ -13,6 +13,7 @@ pub(all) struct PubRequest {
   key : BytesView
   header_count : UInt
   headers_raw : BytesView
+  value : BytesView
 }
 
 ///|
@@ -35,7 +36,6 @@ pub fn parse_pub(body : BytesView) -> PubResult {
     Body(m, v) => (m, v)
     BodyInvalid(_) => return PubInvalid(Body)
   }
-  ignore(value)
   let fs = match parse_meta(meta) {
     Meta(f) => f
     MetaInvalid(_) => return PubInvalid(Meta)
@@ -79,5 +79,6 @@ pub fn parse_pub(body : BytesView) -> PubResult {
     key: key[4:],
     header_count: hcount,
     headers_raw: hs,
+    value,
   })
 }
