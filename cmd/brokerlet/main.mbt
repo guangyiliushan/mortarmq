@@ -1,8 +1,14 @@
 ///|
-/// Minimal single-machine brokerlet listener skeleton. It reads the v1
-/// 10-byte header, checks the length bound and the op byte, and answers a
-/// fixed string for PING and CONNECT only. No auth, no Store, no other op.
-async fn serve_one(tcp : @socket.Tcp) -> Unit {
+/// In-memory placeholder state for the single-machine walking skeleton.
+/// It proves an op-shaped sequence can run over the listener; it is not a
+/// store, not a ledger and gives no durability or visibility guarantee.
+struct LoopState {
+  mut visible_tail : UInt64
+  mut acked : UInt64
+}
+
+///|
+async fn serve_one(tcp : @socket.Tcp, state : LoopState) -> Unit {
   let head = @io.Reader::read_exactly(tcp, 10) catch { _ => b"" }
   if head.length() < 10 {
     tcp.close()
@@ -16,7 +22,7 @@ async fn serve_one(tcp : @socket.Tcp) -> Unit {
   }
   let rest = @io.Reader::read_exactly(tcp, n.reinterpret_as_int() - 6) catch { _ => b"" }
   ignore(rest)
-  let reply = if head[4] == b'\x07' { "PING-OK\n" } else if head[4] == b'\x01' { "CONNECT-OK\n" } else { "BAD-FRAME\n" }
+  let reply = if head[4] == b'\x01' { "CONNECT-OK\n" } else if head[4] == b'\x03' { state.visible_tail = state.visible_tail + 1UL; "PUB-OK\n" } else if head[4] == b'\x0B' { if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x05' { state.acked = state.acked + 1UL; "ACK-OK\n" } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
   @io.Writer::write(tcp, reply) catch { _ => () }
   tcp.close()
 }
@@ -27,10 +33,11 @@ fn main {
     let args = @env.args()
     let addr = if args.length() > 1 { args[1] } else { "127.0.0.1:18080" }
     let server = @socket.TcpServer(@socket.Addr::parse(addr))
+    let state = LoopState::{ visible_tail: 0UL, acked: 0UL }
     println("brokerlet listening on " + addr)
     while true {
       let (tcp, _) = server.accept()
-      serve_one(tcp)
+      serve_one(tcp, state)
     }
   })
 }

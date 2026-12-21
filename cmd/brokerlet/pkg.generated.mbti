@@ -6,6 +6,7 @@ package "mortarmq/mainline/cmd/brokerlet"
 // Errors
 
 // Types and methods
+type LoopState
 
 // Type aliases
 
