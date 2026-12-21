@@ -29,6 +29,15 @@ function connectBody() {
   ]);
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }
+function pubBody() {
+  const p = Buffer.concat([u64(5), Buffer.from('0123456789abcdef'), u16(0)]);
+  const w = Buffer.concat([u64(9), u16(1), u64(1)]);
+  const key = Buffer.concat([u32(2), Buffer.from('k1')]);
+  const hs = Buffer.from([0]);
+  const meta = Buffer.concat([fld(1, p), fld(3, w), fld(5, key), fld(7, hs)]);
+  return Buffer.concat([uv(meta.length), meta, uv(1), Buffer.from('v')]);
+}
+
 function frameWith(op, body) {
   const b = Buffer.alloc(10 + body.length);
   b.writeUInt32BE(6 + body.length, 0); b[4] = op; b[5] = 0; b.writeUInt32BE(1, 6); body.copy(b, 10);
@@ -47,7 +56,7 @@ function sendOne(buf) {
   });
 }
 
-const seq = [[frameWith(0x01, connectBody()), 'CONNECT-OK\n'], [frame(0x03), 'PUB-OK\n'], [frame(0x0b), 'MSG\n'], [frame(0x05), 'ACK-OK\n'], [frame(0x0b), 'EMPTY\n']];
+const seq = [[frameWith(0x01, connectBody()), 'CONNECT-OK\n'], [frameWith(0x03, pubBody()), 'PUB-OK\n'], [frame(0x0b), 'MSG\n'], [frame(0x05), 'ACK-OK\n'], [frame(0x0b), 'EMPTY\n']];
 let ok = true;
 for (const [buf, want] of seq) {
   const got = await sendOne(buf);

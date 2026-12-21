@@ -43,14 +43,24 @@ async fn serve_one(tcp : @socket.Tcp, state : LoopState) -> Unit {
       _ => false
     }
   }
+  let mut pub_ok = true
   if head[4] == b'\x03' {
+    pub_ok = match @protocol.decode_frame(full[:]) {
+      @protocol.Full(v) => match @protocol.parse_pub(v.body) {
+        @protocol.Pub(_) => true
+        _ => false
+      }
+      _ => false
+    }
+  }
+  if head[4] == b'\x03' && pub_ok {
     state.visible_tail = state.visible_tail + 1UL
     @fs.write_file(state.visible_path, "1", sync=Full)
   } else if head[4] == b'\x05' {
     state.acked = state.acked + 1UL
     @fs.write_file(state.acked_path, "1", sync=Full)
   }
-  let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if head[4] == b'\x03' { "PUB-OK\n" } else if head[4] == b'\x0B' { if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x05' { "ACK-OK\n" } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
+  let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x05' { "ACK-OK\n" } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
   @io.Writer::write(tcp, reply) catch { _ => () }
   tcp.close()
 }

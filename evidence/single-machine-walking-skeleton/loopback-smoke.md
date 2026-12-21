@@ -25,3 +25,6 @@ The external loopback driver is tools/single_machine_driver.mjs (node tools/sing
 
 ## After wiring the real CONNECT decoder
 The brokerlet now decodes CONNECT through protocol.decode_frame + protocol.parse_connect (10-field meta table). The driver sends a real CONNECT body and still gets CONNECT-OK; the old 2-byte op-shaped CONNECT gets CONNECT-BAD. The other ops (PUB/PULL/ACK) remain op-shaped and do not decode fields.
+
+## After wiring the real PUB decoder
+The brokerlet now decodes PUB through protocol.parse_pub (P/W/key/headers). `tools/single_machine_driver.mjs` sends the real 4-tag PUB body and still gets PUB-OK; the full CONNECT→PUB→PULL→MSG→ACK→EMPTY sequence PASSes. PULL and ACK remain op-shaped.
