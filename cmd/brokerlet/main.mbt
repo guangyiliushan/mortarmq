@@ -37,7 +37,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x01' {
       connect_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_connect(v.body) {
-          @protocol.Connect(_) => true
+          @protocol.Connect(r) => r.token.length() == 3 && r.token[0] == b't' && r.token[1] == b'o' && r.token[2] == b'k'
           _ => false
         }
         _ => false

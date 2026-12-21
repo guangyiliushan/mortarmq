@@ -37,3 +37,6 @@ The brokerlet now decodes ACK through protocol.parse_ack (6-tag table incl. A(D)
 
 ## After the per-connection session loop
 One TCP connection now carries multiple frames: driver runs CONNECT → PUB → PULL → ACK → PULL on one connection and all five replies PASS (one-connection sequence). A fresh connection that sends PUB before CONNECT gets AUTH-REQUIRED and changes no state. `has_connected` only means a CONNECT field body parsed; it is not credential auth.
+
+## After the minimal token check
+CONNECT now requires the parsed token bytes to be exactly "tok" (tenant/namespace are not checked). Valid driver still PASSes; a CONNECT with token "bad" gets CONNECT-BAD. This is a literal token check, not the token-file/ACL authorization of the design.
