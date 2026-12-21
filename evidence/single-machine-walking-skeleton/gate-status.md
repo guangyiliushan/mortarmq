@@ -18,7 +18,7 @@ Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
 - [x] two independent empty directories: e2-a and e2-b both 5/5 PASS (partial loop only)
 - [x] DECLARE TOPIC_CREATE + SUB parse wired (DECLARE-OK / SUB-OK), credit_count/bytes fields parsed (no credit enforcement, no real authorization)
 - [ ] same event id key/value byte-identical comparison
-- [ ] CLAIM before send; ACK after group-state commit (no group ledger exists)
+- [x] claim marker claim.txt written on the MSG-producing PULL path before reply (no group ledger); ACK-after-group-commit still missing
 - [ ] durable Store, record, sequence, message_id, visibility guarantee
 - [ ] kill/restart reconciliation of on-disk records
 - [ ] auth failure zero disk side effect under the real token-file ACL

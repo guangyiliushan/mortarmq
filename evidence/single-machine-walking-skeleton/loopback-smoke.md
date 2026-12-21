@@ -52,3 +52,6 @@ The driver now sends DECLARE action1 TOPIC_CREATE after CONNECT on the same conn
 
 ## After wiring the SUB decoder
 The driver now sends SUB op 0x04 after DECLARE (topic5, incarnation16, partition FFFF, group g1, member1, mode0/life0/start0, credit_count256 credit_bytes2097152) and gets SUB-OK; sequence is 7/7 PASS. The dual-window numbers are parsed but no credit enforcement exists.
+
+## After the claim marker
+A MSG-producing PULL (visible_tail>acked) now writes claim.txt=claim_count (observed 1) before the MSG reply; this stands for claim-before-send. There is no group ledger or real ACK commit ordering yet.
