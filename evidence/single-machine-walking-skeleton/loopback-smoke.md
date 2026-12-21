@@ -19,3 +19,6 @@ This is NOT the gate: no body-field decoding, no auth, no durable Store, no metr
 
 ## After the file-backed visible/acked flag
 With the state dir arg: first run CONNECT->PUB->PULL gives MSG, ACK->ACK-OK, PULL->EMPTY; both flag files written (visible.txt=1, acked.txt=1). Stop the process, start it again with the same dir: PULL -> EMPTY. This is a tiny file flag, NOT a durable Store: no record, no ledger, no seq, no message id, no crash safety promise.
+
+## External driver
+The external loopback driver is tools/single_machine_driver.mjs (node tools/single_machine_driver.mjs 127.0.0.1:18080). It printed PASS for 01 CONNECT-OK -> 03 PUB-OK -> 0B MSG -> 05 ACK-OK -> 0B EMPTY and exit 0 against a fresh state dir. The driver only builds the op-shaped 12-byte frames; it does not encode the real body fields.
