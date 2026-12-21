@@ -53,3 +53,10 @@ interface, state write ownership, and success time point for this gate.
 6. Red controls from the gate list.
 
 Status of each: NOT STARTED.
+
+## Ordering witness model (not an exit-gate run)
+
+`witness-traces.json` + `tools/single_machine_witness.mjs` encode the required order:
+CONNECT -> AUTH -> PUB -> STORE_COMMIT -> STORE_APPLY -> PUB_OK -> PULL -> CLAIM -> MSG -> ACK -> GROUP_COMMIT -> ACK_OK -> KILL_RESTART -> REPULL_EMPTY.
+The good trace passes; early_pub_ok, ack_before_group_commit and send_before_claim are rejected.
+This is a model only: no live loopback driver exists yet.
