@@ -1,6 +1,6 @@
 # delivery/timers.mbt — revalidation card
 
-- Status: REFERENCE (unverified candidate; no verdict yet)
+- Status: PORT (candidate; see result below)
 - Old source: `archive/legacy-2026-12-18/delivery/timers.mbt`
 - Old source sha256: `fd5d45f6a7ad866bbde9697774ae3e2f97d47c83cd9417917c2480aba98858d1`
 - Old tests: `delivery/timers_test.mbt`, `delivery/timers_props_test.mbt`, `delivery/timers_props_daily_test.mbt`
@@ -17,4 +17,4 @@
 
 ## Verdict
 
-PENDING — write PORT / REFERENCE / DROP only after the evidence above is attached.
+PORT — candidate delivery/timers.mbt passes its virtual-clock and rebuild tests. See [delivery-timers-result.md](delivery-timers-result.md).

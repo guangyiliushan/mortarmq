@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mortarmq/mainline/delivery"
+
+// Values
+pub fn entry_is_current(TimerEntry, UInt64) -> Bool
+
+// Errors
+
+// Types and methods
+pub(all) struct TimerEntry {
+  due_ms : UInt64
+  task_id : UInt64
+  generation : UInt64
+}
+
+pub struct TimerHeap {
+  // private fields
+}
+pub fn TimerHeap::cancel(Self, UInt64, UInt64) -> Bool
+pub fn TimerHeap::due(Self, UInt64) -> Array[TimerEntry]
+pub fn TimerHeap::new() -> Self
+pub fn TimerHeap::next_due_ms(Self) -> UInt64?
+pub fn TimerHeap::pending_count(Self) -> Int32
+pub fn TimerHeap::rebuild(Array[TimerEntry]) -> Self
+pub fn TimerHeap::schedule(Self, UInt64, UInt64, UInt64) -> Unit
+
+// Type aliases
+
+// Traits
