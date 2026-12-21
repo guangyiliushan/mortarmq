@@ -31,3 +31,6 @@ The brokerlet now decodes PUB through protocol.parse_pub (P/W/key/headers). `too
 
 ## After wiring the real PULL decoder
 The brokerlet now decodes PULL through protocol.parse_pull (5-tag table). The driver sends the real PULL body (subscription=1, G 48 bytes, max_count=1, max_bytes=1024, wait=0) and the full sequence still PASSes. ACK remains op-shaped.
+
+## After wiring the real ACK decoder
+The brokerlet now decodes ACK through protocol.parse_ack (6-tag table incl. A(D) one item) and answers ACK-BAD for invalid. The driver sends the real ACK body. CONNECT, PUB, PULL, ACK now all parse their full meta field tables; the full sequence still PASSes.

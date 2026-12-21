@@ -14,6 +14,8 @@ pub fn decode_uvar32(BytesView) -> UvarResult
 
 pub fn encode_uvar32(UInt32) -> Bytes
 
+pub fn parse_ack(BytesView) -> AckResult
+
 pub fn parse_body(BytesView) -> BodyResult
 
 pub fn parse_connect(BytesView) -> ConnectResult
@@ -27,6 +29,38 @@ pub fn parse_pull(BytesView) -> PullResult
 // Errors
 
 // Types and methods
+pub enum AckError {
+  Body
+  Meta
+  FieldShape
+  FieldValue
+}
+
+pub(all) struct AckItem {
+  seq : UInt32
+  delivery_id : UInt32
+}
+
+pub(all) struct AckRequest {
+  subscription : UInt32
+  topic : UInt32
+  incarnation : BytesView
+  partition : UInt32
+  group_instance : BytesView
+  member_id : UInt32
+  membership : UInt32
+  assignment : UInt32
+  ownership : UInt32
+  mode : UInt32
+  item_count : UInt32
+  flags : UInt32
+}
+
+pub enum AckResult {
+  Ack(AckRequest)
+  AckInvalid(AckError)
+}
+
 pub enum BodyError {
   BadUvar
   MetaTooLarge
