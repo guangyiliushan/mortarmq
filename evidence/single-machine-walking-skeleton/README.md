@@ -60,3 +60,7 @@ Status of each: NOT STARTED.
 CONNECT -> AUTH -> PUB -> STORE_COMMIT -> STORE_APPLY -> PUB_OK -> PULL -> CLAIM -> MSG -> ACK -> GROUP_COMMIT -> ACK_OK -> KILL_RESTART -> REPULL_EMPTY.
 The good trace passes; early_pub_ok, ack_before_group_commit and send_before_claim are rejected.
 This is a model only: no live loopback driver exists yet.
+
+## Loopback listener smoke (partial)
+
+A real loopback listener skeleton is wired in cmd/brokerlet (moonbitlang/async 0.22.11); one Node net.connect got the fixed banner. See loopback-smoke.md. This is NOT the gate: no protocol handler, no Store.

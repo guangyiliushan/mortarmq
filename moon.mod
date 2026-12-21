@@ -11,3 +11,7 @@ preferred_target = "native"
 repository = "https://github.com/guangyiliushan/mortarmq"
 
 description = "MortarMQ implementation root"
+
+import {
+  "moonbitlang/async@0.22.11",
+}
