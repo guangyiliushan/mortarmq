@@ -16,6 +16,8 @@ pub fn encode_uvar32(UInt32) -> Bytes
 
 pub fn parse_body(BytesView) -> BodyResult
 
+pub fn parse_connect(BytesView) -> ConnectResult
+
 pub fn parse_meta(BytesView) -> MetaResult
 
 // Errors
@@ -31,6 +33,31 @@ pub enum BodyError {
 pub enum BodyResult {
   Body(BytesView, BytesView)
   BodyInvalid(BodyError)
+}
+
+pub enum ConnectError {
+  Body
+  Meta
+  FieldShape
+  FieldValue
+}
+
+pub(all) struct ConnectRequest {
+  version : UInt32
+  requested : UInt32
+  required : UInt32
+  token : BytesView
+  tenant : BytesView
+  ns : BytesView
+  n : UInt32
+  c : UInt32
+  bytes : UInt32
+  control_bytes : UInt32
+}
+
+pub enum ConnectResult {
+  Connect(ConnectRequest)
+  ConnectInvalid(ConnectError)
 }
 
 pub enum FrameError {
