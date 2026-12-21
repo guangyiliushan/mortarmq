@@ -18,11 +18,11 @@ seed->trace determinism unit is claimed.
 
 - first run: moon check --deny-warn --target native exit 0;
   moon test --target native -> Total tests: 21, passed: 21, failed: 0 (4 new).
-- second pass from a detached clean worktree: to fill.
+- second pass from a detached clean worktree: exit 0 / 21-21-0.
 - boundary check: 0 problems.
 - positive: same seed twice identical trace (order/hit/digest); different
   seed differs; shorter fault gives shorter trace.
-- negative (must red): to fill.
+- negative (must red): ignore swap_tie -> Total tests: 21, passed: 20, failed: 1 (exit 2).
 
 ## Evidence
 
