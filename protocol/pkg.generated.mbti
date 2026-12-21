@@ -14,9 +14,23 @@ pub fn decode_uvar32(BytesView) -> UvarResult
 
 pub fn encode_uvar32(UInt32) -> Bytes
 
+pub fn parse_body(BytesView) -> BodyResult
+
 // Errors
 
 // Types and methods
+pub enum BodyError {
+  BadUvar
+  MetaTooLarge
+  ValueTooLarge
+  LengthMismatch
+}
+
+pub enum BodyResult {
+  Body(BytesView, BytesView)
+  BodyInvalid(BodyError)
+}
+
 pub enum FrameError {
   BadLength
   BadFlags
