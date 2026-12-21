@@ -1,6 +1,6 @@
 # harness/sim.mbt — revalidation card
 
-- Status: REFERENCE (unverified candidate; no verdict yet)
+- Status: PORT (candidate; see result below)
 - Old source: `archive/legacy-2026-12-18/harness/sim.mbt`
 - Old source sha256: `b6e926ad4af35a91ab8017bb110ba58659e46357956cda858d7f5252234a674e`
 - Old tests: `harness/sim_test.mbt`
@@ -17,4 +17,4 @@
 
 ## Verdict
 
-PENDING — write PORT / REFERENCE / DROP only after the evidence above is attached.
+PORT — candidate test/harness/sim.mbt passes its deterministic-seed tests. See [harness-sim-result.md](harness-sim-result.md).

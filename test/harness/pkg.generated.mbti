@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mortarmq/mainline/test/harness"
+
+// Values
+pub fn run(UInt64, UInt64, Bool) -> SimTrace
+
+pub fn schedule(UInt64) -> Array[SimEvent]
+
+// Errors
+
+// Types and methods
+pub(all) struct SimEvent {
+  due : UInt64
+  seq : UInt64
+  kind : Byte
+}
+
+pub(all) struct SimTrace {
+  order : Array[UInt64]
+  hit : UInt64
+  digest_before : UInt64
+  digest_after : UInt64
+}
+
+// Type aliases
+
+// Traits
