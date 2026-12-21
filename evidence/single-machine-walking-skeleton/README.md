@@ -43,8 +43,7 @@ interface, state write ownership, and success time point for this gate.
 
 ## First work items
 
-1. Six-operation contract subset needed by the loop: append / read_range /
-   stat / lease (write the subset and its effect/error mapping).
+1. [DONE] Six-operation contract subset needed by the loop: append / read_range / stat / lease — see ../../store_api/contract-subset.md.
 2. Minimal config and process entry for one brokerlet (business listener) plus
    one native Store, in one empty directory.
 3. External driver: CONNECT -> auth -> PUB -> PULL -> ACK on loopback; unique
