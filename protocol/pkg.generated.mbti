@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mortarmq/mainline/protocol"
+
+// Values
+pub const FIXED_HEADER : Int32 = 10
+
+pub const MAX_LENGTH : UInt32 = 16777216
+
+pub const MIN_LENGTH : UInt32 = 8
+
+pub fn decode_frame(BytesView) -> FrameResult
+
+// Errors
+
+// Types and methods
+pub enum FrameError {
+  BadLength
+  BadFlags
+  UnknownOp
+}
+
+pub enum FrameResult {
+  Need(Int32)
+  Full(FrameView)
+  Invalid(FrameError)
+}
+
+pub struct FrameView {
+  op : Byte
+  flags : Byte
+  request_id : UInt32
+  body : BytesView
+  frame_len : Int32
+}
+
+// Type aliases
+
+// Traits

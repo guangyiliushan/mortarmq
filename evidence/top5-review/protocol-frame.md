@@ -1,6 +1,6 @@
 # protocol/frame.mbt — revalidation card
 
-- Status: REFERENCE (unverified candidate; no verdict yet)
+- Status: PORT (candidate; see result below)
 - Old source: `archive/legacy-2026-12-18/protocol/frame.mbt`
 - Old source sha256: `2398abe9c7c8518b0b517b2954d709123bf78a4c5e0850f12e3514396625dc42`
 - Old tests: `protocol/frame_test.mbt`, `protocol/frame_props_test.mbt`, `protocol/frame_props_daily_test.mbt`, `protocol/frame_timeout_test.mbt`
@@ -17,4 +17,4 @@
 
 ## Verdict
 
-PENDING — write PORT / REFERENCE / DROP only after the evidence above is attached.
+PORT — candidate protocol/frame.mbt passes its boundary tests. See [protocol-frame-result.md](protocol-frame-result.md).
