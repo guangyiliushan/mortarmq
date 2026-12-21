@@ -33,3 +33,22 @@ Date: 2026-12-21. Repository: mortarmq/mortarmq. Branch: work/rebuild.
 ## Frozen inputs
 
 See [archive/README.md](../archive/README.md): original commit, snapshot tree, two baselines, toolchain, logs, seeds, revalidation entry.
+
+
+## Clean checkout check
+
+Detached worktree at this commit, with the archive directory moved out of the tree:
+
+- `moon check --deny-warn --target native` -> exit 0 (3 tasks)
+- `moon build --target native` -> exit 0
+- `moon test --target native` -> 1 total, 1 passed, 0 failed
+- `node tools/doc_lint.mjs` -> 20 files, 62 links, 0 broken
+
+## Exit gate ledger (current)
+
+- [x] no-old-tree checkout: moon check / build / test --target native exit 0; 1 smoke test ran
+- [x] production import and CI edges to the old tree: 0 (tools/check_boundaries.mjs)
+- [x] doc-lint: 20 files, 62 relative links checked, 0 broken
+- [x] old-tree reference negative control: boundary check exits 1
+- [x] broken doc-link negative control: doc-lint exits 1
+- [ ] independent reviewer sign-off (not yet performed)
