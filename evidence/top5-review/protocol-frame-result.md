@@ -24,8 +24,7 @@ old disk or old lease import.
 - positive: length 7 rejected, 8 accepted; max accepted (Need 16777210 on a
   header-only input), max+1 BadLength; every cut Need; concat two frames;
   unknown op; nonzero flags.
-- negative (must red): relax length > MAX_LENGTH -> boundary test fails;
-  accept a one-byte-short input as Full -> every-cut test fails.
+- negative (must red): relax length > MAX_LENGTH and accept a one-byte-short input as Full -> Total tests: 9, passed: 7, failed: 2 (exit 2): boundary max test and every-cut test both fail.
 
 ## Evidence
 
