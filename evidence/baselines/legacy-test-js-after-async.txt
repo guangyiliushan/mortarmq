@@ -1,0 +1,25 @@
+Warning: failed to load registry credentials; continuing without login: failed to parse registry credentials
+Warning: [0027]
+    ╭─[ \\?\D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\js_main\moon.pkg:18:3 ]
+    │
+ 18 │   link: {
+    │   ──┬─  
+    │     ╰─── Package manifest `\\?\D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\js_main\moon.pkg` configures `link` without declaring `pkgtype`. Declare the intended package kind explicitly.
+────╯
+Warning: `link.js.exports` is deprecated; use `#export_name` attributes in MoonBit source instead.
+[guangyiliushan/mortarmq] test metrics/quantile_props_test.mbt:262 ("a failing property shrinks within the pinned budget") failed
+expect test failed at \\?\D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metrics\quantile_props_test.mbt:270:3-281:4
+Diff: (- expected, + actual)
+----
+ Falsified(
+-  counterexample=65,
++  counterexample=3254,
+   tests=1,
+   size=0,
+   shrinks=20,
+   shrink_attempts=20,
+ )
+\ No newline at end of file
+----
+
+Total tests: 782, passed: 781, failed: 1.

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-21",
+  "source": "mortarmq/experiments/2026-12-18-moonbit10-probe",
+  "files": {
+    "legacy-bench-native-after-async.txt": "b7871038e3811257775006555207e2454b533598c37bf92f0b1c8d987ae0a566",
+    "legacy-check-all-after-async.txt": "dc9aa6ea526eea9ff8d829c76b1606785f415f86d7f45350364a4bf7ac056efb",
+    "legacy-check-native-after-async.txt": "1316e958a49b17e6ee3c92368eab3ad93b0c1d8d899403a764520c316bcea873",
+    "legacy-check-native.txt": "449d633944aeaab6a20caa2fa5148d7eb6747053824a47d8abbd9808367f7e17",
+    "legacy-moon.mod.bak": "f99d4425b00ba3656041e9e95bd44376dda5ab1810078a7f31de8ee076e77bae",
+    "legacy-test-all-after-async.txt": "778692516f5d9a86faf97e09c481e1248975c55ee416ab487add098ddd0e7290",
+    "legacy-test-js-after-async.txt": "68e94754101d5aafc18da819af35ede832643c52ce62837556922c46708d9bc8",
+    "legacy-test-native-after-async.txt": "dba1a55e5945c3eb7d261dadb79b05bf65e4ff1d8ceeb7ea955f933b979569ee",
+    "legacy-test-wasmgc-after-async.txt": "1ecdefda0aeacf05ea6adc10186bda88ca099afcac0cfe020f0e47c1c81915a5"
+  }
+}

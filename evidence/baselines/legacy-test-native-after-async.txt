@@ -1,0 +1,503 @@
+Warning: failed to load registry credentials; continuing without login: failed to parse registry credentials
+Warning: [0027]
+    ╭─[ \\?\D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\js_main\moon.pkg:18:3 ]
+    │
+ 18 │   link: {
+    │   ──┬─  
+    │     ╰─── Package manifest `\\?\D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\js_main\moon.pkg` configures `link` without declaring `pkgtype`. Declare the intended package kind explicitly.
+────╯
+Warning: `link.js.exports` is deprecated; use `#export_name` attributes in MoonBit source instead.
+kqueue.c
+stub.c
+io_unix.c
+stub.c
+epoll.c
+c_buffer.c
+stub.c
+process.c
+event_bus.c
+stdio.c
+io_unix.c
+iocp.c
+stub.c
+epoll.c
+stub.c
+thread_pool.c
+io_windows.c
+fs.c
+stub.c
+dir.c
+openssl.c
+kqueue.c
+watch_inotify.c
+env.c
+watch_kqueue.c
+utf.c
+runtime.c
+backtrace.c
+fd_util.c
+iocp.c
+event_bus.c
+io_windows.c
+fs.c
+stdio.c
+process.c
+schannel.c
+tty.c
+signal.c
+thread_pool.c
+sync_io.c
+socket.c
+watch_windows.c
+socket.c
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\tools\tools.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\tools\tools.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\session\session.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\session\session.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\protocol\protocol.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\protocol\protocol.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\ports\ports.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\ports\ports.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\ports\ports.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\ports\ports.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\storage\storage.whitebox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\storage\storage.whitebox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\harness\harness.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\harness\harness.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\delivery\delivery.whitebox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\delivery\delivery.whitebox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\broker\broker.whitebox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\broker\broker.whitebox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\metrics\metrics.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\metrics\metrics.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\metadata\metadata.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\metadata\metadata.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\security\security.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\security\security.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\security\security.whitebox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\security\security.whitebox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\client\client.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\client\client.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\net\net.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\net\net.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\metrics\metrics.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\metrics\metrics.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\broker\broker.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\broker\broker.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\delivery\delivery.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\delivery\delivery.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\storage\storage.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\storage\storage.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\config\config.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\config\config.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\cli\cli.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\cli\cli.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\config\config.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\config\config.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\cli\cli.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\cli\cli.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\admin\admin.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\admin\admin.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\cluster\cluster.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\cluster\cluster.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\net\tcp\tcp.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\net\tcp\tcp.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\server\server.internal_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\server\server.internal_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\server\server.whitebox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\server\server.whitebox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\security\security.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\security\security.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\net\net.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\net\net.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\session\session.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\session\session.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\admin\admin.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\admin\admin.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\harness\harness.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\harness\harness.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\client\client.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\client\client.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\net\tcp\tcp.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\net\tcp\tcp.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\server\server.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\server\server.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\tools\tools.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\tools\tools.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\protocol\protocol.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\protocol\protocol.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\metadata\metadata.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\metadata\metadata.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\storage\storage.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\storage\storage.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\broker\broker.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\broker\broker.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\delivery\delivery.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\delivery\delivery.blackbox_test.exp
+  正在创建库 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\cluster\cluster.blackbox_test.lib 和对象 D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\_build\native\debug\test\cluster\cluster.blackbox_test.exp
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\admin\healthz.mbt:33:10 ]
+    │
+ 33 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\admin\stats.mbt:43:10 ]
+    │
+ 43 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\errcode_paths_test.mbt:49:7 ]
+    │
+ 49 │   buf.write_bytes(body[:])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\conn_downstream_test.mbt:38:15 ]
+    │
+ 38 │   self.outbox.write_bytes(data)
+    │               ─────┬─────  
+    │                    ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\node.mbt:91:10 ]
+    │
+ 91 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_auth.mbt:82:7 ]
+    │
+ 82 │   buf.write_bytes(PEER_DOMAIN)
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_auth.mbt:86:7 ]
+    │
+ 86 │   buf.write_bytes(initiator_nonce)
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_auth.mbt:87:7 ]
+    │
+ 87 │   buf.write_bytes(responder_nonce)
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_config.mbt:64:10 ]
+    │
+ 64 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_config.mbt:83:10 ]
+    │
+ 83 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_config.mbt:119:40 ]
+     │
+ 119 │ pub fn PeerSecret::new(key : Bytes) -> Result[PeerSecret, ClusterFault] {
+     │                                        ────────────────┬───────────────  
+     │                                                        ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_config.mbt:203:6 ]
+     │
+ 203 │ ) -> Result[ClusterConfig, ClusterFault] {
+     │      ─────────────────┬─────────────────  
+     │                       ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_config_test.mbt:33:24 ]
+    │
+ 33 │ fn fixture_config() -> Result[@cluster.ClusterConfig, @cluster.ClusterFault] raise {
+    │                        ──────────────────────────┬──────────────────────────  
+    │                                                  ╰──────────────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:161:10 ]
+     │
+ 161 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:190:10 ]
+     │
+ 190 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:210:10 ]
+     │
+ 210 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:237:10 ]
+     │
+ 237 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:259:10 ]
+     │
+ 259 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:278:10 ]
+     │
+ 278 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:296:10 ]
+     │
+ 296 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:416:12 ]
+     │
+ 416 │       body.write_bytes(nonce)
+     │            ─────┬─────  
+     │                 ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:421:12 ]
+     │
+ 421 │       body.write_bytes(nonce)
+     │            ─────┬─────  
+     │                 ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:422:12 ]
+     │
+ 422 │       body.write_bytes(tag)
+     │            ─────┬─────  
+     │                 ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:427:12 ]
+     │
+ 427 │       body.write_bytes(tag)
+     │            ─────┬─────  
+     │                 ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:447:14 ]
+     │
+ 447 │         body.write_bytes(entry)
+     │              ─────┬─────  
+     │                   ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:489:9 ]
+     │
+ 489 │   frame.write_bytes(inner)
+     │         ─────┬─────  
+     │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:828:9 ]
+     │
+ 828 │   frame.write_bytes(head[:])
+     │         ─────┬─────  
+     │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\peer_frame.mbt:840:11 ]
+     │
+ 840 │     frame.write_bytes(piece)
+     │           ─────┬─────  
+     │                ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\quorum_state.mbt:62:10 ]
+    │
+ 62 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cluster\quorum_state.mbt:84:10 ]
+    │
+ 84 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\producer_window_test.mbt:13:6 ]
+    │
+ 13 │ ) -> Result[@delivery.ProducerOutcome, @delivery.ProducerError] {
+    │      ─────────────────────────────┬────────────────────────────  
+    │                                   ╰────────────────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\sim_test.mbt:12:10 ]
+    │
+ 12 │ } derive(Eq)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\declare_test.mbt:393:19 ]
+     │
+ 393 │   expected_single.write_bytes(b"orders")
+     │                   ─────┬─────  
+     │                        ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml_test.mbt:43:7 ]
+    │
+ 43 │   out.write_bytes(data[:index])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml_test.mbt:45:7 ]
+    │
+ 45 │   out.write_bytes(data[index + 1:])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml_test.mbt:150:12 ]
+     │
+ 150 │   expected.write_bytes(b"MMML")
+     │            ─────┬─────  
+     │                 ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml_test.mbt:159:12 ]
+     │
+ 159 │   expected.write_bytes(b"hi")
+     │            ─────┬─────  
+     │                 ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml_test.mbt:174:11 ]
+     │
+ 174 │   crafted.write_bytes(b"MMML")
+     │           ─────┬─────  
+     │                ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\service_test.mbt:123:7 ]
+     │
+ 123 │   out.write_bytes(data[:index])
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\service_test.mbt:125:7 ]
+     │
+ 125 │   out.write_bytes(data[index + 1:])
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot_test.mbt:49:9 ]
+    │
+ 49 │     buf.write_bytes(part)
+    │         ─────┬─────  
+    │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\net\conn_test.mbt:24:12 ]
+    │
+ 24 │   self.buf.write_bytes(buf[offset:offset + accepted].to_owned())
+    │            ─────┬─────  
+    │                 ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\codec_bench_test.mbt:63:7 ]
+    │
+ 63 │   buf.write_bytes(body[:])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\frame_props_daily_test.mbt:54:7 ]
+    │
+ 54 │   buf.write_bytes(payload[:])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\frame_props_test.mbt:17:7 ]
+    │
+ 17 │   buf.write_bytes(payload[:])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\frame_timeout_test.mbt:41:10 ]
+    │
+ 41 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\index_query_test.mbt:47:9 ]
+    │
+ 47 │     buf.write_bytes(record)
+    │         ─────┬─────  
+    │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\index_query_test.mbt:62:9 ]
+    │
+ 62 │     buf.write_bytes(@storage.encode_index_entry(entry))
+    │         ─────┬─────  
+    │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\replay_test.mbt:65:9 ]
+    │
+ 65 │     buf.write_bytes(bytes)
+    │         ─────┬─────  
+    │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\replay_test.mbt:76:24 ]
+    │
+ 76 │       Ok(bytes) => buf.write_bytes(bytes)
+    │                        ─────┬─────  
+    │                             ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\retention_test.mbt:111:7 ]
+     │
+ 111 │   buf.write_bytes(damaged[:63])
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\retention_test.mbt:113:7 ]
+     │
+ 113 │   buf.write_bytes(damaged[64:])
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery_test.mbt:55:7 ]
+    │
+ 55 │   buf.write_bytes(bytes[:index])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery_test.mbt:57:7 ]
+    │
+ 57 │   buf.write_bytes(bytes[index + 1:])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery_test.mbt:458:7 ]
+     │
+ 458 │   buf.write_bytes(bytes[:byte_index])
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery_test.mbt:460:7 ]
+     │
+ 460 │   buf.write_bytes(bytes[byte_index + 1:])
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+[guangyiliushan/mortarmq] test metrics/quantile_props_test.mbt:262 ("a failing property shrinks within the pinned budget") failed
+expect test failed at \\?\D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metrics\quantile_props_test.mbt:270:3-281:4
+Diff: (- expected, + actual)
+----
+ Falsified(
+-  counterexample=65,
++  counterexample=3254,
+   tests=1,
+   size=0,
+   shrinks=20,
+   shrink_attempts=20,
+ )
+\ No newline at end of file
+----
+
+Total tests: 924, passed: 923, failed: 1.

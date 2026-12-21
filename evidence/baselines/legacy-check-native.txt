@@ -1,0 +1,1891 @@
+Warning: failed to load registry credentials; continuing without login: failed to parse registry credentials
+Warning: [0027]
+    ╭─[ \\?\D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\js_main\moon.pkg:18:3 ]
+    │
+ 18 │   link: {
+    │   ──┬─  
+    │     ╰─── Package manifest `\\?\D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\js_main\moon.pkg` configures `link` without declaring `pkgtype`. Declare the intended package kind explicitly.
+────╯
+Warning: `link.js.exports` is deprecated; use `#export_name` attributes in MoonBit source instead.
+Error: [4015]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\.mooncakes\moonbitlang\async\src\internal\os_string\os_string.mbt:50:8 ]
+    │
+ 50 │   self.to_string().output(logger)
+    │        ────┬────  
+    │            ╰────── Type OsString has no method to_string.
+  (hint: did you mean `Show::to_string`? `impl` cannot be invoked directly as method unless explicitly promoted via `extend`)
+────╯
+Error: [4015]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\.mooncakes\moonbitlang\async\src\io\memory_reader.mbt:55:15 ]
+    │
+ 55 │   self.reader._get_internal_buffer()
+    │               ──────────┬─────────  
+    │                         ╰─────────── Type PipeRead has no method _get_internal_buffer.
+  (hint: did you mean `Reader::_get_internal_buffer`? `impl` cannot be invoked directly as method unless explicitly promoted via `extend`)
+────╯
+Error: [4015]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\.mooncakes\moonbitlang\async\src\io\memory_reader.mbt:65:23 ]
+    │
+ 65 │   let n = self.reader._direct_read(buf, offset~, max_len~)
+    │                       ──────┬─────  
+    │                             ╰─────── Type PipeRead has no method _direct_read.
+  (hint: did you mean `Reader::_direct_read`? `impl` cannot be invoked directly as method unless explicitly promoted via `extend`)
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\consumer_cursor.mbt:79:10 ]
+    │
+ 79 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\consumer_cursor.mbt:114:7 ]
+     │
+ 114 │   buf.write_bytes(MMCU_MAGIC)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\credit_window.mbt:47:10 ]
+    │
+ 47 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\credit_window.mbt:69:10 ]
+    │
+ 69 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\credit_window.mbt:91:10 ]
+    │
+ 91 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\group_coordinator.mbt:72:10 ]
+    │
+ 72 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\group_coordinator.mbt:87:10 ]
+    │
+ 87 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\notice_ack.mbt:33:10 ]
+    │
+ 33 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\outbound_pending.mbt:48:10 ]
+    │
+ 48 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\pub_budget.mbt:46:10 ]
+    │
+ 46 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\pub_budget.mbt:92:10 ]
+    │
+ 92 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\pull_queue.mbt:57:10 ]
+    │
+ 57 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\pull_queue.mbt:70:10 ]
+    │
+ 70 │ } derive(Debug)
+    │          ──┬──  
+    │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\pull_queue.mbt:77:10 ]
+    │
+ 77 │ } derive(Debug)
+    │          ──┬──  
+    │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\pull_queue.mbt:87:10 ]
+    │
+ 87 │ } derive(Debug)
+    │          ──┬──  
+    │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\pull_service.mbt:35:10 ]
+    │
+ 35 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\pull_service.mbt:114:10 ]
+     │
+ 114 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\redelivery.mbt:37:10 ]
+    │
+ 37 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\redelivery.mbt:85:6 ]
+    │
+ 85 │ ) -> Result[@delivery.DeliveryAttempt, RedeliverError] {
+    │      ────────────────────────┬────────────────────────  
+    │                              ╰────────────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\route_snapshot.mbt:59:10 ]
+    │
+ 59 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\sub_admission.mbt:32:10 ]
+    │
+ 32 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\broker\topic_registry.mbt:64:10 ]
+    │
+ 64 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\cli.mbt:44:10 ]
+    │
+ 44 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\cli.mbt:59:10 ]
+    │
+ 59 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\cli.mbt:74:10 ]
+    │
+ 74 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\cli.mbt:89:10 ]
+    │
+ 89 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\cli.mbt:104:10 ]
+     │
+ 104 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\cli.mbt:118:10 ]
+     │
+ 118 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\cli.mbt:133:10 ]
+     │
+ 133 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\help.mbt:18:10 ]
+    │
+ 18 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\cli\outcome.mbt:15:10 ]
+    │
+ 15 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\reconnect.mbt:48:10 ]
+    │
+ 48 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\reconnect.mbt:65:10 ]
+    │
+ 65 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\state_machine.mbt:36:10 ]
+    │
+ 36 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\client\state_machine.mbt:62:10 ]
+    │
+ 62 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:19:10 ]
+    │
+ 19 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:34:10 ]
+    │
+ 34 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:50:10 ]
+    │
+ 50 │ } derive(Eq)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:98:10 ]
+    │
+ 98 │ } derive(Eq)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:114:10 ]
+     │
+ 114 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:199:6 ]
+     │
+ 199 │ ) -> Result[String?, ConfigFault] {
+     │      ──────────────┬─────────────  
+     │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:214:6 ]
+     │
+ 214 │ ) -> Result[String?, ConfigFault] {
+     │      ──────────────┬─────────────  
+     │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:236:6 ]
+     │
+ 236 │ ) -> Result[UInt16?, ConfigFault] {
+     │      ──────────────┬─────────────  
+     │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:256:6 ]
+     │
+ 256 │ ) -> Result[UInt32?, ConfigFault] {
+     │      ──────────────┬─────────────  
+     │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:276:6 ]
+     │
+ 276 │ ) -> Result[UInt64?, ConfigFault] {
+     │      ──────────────┬─────────────  
+     │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:296:6 ]
+     │
+ 296 │ ) -> Result[Bool?, ConfigFault] {
+     │      ─────────────┬────────────  
+     │                   ╰────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:312:6 ]
+     │
+ 312 │ ) -> Result[Array[String]?, ConfigFault] {
+     │      ─────────────────┬─────────────────  
+     │                       ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:336:6 ]
+     │
+ 336 │ ) -> Result[Array[UInt16]?, ConfigFault] {
+     │      ─────────────────┬─────────────────  
+     │                       ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:365:6 ]
+     │
+ 365 │ ) -> Result[ConfigPeer, ConfigFault] {
+     │      ───────────────┬───────────────  
+     │                     ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:397:6 ]
+     │
+ 397 │ ) -> Result[Array[ConfigPeer]?, ConfigFault] {
+     │      ───────────────────┬───────────────────  
+     │                         ╰───────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:418:50 ]
+     │
+ 418 │ fn parse_log_level(json : Json, key : String) -> Result[LogLevel, ConfigFault] {
+     │                                                  ──────────────┬──────────────  
+     │                                                                ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\config\config.mbt:439:38 ]
+     │
+ 439 │ pub fn load_config(text : String) -> Result[Config, ConfigFault] {
+     │                                      ─────────────┬─────────────  
+     │                                                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\counts.mbt:32:10 ]
+    │
+ 32 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\dlq.mbt:36:10 ]
+    │
+ 36 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\dlq.mbt:61:10 ]
+    │
+ 61 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\dlq.mbt:134:48 ]
+     │
+ 134 │ pub fn encode_mmdl(envelope : MmdlEnvelope) -> Result[Bytes, DeliveryError] {
+     │                                                ──────────────┬─────────────  
+     │                                                              ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\dlq.mbt:142:7 ]
+     │
+ 142 │   buf.write_bytes(MMDL_MAGIC)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\dlq.mbt:161:7 ]
+     │
+ 161 │   buf.write_bytes(envelope.original_key)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\dlq.mbt:163:7 ]
+     │
+ 163 │   buf.write_bytes(envelope.original_value)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\dlq.mbt:166:7 ]
+     │
+ 166 │   out.write_bytes(payload)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\dlq.mbt:175:41 ]
+     │
+ 175 │ pub fn decode_mmdl(data : BytesView) -> Result[MmdlEnvelope, DeliveryError] {
+     │                                         ─────────────────┬─────────────────  
+     │                                                          ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:48:10 ]
+    │
+ 48 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:68:10 ]
+    │
+ 68 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:84:10 ]
+    │
+ 84 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:105:10 ]
+     │
+ 105 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:154:31 ]
+     │
+ 154 │ fn event_kind(code : Byte) -> Result[LedgerEventKind, LedgerFault] {
+     │                               ──────────────────┬─────────────────  
+     │                                                 ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:180:32 ]
+     │
+ 180 │ fn reason_kind(code : Byte) -> Result[NackReason, LedgerFault] {
+     │                                ───────────────┬───────────────  
+     │                                               ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:212:6 ]
+     │
+ 212 │ ) -> Result[UInt16, LedgerFault] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:223:6 ]
+     │
+ 223 │ ) -> Result[UInt32, LedgerFault] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:239:6 ]
+     │
+ 239 │ ) -> Result[UInt64, LedgerFault] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:254:7 ]
+     │
+ 254 │   buf.write_bytes(LEDGER_MAGIC)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:269:7 ]
+     │
+ 269 │   out.write_bytes(payload)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:279:6 ]
+     │
+ 279 │ ) -> Result[LedgerEvent, LedgerFault] {
+     │      ────────────────┬───────────────  
+     │                      ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:383:43 ]
+     │
+ 383 │ pub fn LedgerWriter::new(path : Bytes) -> Result[LedgerWriter, LedgerFault] {
+     │                                           ────────────────┬────────────────  
+     │                                                           ╰────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:453:6 ]
+     │
+ 453 │ ) -> Result[Unit, LedgerFault] {
+     │      ────────────┬────────────  
+     │                  ╰────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:485:6 ]
+     │
+ 485 │ ) -> Result[Unit, LedgerFault] {
+     │      ────────────┬────────────  
+     │                  ╰────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:511:10 ]
+     │
+ 511 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\ledger.mbt:522:6 ]
+     │
+ 522 │ ) -> Result[LedgerScan, LedgerFault] {
+     │      ───────────────┬───────────────  
+     │                     ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:65:10 ]
+    │
+ 65 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:82:10 ]
+    │
+ 82 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:113:10 ]
+     │
+ 113 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:126:10 ]
+     │
+ 126 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:144:10 ]
+     │
+ 144 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:161:10 ]
+     │
+ 161 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:196:10 ]
+     │
+ 196 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:285:6 ]
+     │
+ 285 │ ) -> Result[Unit, DeliveryError] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:335:6 ]
+     │
+ 335 │ ) -> Result[DeliveryAttempt, DeliveryError] {
+     │      ───────────────────┬──────────────────  
+     │                         ╰──────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:417:6 ]
+     │
+ 417 │ ) -> Result[AckResult, DeliveryError] {
+     │      ────────────────┬───────────────  
+     │                      ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:520:6 ]
+     │
+ 520 │ ) -> Result[Unit, DeliveryError] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:645:6 ]
+     │
+ 645 │ ) -> Result[RetryPlan, DeliveryError] {
+     │      ────────────────┬───────────────  
+     │                      ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:720:6 ]
+     │
+ 720 │ ) -> Result[RetryPlan, DeliveryError] {
+     │      ────────────────┬───────────────  
+     │                      ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:772:10 ]
+     │
+ 772 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:788:10 ]
+     │
+ 788 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:810:6 ]
+     │
+ 810 │ ) -> Result[RetryPlan, DeliveryError] {
+     │      ────────────────┬───────────────  
+     │                      ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:872:6 ]
+     │
+ 872 │ ) -> Result[RetryPlan, DeliveryError] {
+     │      ────────────────┬───────────────  
+     │                      ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:912:6 ]
+     │
+ 912 │ ) -> Result[Unit, DeliveryError] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:976:6 ]
+     │
+ 976 │ ) -> Result[DeadLetterResult, DeliveryError] {
+     │      ───────────────────┬───────────────────  
+     │                         ╰───────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+      ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:1174:6 ]
+      │
+ 1174 │ ) -> Result[DeliveryMachine, DeliveryError] {
+      │      ───────────────────┬──────────────────  
+      │                         ╰──────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+──────╯
+Warning: [0078]
+      ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\machine.mbt:1434:6 ]
+      │
+ 1434 │ ) -> Result[Unit, DeliveryError] {
+      │      ─────────────┬─────────────  
+      │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+──────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\producer.mbt:30:10 ]
+    │
+ 30 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\producer.mbt:74:6 ]
+    │
+ 74 │ ) -> Result[Unit, ProducerError] {
+    │      ─────────────┬─────────────  
+    │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\producer.mbt:112:10 ]
+     │
+ 112 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\producer.mbt:127:10 ]
+     │
+ 127 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\delivery\producer.mbt:243:6 ]
+     │
+ 243 │ ) -> Result[ProducerOutcome, ProducerError] {
+     │      ───────────────────┬──────────────────  
+     │                         ╰──────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:12:10 ]
+    │
+ 12 │ } derive(Debug)
+    │          ──┬──  
+    │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:20:10 ]
+    │
+ 20 │ } derive(Debug)
+    │          ──┬──  
+    │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:26:10 ]
+    │
+ 26 │ } derive(Debug)
+    │          ──┬──  
+    │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:121:10 ]
+     │
+ 121 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:127:10 ]
+     │
+ 127 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:157:77 ]
+     │
+ 157 │ ╭─▶ pub impl Net for FakeNet with fn send(self, peer : UInt16, data : Bytes) -> Result[
+     ┆ ┆   
+ 160 │ ├─▶ ] {
+     │ │         
+     │ ╰───────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:191:10 ]
+     │
+ 191 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:197:10 ]
+     │
+ 197 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:311:6 ]
+     │
+ 311 │ ) -> Result[Unit, @ports.PortFault] {
+     │      ───────────────┬──────────────  
+     │                     ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:327:6 ]
+     │
+ 327 │ ) -> Result[Unit, @ports.PortFault] {
+     │      ───────────────┬──────────────  
+     │                     ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:343:71 ]
+     │
+ 343 │ ╭─▶ pub impl @ports.Disk for FakeDisk with fn read(self, path : Bytes) -> Result[
+     ┆ ┆   
+ 346 │ ├─▶ ] {
+     │ │         
+     │ ╰───────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:354:72 ]
+     │
+ 354 │ ╭─▶ pub impl @ports.Disk for FakeDisk with fn fsync(self, path : Bytes) -> Result[
+     ┆ ┆   
+ 357 │ ├─▶ ] {
+     │ │         
+     │ ╰───────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:375:6 ]
+     │
+ 375 │ ) -> Result[Unit, @ports.PortFault] {
+     │      ───────────────┬──────────────  
+     │                     ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:396:73 ]
+     │
+ 396 │ ╭─▶ pub impl @ports.Disk for FakeDisk with fn remove(self, path : Bytes) -> Result[
+     ┆ ┆   
+ 399 │ ├─▶ ] {
+     │ │         
+     │ ╰───────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:422:10 ]
+     │
+ 422 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\fakes.mbt:428:10 ]
+     │
+ 428 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\harness\traits.mbt:11:10 ]
+    │
+ 11 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\change_track.mbt:40:10 ]
+    │
+ 40 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\change_track.mbt:57:10 ]
+    │
+ 57 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\change_track.mbt:70:10 ]
+    │
+ 70 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\change_track.mbt:86:7 ]
+    │
+ 86 │   buf.write_bytes(name_bytes)
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0014]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\change_track.mbt:105:5 ]
+     │
+ 105 │     Malformed(_) => return None
+     │     ────┬────  
+     │         ╰────── Warning (alert_visibility): Type `Malformed` will be changed to abstract.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\change_track.mbt:164:6 ]
+     │
+ 164 │ ) -> Result[Unit, MetadataFault] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\declare.mbt:26:10 ]
+    │
+ 26 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\declare.mbt:47:10 ]
+    │
+ 47 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\declare.mbt:287:7 ]
+     │
+ 287 │   buf.write_bytes(name_bytes)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0014]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\declare.mbt:319:5 ]
+     │
+ 319 │     Malformed(_) => return None
+     │     ────┬────  
+     │         ╰────── Warning (alert_visibility): Type `Malformed` will be changed to abstract.
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\declare.mbt:341:9 ]
+     │
+ 341 │     buf.write_bytes(body.to_payload())
+     │         ─────┬─────  
+     │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0014]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\declare.mbt:369:5 ]
+     │
+ 369 │     Malformed(_) => return None
+     │     ────┬────  
+     │         ╰────── Warning (alert_visibility): Type `Malformed` will be changed to abstract.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\health.mbt:29:10 ]
+    │
+ 29 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\health.mbt:43:10 ]
+    │
+ 43 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mediator.mbt:23:10 ]
+    │
+ 23 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:56:10 ]
+    │
+ 56 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:85:10 ]
+    │
+ 85 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:171:10 ]
+     │
+ 171 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:207:10 ]
+     │
+ 207 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:237:6 ]
+     │
+ 237 │ ) -> Result[UInt16, MetadataFault] {
+     │      ──────────────┬──────────────  
+     │                    ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:248:6 ]
+     │
+ 248 │ ) -> Result[UInt32, MetadataFault] {
+     │      ──────────────┬──────────────  
+     │                    ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:264:6 ]
+     │
+ 264 │ ) -> Result[UInt64, MetadataFault] {
+     │      ──────────────┬──────────────  
+     │                    ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:310:6 ]
+     │
+ 310 │ ) -> Result[Bytes, MetadataFault] {
+     │      ──────────────┬─────────────  
+     │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:325:7 ]
+     │
+ 325 │   buf.write_bytes(payload)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:329:7 ]
+     │
+ 329 │   out.write_bytes(MMML_MAGIC)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:334:7 ]
+     │
+ 334 │   out.write_bytes(crc_covered)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\mmml.mbt:379:6 ]
+     │
+ 379 │ ) -> Result[MmmlRecord, MetadataFault] {
+     │      ────────────────┬────────────────  
+     │                      ╰────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:69:6 ]
+    │
+ 69 │ ) -> Result[Bytes, MetadataFault] {
+    │      ──────────────┬─────────────  
+    │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:89:7 ]
+    │
+ 89 │   buf.write_bytes(name_bytes)
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:104:7 ]
+     │
+ 104 │   buf.write_bytes(key_bytes)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:109:9 ]
+     │
+ 109 │     buf.write_bytes(body.to_payload())
+     │         ─────┬─────  
+     │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:117:50 ]
+     │
+ 117 │ pub fn encode_snapshot(state : SnapshotState) -> Result[Bytes, MetadataFault] {
+     │                                                  ──────────────┬─────────────  
+     │                                                                ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:121:23 ]
+     │
+ 121 │     Ok(record) => buf.write_bytes(record)
+     │                       ─────┬─────  
+     │                            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:127:25 ]
+     │
+ 127 │       Ok(record) => buf.write_bytes(record)
+     │                         ─────┬─────  
+     │                              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:138:27 ]
+     │
+ 138 │         Ok(record) => buf.write_bytes(record)
+     │                           ─────┬─────  
+     │                                ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:145:25 ]
+     │
+ 145 │       Ok(record) => buf.write_bytes(record)
+     │                         ─────┬─────  
+     │                              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:151:25 ]
+     │
+ 151 │       Ok(record) => buf.write_bytes(record)
+     │                         ─────┬─────  
+     │                              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:156:23 ]
+     │
+ 156 │     Ok(record) => buf.write_bytes(record)
+     │                       ─────┬─────  
+     │                            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:169:7 ]
+     │
+ 169 │   buf.write_bytes(name_bytes)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:184:7 ]
+     │
+ 184 │   buf.write_bytes(detail_bytes)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0014]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:207:9 ]
+     │
+ 207 │         Malformed(_) => return None
+     │         ────┬────  
+     │             ╰────── Warning (alert_visibility): Type `Malformed` will be changed to abstract.
+─────╯
+Warning: [0014]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:225:9 ]
+     │
+ 225 │         Malformed(_) => return None
+     │         ────┬────  
+     │             ╰────── Warning (alert_visibility): Type `Malformed` will be changed to abstract.
+─────╯
+Warning: [0014]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:270:9 ]
+     │
+ 270 │         Malformed(_) => return None
+     │         ────┬────  
+     │             ╰────── Warning (alert_visibility): Type `Malformed` will be changed to abstract.
+─────╯
+Warning: [0014]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:310:9 ]
+     │
+ 310 │         Malformed(_) => return None
+     │         ────┬────  
+     │             ╰────── Warning (alert_visibility): Type `Malformed` will be changed to abstract.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:333:6 ]
+     │
+ 333 │ ) -> Result[SnapshotState, MetadataFault] {
+     │      ──────────────────┬─────────────────  
+     │                        ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:434:6 ]
+     │
+ 434 │ ) -> Result[Unit, MetadataFault] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:480:6 ]
+     │
+ 480 │ ) -> Result[SnapshotState, MetadataFault] {
+     │      ──────────────────┬─────────────────  
+     │                        ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metadata\snapshot.mbt:524:6 ]
+     │
+ 524 │ ) -> Result[SnapshotState, MetadataFault] {
+     │      ──────────────────┬─────────────────  
+     │                        ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metrics\render.mbt:46:10 ]
+    │
+ 46 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\metrics\whitelist.mbt:35:10 ]
+    │
+ 35 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\ports\pkg.mbt:15:10 ]
+    │
+ 15 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\ports\pkg.mbt:36:10 ]
+    │
+ 36 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\errcode.mbt:76:10 ]
+    │
+ 76 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\op.mbt:40:10 ]
+    │
+ 40 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:20:10 ]
+    │
+ 20 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:30:10 ]
+    │
+ 30 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:44:10 ]
+    │
+ 44 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:58:10 ]
+    │
+ 58 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:70:10 ]
+    │
+ 70 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:83:10 ]
+    │
+ 83 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:93:10 ]
+    │
+ 93 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:102:10 ]
+     │
+ 102 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:128:10 ]
+     │
+ 128 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:142:10 ]
+     │
+ 142 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:152:10 ]
+     │
+ 152 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:166:10 ]
+     │
+ 166 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:178:10 ]
+     │
+ 178 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:189:10 ]
+     │
+ 189 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:223:10 ]
+     │
+ 223 │ } derive(Eq, Debug)
+     │          ─┬  
+     │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0020]
+      ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:1149:11 ]
+      │
+ 1149 │       buf.write_bytes(value)
+      │           ─────┬─────  
+      │                ╰─────── Warning (deprecated): Use `write_bytesview` instead
+──────╯
+Warning: [0020]
+      ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:1159:7 ]
+      │
+ 1159 │   buf.write_bytes(value)
+      │       ─────┬─────  
+      │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+──────╯
+Warning: [0020]
+      ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:1205:7 ]
+      │
+ 1205 │   buf.write_bytes(key)
+      │       ─────┬─────  
+      │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+──────╯
+Warning: [0020]
+      ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\payload.mbt:1281:7 ]
+      │
+ 1281 │   buf.write_bytes(payload.message)
+      │       ─────┬─────  
+      │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+──────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\ws_frame.mbt:90:10 ]
+    │
+ 90 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\protocol\ws_frame.mbt:338:7 ]
+     │
+ 338 │   buf.write_bytes(payload)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\admin_bind.mbt:31:10 ]
+    │
+ 31 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\admin_bind.mbt:122:48 ]
+     │
+ 122 │ pub fn admin_bind(listen_admin : BytesView) -> Result[Bytes, AdminBindError] {
+     │                                                ──────────────┬──────────────  
+     │                                                              ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\auth.mbt:56:10 ]
+    │
+ 56 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\auth.mbt:96:42 ]
+    │
+ 96 │ async fn[D : Delay] reject(delay : D) -> Result[Bytes, AuthFail] {
+    │                                          ───────────┬───────────  
+    │                                                     ╰───────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\auth.mbt:114:6 ]
+     │
+ 114 │ ) -> Result[Bytes, AuthFail] {
+     │      ───────────┬───────────  
+     │                 ╰───────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\hmac.mbt:91:7 ]
+    │
+ 91 │   buf.write_bytes(pad[:])
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\hmac.mbt:92:7 ]
+    │
+ 92 │   buf.write_bytes(message)
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\hmac.mbt:103:7 ]
+     │
+ 103 │   buf.write_bytes(pad[:])
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\hmac.mbt:104:7 ]
+     │
+ 104 │   buf.write_bytes(inner_digest[:])
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\tokens.mbt:21:10 ]
+    │
+ 21 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\tokens.mbt:34:10 ]
+    │
+ 34 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\tokens.mbt:46:10 ]
+    │
+ 46 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\security\tokens.mbt:100:52 ]
+     │
+ 100 │ pub fn token_line(digest : Bytes, role : Bytes) -> Result[Bytes, TokensError] {
+     │                                                    ─────────────┬────────────  
+     │                                                                 ╰────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\session\admission.mbt:82:54 ]
+    │
+ 82 │ pub fn ConnAdmission::admit(self : ConnAdmission) -> Result[Unit, SessionFail] {
+    │                                                      ────────────┬────────────  
+    │                                                                  ╰────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\session\session.mbt:30:10 ]
+    │
+ 30 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\session\session.mbt:52:10 ]
+    │
+ 52 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\session\session.mbt:148:6 ]
+     │
+ 148 │ ) -> Result[Session, SessionFail] {
+     │      ──────────────┬─────────────  
+     │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\session\session.mbt:173:6 ]
+     │
+ 173 │ ) -> Result[Session, SessionFail] {
+     │      ──────────────┬─────────────  
+     │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\checkpoint.mbt:79:7 ]
+    │
+ 79 │   buf.write_bytes(CHECKPOINT_MAGIC)
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\checkpoint.mbt:82:7 ]
+    │
+ 82 │   buf.write_bytes(payload)
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\checkpoint.mbt:111:6 ]
+     │
+ 111 │ ) -> Result[SegmentCheckpoint, StorageFault] {
+     │      ───────────────────┬───────────────────  
+     │                         ╰───────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\checkpoint.mbt:191:6 ]
+     │
+ 191 │ ) -> Result[Unit, @ports.PortFault] {
+     │      ───────────────┬──────────────  
+     │                     ╰──────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\index_query.mbt:66:6 ]
+    │
+ 66 │ ) -> Result[Array[IndexEntry], StorageFault] {
+    │      ───────────────────┬───────────────────  
+    │                         ╰───────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\index_query.mbt:158:6 ]
+     │
+ 158 │ ) -> Result[IndexEntry?, StorageFault] {
+     │      ────────────────┬────────────────  
+     │                      ╰────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\index_query.mbt:241:6 ]
+     │
+ 241 │ ) -> Result[RecordHeader, StorageFault] {
+     │      ─────────────────┬────────────────  
+     │                       ╰────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\quarantine.mbt:28:10 ]
+    │
+ 28 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\quarantine.mbt:44:10 ]
+    │
+ 44 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\quarantine.mbt:88:6 ]
+    │
+ 88 │ ) -> Result[QuarantineRecord, StorageFault] {
+    │      ───────────────────┬──────────────────  
+    │                         ╰──────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\quarantine.mbt:122:6 ]
+     │
+ 122 │ ) -> Result[QuarantineRecord, StorageFault] {
+     │      ───────────────────┬──────────────────  
+     │                         ╰──────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:33:10 ]
+    │
+ 33 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:68:6 ]
+    │
+ 68 │ ) -> Result[UInt16, StorageFault] {
+    │      ──────────────┬─────────────  
+    │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:79:6 ]
+    │
+ 79 │ ) -> Result[UInt32, StorageFault] {
+    │      ──────────────┬─────────────  
+    │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:95:6 ]
+    │
+ 95 │ ) -> Result[UInt64, StorageFault] {
+    │      ──────────────┬─────────────  
+    │                    ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:128:6 ]
+     │
+ 128 │ ) -> Result[Unit, StorageFault] {
+     │      ─────────────┬────────────  
+     │                   ╰────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:162:7 ]
+     │
+ 162 │   buf.write_bytes(b"\x00\x00\x00")
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:163:7 ]
+     │
+ 163 │   buf.write_bytes(key)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:164:7 ]
+     │
+ 164 │   buf.write_bytes(value)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:176:6 ]
+     │
+ 176 │ ) -> Result[RecordHeader, StorageFault] {
+     │      ─────────────────┬────────────────  
+     │                       ╰────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:271:6 ]
+     │
+ 271 │ ) -> Result[Bytes, StorageFault] {
+     │      ─────────────┬─────────────  
+     │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record.mbt:300:7 ]
+     │
+ 300 │   buf.write_bytes(suffix)
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record_wbtest.mbt:32:7 ]
+    │
+ 32 │   buf.write_bytes(bytes[:4].to_owned())
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record_wbtest.mbt:34:7 ]
+    │
+ 34 │   buf.write_bytes(bytes[8:].to_owned())
+    │       ─────┬─────  
+    │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\record_wbtest.mbt:168:9 ]
+     │
+ 168 │     buf.write_bytes(message)
+     │         ─────┬─────  
+     │              ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\replay.mbt:46:10 ]
+    │
+ 46 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\replay.mbt:66:10 ]
+    │
+ 66 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\replay.mbt:139:6 ]
+     │
+ 139 │ ) -> Result[SegmentRecovery, StorageFault] {
+     │      ──────────────────┬──────────────────  
+     │                        ╰──────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\retention.mbt:63:6 ]
+    │
+ 63 │ ) -> Result[Bool, StorageFault] {
+    │      ─────────────┬────────────  
+    │                   ╰────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\retention.mbt:93:6 ]
+    │
+ 93 │ ) -> Result[Int32, StorageFault] {
+    │      ─────────────┬─────────────  
+    │                   ╰─────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\segment.mbt:78:10 ]
+    │
+ 78 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\segment.mbt:93:10 ]
+    │
+ 93 │ } derive(Debug)
+    │          ──┬──  
+    │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\segment.mbt:106:10 ]
+     │
+ 106 │ } derive(Debug)
+     │          ──┬──  
+     │            ╰──── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\segment.mbt:265:6 ]
+     │
+ 265 │ ) -> Result[AppendedRecord, AppendFault] {
+     │      ─────────────────┬─────────────────  
+     │                       ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery.mbt:22:10 ]
+    │
+ 22 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery.mbt:40:10 ]
+    │
+ 40 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery.mbt:56:10 ]
+    │
+ 56 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery.mbt:77:10 ]
+    │
+ 77 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery.mbt:99:10 ]
+    │
+ 99 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery.mbt:131:6 ]
+     │
+ 131 │ ) -> Result[SegmentScan, StorageFault] {
+     │      ────────────────┬────────────────  
+     │                      ╰────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\series_recovery.mbt:210:6 ]
+     │
+ 210 │ ) -> Result[SeriesRecovery, StorageFault] {
+     │      ──────────────────┬─────────────────  
+     │                        ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\sparse_index.mbt:42:10 ]
+    │
+ 42 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0020]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\sparse_index.mbt:104:7 ]
+     │
+ 104 │   buf.write_bytes(b"\x00\x00\x00\x00\x00\x00\x00\x00")
+     │       ─────┬─────  
+     │            ╰─────── Warning (deprecated): Use `write_bytesview` instead
+─────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\sparse_index.mbt:134:48 ]
+     │
+ 134 │ pub fn decode_index_entry(data : BytesView) -> Result[IndexEntry, StorageFault] {
+     │                                                ────────────────┬───────────────  
+     │                                                                ╰───────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\watermark.mbt:35:10 ]
+    │
+ 35 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0078]
+     ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\storage\watermark.mbt:106:6 ]
+     │
+ 106 │ ) -> Result[Unit, AppendFault] {
+     │      ────────────┬────────────  
+     │                  ╰────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+─────╯
+Warning: [0078]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\tools\hash_token.mbt:19:6 ]
+    │
+ 19 │ ) -> Result[Bytes, @security.TokensError] {
+    │      ──────────────────┬─────────────────  
+    │                        ╰─────────────────── Warning (result_error_return): Prefer `T raise E` for failable APIs. Return `Result[T, E]` only when success/failure must be represented as ordinary data.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\tools\upgrade_matrix.mbt:32:10 ]
+    │
+ 32 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\tools\upgrade_matrix.mbt:47:10 ]
+    │
+ 47 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Warning: [0027]
+    ╭─[ D:\project\project\moonbit-hackathon2026\mortarmq\mortarmq\tools\upgrade_matrix.mbt:60:10 ]
+    │
+ 60 │ } derive(Eq, Debug)
+    │          ─┬  
+    │           ╰── Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Failed with 264 warnings, 3 errors.
+Error: failed when checking project

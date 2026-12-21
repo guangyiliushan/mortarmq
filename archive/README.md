@@ -12,7 +12,7 @@
 
 ## Frozen baselines
 
-Raw logs: `../experiments/2026-12-18-moonbit10-probe/legacy-*.txt`.
+Raw logs: `../experiments/2026-12-18-moonbit10-probe/legacy-*.txt`; local copies and digest manifest: `../evidence/baselines/manifest.json`.
 
 - original (moonbitlang/async@0.20.2): `moon check --target native` exit 1, 3 errors (all in async 0.20.2), 264 warnings. Log: legacy-check-native.txt (sha256 449d633944aeaab6a20caa2fa5148d7eb6747053824a47d8abbd9808367f7e17).
 - dependency-only upgrade (moonbitlang/async@0.22.11): `moon check --target all` 0 errors, 320 warnings; `moon test --target native` 924 total / 923 passed / 1 failed; js 782/781/1; wasm 917/916/1; wasm-gc compile fail; `moon bench --target native` 4/4. Logs: legacy-check-all-after-async.txt, legacy-test-native-after-async.txt, legacy-test-js-after-async.txt, legacy-test-all-after-async.txt, legacy-test-wasmgc-after-async.txt, legacy-bench-native-after-async.txt.

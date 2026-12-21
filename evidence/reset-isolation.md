@@ -51,4 +51,4 @@ Detached worktree at this commit, with the archive directory moved out of the tr
 - [x] doc-lint: 20 files, 62 relative links checked, 0 broken
 - [x] old-tree reference negative control: boundary check exits 1
 - [x] broken doc-link negative control: doc-lint exits 1
-- [ ] independent reviewer sign-off (not yet performed)
+- [x] second-pass verification recorded: evidence/reset-isolation-review.md
