@@ -1,0 +1,27 @@
+# Single-machine walking skeleton — gate status
+
+Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
+
+## Proven so far (self-run)
+
+- [x] real loopback listener via moonbitlang/async and a 10-byte v1 header parser
+- [x] one-connection sequence CONNECT -> PUB -> PULL -> MSG -> ACK -> PULL -> EMPTY (driver PASS 5/5)
+- [x] CONNECT/PUB/PULL/ACK meta field decoders wired (parse_connect/parse_pub/parse_pull/parse_ack)
+- [x] literal CONNECT token check: token must be tok; bad token -> CONNECT-BAD
+- [x] non-CONNECT on a fresh connection -> AUTH-REQUIRED
+- [x] publish_ok/ack_ok counters in metrics.txt = 1/1 after a PASS run
+- [x] file visible/acked flag survives one process restart and PULL returns EMPTY
+- [x] three order-witness red traces (model only); negative wire tests for bad body
+
+## NOT done (still blocks calling this the gate)
+
+- [ ] two independent empty directories, not one temp state dir
+- [ ] DECLARE topic create / SUB authorize / configure dual window
+- [ ] same event id key/value byte-identical comparison
+- [ ] CLAIM before send; ACK after group-state commit (no group ledger exists)
+- [ ] durable Store, record, sequence, message_id, visibility guarantee
+- [ ] kill/restart reconciliation of on-disk records
+- [ ] auth failure zero disk side effect under the real token-file ACL
+- [ ] real business metric registry (metrics.txt is a minimal counter)
+- [ ] must-red: stop business listener keep health endpoint; cut STORE_APPLY -> PUB_OK; auto echo cannot pass
+- [ ] component-owner sign-off (still PENDING)
