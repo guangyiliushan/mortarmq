@@ -22,3 +22,6 @@ With the state dir arg: first run CONNECT->PUB->PULL gives MSG, ACK->ACK-OK, PUL
 
 ## External driver
 The external loopback driver is tools/single_machine_driver.mjs (node tools/single_machine_driver.mjs 127.0.0.1:18080). It printed PASS for 01 CONNECT-OK -> 03 PUB-OK -> 0B MSG -> 05 ACK-OK -> 0B EMPTY and exit 0 against a fresh state dir. The driver only builds the op-shaped 12-byte frames; it does not encode the real body fields.
+
+## After wiring the real CONNECT decoder
+The brokerlet now decodes CONNECT through protocol.decode_frame + protocol.parse_connect (10-field meta table). The driver sends a real CONNECT body and still gets CONNECT-OK; the old 2-byte op-shaped CONNECT gets CONNECT-BAD. The other ops (PUB/PULL/ACK) remain op-shaped and do not decode fields.

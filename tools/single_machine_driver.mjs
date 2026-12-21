@@ -1,39 +1,59 @@
 #!/usr/bin/env node
 // External loopback driver for the single-machine walking-skeleton smoke.
-// It sends the v1 10-byte-header op-shaped frames and checks the replies.
+// CONNECT now carries the real 10-field meta table; the other ops are shaped.
 import net from 'node:net';
 
 const target = process.argv[2] || '127.0.0.1:18080';
 const [host, portText] = target.split(':');
 const port = Number(portText || 18080);
 
-function frame(op) {
-  const b = Buffer.alloc(12);
-  b.writeUInt32BE(8, 0); // length = 6 + body (2-byte body here)
-  b[4] = op;
-  b[5] = 0;
-  b.writeUInt32BE(1, 6);
+function uv(v) {
+  const a = [];
+  while (v >= 0x80) { a.push((v & 0x7f) | 0x80); v = Math.floor(v / 128); }
+  a.push(v);
+  return Buffer.from(a);
+}
+function u16(v) { const b = Buffer.alloc(2); b.writeUInt16BE(v); return b; }
+function u32(v) { const b = Buffer.alloc(4); b.writeUInt32BE(v); return b; }
+function u64(v) { const b = Buffer.alloc(8); b.writeBigUInt64BE(BigInt(v)); return b; }
+function fld(tag, data) { return Buffer.concat([uv(tag), uv(data.length), data]); }
+
+function connectBody() {
+  const meta = Buffer.concat([
+    fld(1, Buffer.from([1])),
+    fld(3, u64(7)), fld(5, u64(0)),
+    fld(7, Buffer.concat([u32(3), Buffer.from('tok')])),
+    fld(9, Buffer.concat([u16(1), Buffer.from('a')])),
+    fld(11, Buffer.concat([u16(1), Buffer.from('n')])),
+    fld(13, u16(2)), fld(15, u16(1)), fld(17, u32(1024)), fld(19, u32(256)),
+  ]);
+  return Buffer.concat([uv(meta.length), meta, uv(0)]);
+}
+function frameWith(op, body) {
+  const b = Buffer.alloc(10 + body.length);
+  b.writeUInt32BE(6 + body.length, 0); b[4] = op; b[5] = 0; b.writeUInt32BE(1, 6); body.copy(b, 10);
   return b;
 }
+function frame(op) { return frameWith(op, Buffer.alloc(2)); }
 
-function sendOne(op) {
+function sendOne(buf) {
   return new Promise((resolve, reject) => {
-    const c = net.connect(port, host, () => c.write(frame(op)));
+    const c = net.connect(port, host, () => c.write(buf));
     let data = '';
     c.on('data', (d) => (data += d.toString()));
     c.on('end', () => resolve(data));
     c.on('error', reject);
-    setTimeout(() => reject(new Error('timeout op=' + op)), 5000);
+    setTimeout(() => reject(new Error('timeout')), 5000);
   });
 }
 
-const seq = [[0x01, 'CONNECT-OK\n'], [0x03, 'PUB-OK\n'], [0x0b, 'MSG\n'], [0x05, 'ACK-OK\n'], [0x0b, 'EMPTY\n']];
+const seq = [[frameWith(0x01, connectBody()), 'CONNECT-OK\n'], [frame(0x03), 'PUB-OK\n'], [frame(0x0b), 'MSG\n'], [frame(0x05), 'ACK-OK\n'], [frame(0x0b), 'EMPTY\n']];
 let ok = true;
-for (const [op, want] of seq) {
-  const got = await sendOne(op);
+for (const [buf, want] of seq) {
+  const got = await sendOne(buf);
   const pass = got === want;
   if (!pass) ok = false;
-  console.log((pass ? 'PASS ' : 'FAIL ') + op.toString(16) + ' got ' + JSON.stringify(got));
+  console.log((pass ? 'PASS ' : 'FAIL ') + buf[4].toString(16) + ' got ' + JSON.stringify(got));
 }
 console.log(ok ? 'single-machine driver: sequence PASS' : 'single-machine driver: sequence FAIL');
 process.exit(ok ? 0 : 1);
