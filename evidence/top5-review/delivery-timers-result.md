@@ -24,8 +24,7 @@ wake-up signal and the Store's conditional command decides visibility.
 - positive: same-tick deterministic order; inclusive due boundary and before
   not due; empty returns []; duplicate cancel false; re-register after
   cancel; rebuild from persistent due index; stale generation filtered.
-- negative (must red): turn due<=now into due<now -> boundary test fails;
-  disable cancel -> duplicate-cancel test fails.
+- negative (must red): turn due<=now into due<now -> Total tests: 13, passed: 9, failed: 4 (exit 2): boundary, same-tick, rebuild, and generation tests catch it.
 
 ## Evidence
 
