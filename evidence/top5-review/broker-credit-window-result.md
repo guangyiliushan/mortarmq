@@ -19,11 +19,12 @@ claimed; this is the minimal unit only. No old import.
 
 - first run: moon check --deny-warn --target native exit 0;
   moon test --target native -> Total tests: 17, passed: 17, failed: 0 (4 new).
-- second pass from a detached clean worktree: to fill.
+- second pass from a detached clean worktree: exit 0 / 17-17-0.
 - boundary check: 0 problems; candidate uses only core types.
 - positive: dual window stops at the smaller dimension; ACK only makes
   returnable and credit_add restores free; repeated return has zero net gain;
   close partition 0 leaves partition 1 4 count / 400 bytes outstanding.
+- negative (must red): make settle also add free (ACK-implies-send) -> Total tests: 17, passed: 15, failed: 2 (exit 2).
 
 ## Evidence
 
