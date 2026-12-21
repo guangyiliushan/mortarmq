@@ -4,3 +4,5 @@
 *.pdf binary
 *.ico binary
 *.woff binary
+# Baseline evidence logs are kept byte-for-byte; their digest manifest is sha256 over these bytes.
+evidence/baselines/** -text
