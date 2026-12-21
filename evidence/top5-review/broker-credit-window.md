@@ -1,6 +1,6 @@
 # broker/credit_window.mbt — revalidation card
 
-- Status: REFERENCE (unverified candidate; no verdict yet)
+- Status: PORT (candidate; see result below)
 - Old source: `archive/legacy-2026-12-18/broker/credit_window.mbt`
 - Old source sha256: `e958ca3e889b3e1289e286278ab854c993cb2b83a5f4d18c297f69a109c66d33`
 - Old tests: `broker/credit_window_test.mbt`
@@ -17,4 +17,4 @@
 
 ## Verdict
 
-PENDING — write PORT / REFERENCE / DROP only after the evidence above is attached.
+PORT — candidate flow_control/credit_window.mbt passes its dual-window tests. See [broker-credit-window-result.md](broker-credit-window-result.md).

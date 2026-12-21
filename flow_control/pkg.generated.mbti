@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mortarmq/mainline/flow_control"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CreditWindow {
+  // private fields
+}
+pub fn CreditWindow::credit_add(Self, UInt32, UInt32) -> Bool
+pub fn CreditWindow::credit_set(Self, UInt32, UInt32) -> Bool
+pub fn CreditWindow::free_bytes(Self) -> UInt32
+pub fn CreditWindow::free_count(Self) -> UInt32
+pub fn CreditWindow::new(UInt32, UInt32) -> Self
+pub fn CreditWindow::outstanding_bytes(Self) -> UInt32
+pub fn CreditWindow::outstanding_count(Self) -> UInt32
+pub fn CreditWindow::release_partition(Self, UInt32, UInt32) -> Bool
+pub fn CreditWindow::reserve(Self, UInt32, UInt32) -> Bool
+pub fn CreditWindow::returnable_bytes(Self) -> UInt32
+pub fn CreditWindow::returnable_count(Self) -> UInt32
+pub fn CreditWindow::settle(Self, UInt32, UInt32) -> Bool
+pub fn CreditWindow::total_bytes(Self) -> UInt32
+pub fn CreditWindow::total_count(Self) -> UInt32
+
+// Type aliases
+
+// Traits
