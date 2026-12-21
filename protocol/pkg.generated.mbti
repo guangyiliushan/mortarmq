@@ -16,6 +16,8 @@ pub fn encode_uvar32(UInt32) -> Bytes
 
 pub fn parse_body(BytesView) -> BodyResult
 
+pub fn parse_meta(BytesView) -> MetaResult
+
 // Errors
 
 // Types and methods
@@ -49,6 +51,22 @@ pub struct FrameView {
   request_id : UInt32
   body : BytesView
   frame_len : Int32
+}
+
+pub enum MetaError {
+  BadUvar
+  FieldOutOfBound
+  TagOrder
+}
+
+pub(all) struct MetaField {
+  tag : UInt32
+  data : BytesView
+}
+
+pub enum MetaResult {
+  Meta(Array[MetaField])
+  MetaInvalid(MetaError)
 }
 
 pub enum UvarError {
