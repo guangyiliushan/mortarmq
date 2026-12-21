@@ -5,8 +5,11 @@
 struct LoopState {
   mut visible_tail : UInt64
   mut acked : UInt64
+  mut publish_ok : UInt64
+  mut ack_ok : UInt64
   visible_path : String
   acked_path : String
+  metrics_path : String
 }
 
 ///|
@@ -76,10 +79,14 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x01' && connect_ok { has_connected = true }
     if head[4] == b'\x03' && pub_ok && has_connected {
       state.visible_tail = state.visible_tail + 1UL
+      state.publish_ok = state.publish_ok + 1UL
       @fs.write_file(state.visible_path, "1", sync=Full)
+      @fs.write_file(state.metrics_path, "publish_ok=" + state.publish_ok.to_string() + " ack_ok=" + state.ack_ok.to_string() + "\n", sync=Full)
     } else if head[4] == b'\x05' && ack_ok && has_connected {
       state.acked = state.acked + 1UL
+      state.ack_ok = state.ack_ok + 1UL
       @fs.write_file(state.acked_path, "1", sync=Full)
+      @fs.write_file(state.metrics_path, "publish_ok=" + state.publish_ok.to_string() + " ack_ok=" + state.ack_ok.to_string() + "\n", sync=Full)
     }
     let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
     @io.Writer::write(tcp, reply) catch { _ => () }
@@ -95,8 +102,8 @@ fn main {
     let addr = if args.length() > 1 { args[1] } else { "127.0.0.1:18080" }
     let dir = if args.length() > 2 { args[2] } else { "single-machine-state" }
     ignore(@fs.mkdir(dir, recursive=true, allow_exist=true))
-    let state = LoopState::{ visible_tail: 0UL, acked: 0UL,
-      visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt" }
+    let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL,
+      visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt" }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if read_flag(state.acked_path) { state.acked = 1UL }
     let server = @socket.TcpServer(@socket.Addr::parse(addr))

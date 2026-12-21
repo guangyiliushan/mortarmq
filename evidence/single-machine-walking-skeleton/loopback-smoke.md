@@ -40,3 +40,6 @@ One TCP connection now carries multiple frames: driver runs CONNECT → PUB → 
 
 ## After the minimal token check
 CONNECT now requires the parsed token bytes to be exactly "tok" (tenant/namespace are not checked). Valid driver still PASSes; a CONNECT with token "bad" gets CONNECT-BAD. This is a literal token check, not the token-file/ACL authorization of the design.
+
+## After adding the simple counters/metrics file
+LoopState has publish_ok and ack_ok; successful PUB and ACK write publish_ok=N ack_ok=M to metrics.txt. After the one-connection driver run: metrics.txt = publish_ok=1 ack_ok=1. This is a minimal business counter, not the full metric registry.
