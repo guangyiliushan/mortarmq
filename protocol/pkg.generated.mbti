@@ -22,6 +22,8 @@ pub fn parse_meta(BytesView) -> MetaResult
 
 pub fn parse_pub(BytesView) -> PubResult
 
+pub fn parse_pull(BytesView) -> PullResult
+
 // Errors
 
 // Types and methods
@@ -120,6 +122,30 @@ pub(all) struct PubRequest {
 pub enum PubResult {
   Pub(PubRequest)
   PubInvalid(PubError)
+}
+
+pub enum PullError {
+  Body
+  Meta
+  FieldShape
+  FieldValue
+}
+
+pub(all) struct PullRequest {
+  subscription : UInt32
+  group_instance : BytesView
+  member_id : UInt32
+  membership : UInt32
+  assignment : UInt32
+  ownership : UInt32
+  max_count : UInt32
+  max_bytes : UInt32
+  wait_ms : UInt32
+}
+
+pub enum PullResult {
+  Pull(PullRequest)
+  PullInvalid(PullError)
 }
 
 pub enum UvarError {
