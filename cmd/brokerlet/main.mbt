@@ -1,10 +1,22 @@
 ///|
-/// Minimal single-machine brokerlet listener skeleton. It accepts a loopback
-/// connection, reads the exact 12-byte PING frame from the v1 example and
-/// answers a fixed banner; no other protocol handler or Store exists yet.
+/// Minimal single-machine brokerlet listener skeleton. It reads the v1
+/// 10-byte header, checks the length bound and the op byte, and answers a
+/// fixed string for PING and CONNECT only. No auth, no Store, no other op.
 async fn serve_one(tcp : @socket.Tcp) -> Unit {
-  let input = @io.Reader::read_exactly(tcp, 12) catch { _ => b"" }
-  let reply = if input == b"\x00\x00\x00\x08\x07\x00\x00\x00\x00\x01\x00\x00" { "PING-OK\n" } else { "BAD-FRAME\n" }
+  let head = @io.Reader::read_exactly(tcp, 10) catch { _ => b"" }
+  if head.length() < 10 {
+    tcp.close()
+    return
+  }
+  let n = (head[0].to_uint() << 24) + (head[1].to_uint() << 16) + (head[2].to_uint() << 8) + head[3].to_uint()
+  if n < 8U || n > 16777216U {
+    @io.Writer::write(tcp, "BAD-FRAME\n") catch { _ => () }
+    tcp.close()
+    return
+  }
+  let rest = @io.Reader::read_exactly(tcp, n.reinterpret_as_int() - 6) catch { _ => b"" }
+  ignore(rest)
+  let reply = if head[4] == b'\x07' { "PING-OK\n" } else if head[4] == b'\x01' { "CONNECT-OK\n" } else { "BAD-FRAME\n" }
   @io.Writer::write(tcp, reply) catch { _ => () }
   tcp.close()
 }

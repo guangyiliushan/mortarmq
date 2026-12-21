@@ -9,3 +9,6 @@ Date: 2026-12-21. State: PARTIAL — listener skeleton only, no protocol handler
 
 ## After the PING handler
 the listener reads exactly 12 bytes, accepts only the v1 PING example hex 000000080700000000010000, and replies PING-OK\n (Node net test observed). Any other bytes read get BAD-FRAME\n. Still no CONNECT/auth/PUB/Store/PULL/MSG/ACK.
+
+## After the 10-byte header handler
+the listener now parses the 10-byte v1 header (length check 8..16777216), reads the rest, and answers PING op 0x07 with PING-OK\n and CONNECT-shape op 0x01 with CONNECT-OK\n (Node loopback tested using 000000080100000000010000). This is a shape check only: the CONNECT body is not decoded and auth is not implemented.
