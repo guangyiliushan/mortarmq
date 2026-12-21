@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main, work/rebuild]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Lock the native toolchain
+        run: |
+          moon version --all
+          moon version --all | grep -q "moonc v1.0.0-rc2+ca74ebe6d"
+      - name: moon check
+        run: moon check --deny-warn --target native
+      - name: moon build
+        run: moon build --target native
+      - name: moon test
+        run: moon test --target native
+      - name: doc-lint
+        run: node tools/doc_lint.mjs
+      - name: boundary check
+        run: node tools/check_boundaries.mjs
