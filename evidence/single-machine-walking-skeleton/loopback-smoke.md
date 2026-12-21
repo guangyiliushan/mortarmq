@@ -16,3 +16,6 @@ the listener now parses the 10-byte v1 header (length check 8..16777216), reads 
 ## After the op-shaped state loop
 One process memory state: op 0x01 -> CONNECT-OK; 0x03 -> PUB-OK (visible_tail=1); 0x0B -> MSG then after 0x05 ACK -> ACK-OK -> 0x0B -> EMPTY; 0x07 -> PING-OK; unknown -> BAD-FRAME. Node loopback observed the whole sequence.
 This is NOT the gate: no body-field decoding, no auth, no durable Store, no metrics, no restart. State is in-memory and dies with the process.
+
+## After the file-backed visible/acked flag
+With the state dir arg: first run CONNECT->PUB->PULL gives MSG, ACK->ACK-OK, PULL->EMPTY; both flag files written (visible.txt=1, acked.txt=1). Stop the process, start it again with the same dir: PULL -> EMPTY. This is a tiny file flag, NOT a durable Store: no record, no ledger, no seq, no message id, no crash safety promise.

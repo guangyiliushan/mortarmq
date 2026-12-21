@@ -1,10 +1,21 @@
 ///|
-/// In-memory placeholder state for the single-machine walking skeleton.
-/// It proves an op-shaped sequence can run over the listener; it is not a
-/// store, not a ledger and gives no durability or visibility guarantee.
+/// In-memory placeholder state for the single-machine walking skeleton,
+/// plus a tiny file nudge for the restart case. It is not a store, ledger,
+/// protocol field decoder, auth or metrics.
 struct LoopState {
   mut visible_tail : UInt64
   mut acked : UInt64
+  visible_path : String
+  acked_path : String
+}
+
+///|
+async fn read_flag(path : String) -> Bool {
+  if @fs.exists(path) {
+    @fs.read_file(path).text() == "1"
+  } else {
+    false
+  }
 }
 
 ///|
@@ -22,7 +33,14 @@ async fn serve_one(tcp : @socket.Tcp, state : LoopState) -> Unit {
   }
   let rest = @io.Reader::read_exactly(tcp, n.reinterpret_as_int() - 6) catch { _ => b"" }
   ignore(rest)
-  let reply = if head[4] == b'\x01' { "CONNECT-OK\n" } else if head[4] == b'\x03' { state.visible_tail = state.visible_tail + 1UL; "PUB-OK\n" } else if head[4] == b'\x0B' { if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x05' { state.acked = state.acked + 1UL; "ACK-OK\n" } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
+  if head[4] == b'\x03' {
+    state.visible_tail = state.visible_tail + 1UL
+    @fs.write_file(state.visible_path, "1", sync=Full)
+  } else if head[4] == b'\x05' {
+    state.acked = state.acked + 1UL
+    @fs.write_file(state.acked_path, "1", sync=Full)
+  }
+  let reply = if head[4] == b'\x01' { "CONNECT-OK\n" } else if head[4] == b'\x03' { "PUB-OK\n" } else if head[4] == b'\x0B' { if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x05' { "ACK-OK\n" } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
   @io.Writer::write(tcp, reply) catch { _ => () }
   tcp.close()
 }
@@ -32,8 +50,13 @@ fn main {
   @async.run_async_main(async fn() {
     let args = @env.args()
     let addr = if args.length() > 1 { args[1] } else { "127.0.0.1:18080" }
+    let dir = if args.length() > 2 { args[2] } else { "single-machine-state" }
+    ignore(@fs.mkdir(dir, recursive=true, allow_exist=true))
+    let state = LoopState::{ visible_tail: 0UL, acked: 0UL,
+      visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt" }
+    if read_flag(state.visible_path) { state.visible_tail = 1UL }
+    if read_flag(state.acked_path) { state.acked = 1UL }
     let server = @socket.TcpServer(@socket.Addr::parse(addr))
-    let state = LoopState::{ visible_tail: 0UL, acked: 0UL }
     println("brokerlet listening on " + addr)
     while true {
       let (tcp, _) = server.accept()
