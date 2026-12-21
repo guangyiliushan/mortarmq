@@ -43,3 +43,6 @@ CONNECT now requires the parsed token bytes to be exactly "tok" (tenant/namespac
 
 ## After adding the simple counters/metrics file
 LoopState has publish_ok and ack_ok; successful PUB and ACK write publish_ok=N ack_ok=M to metrics.txt. After the one-connection driver run: metrics.txt = publish_ok=1 ack_ok=1. This is a minimal business counter, not the full metric registry.
+
+## After capturing PUB key/value
+A successful PUB now writes parsed key bytes to last_key.bin and value bytes to last_value.bin. After the driver run those files are b"k1" and b"v" (the driver sent exactly those bytes): a byte-identical round trip. A real message_id was not synthesized.

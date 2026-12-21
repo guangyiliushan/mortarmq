@@ -10,6 +10,8 @@ struct LoopState {
   visible_path : String
   acked_path : String
   metrics_path : String
+  last_key_path : String
+  last_value_path : String
 }
 
 ///|
@@ -47,10 +49,12 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       }
     }
     let mut pub_ok = true
+    let mut pub_key : BytesView = b""[:]
+    let mut pub_value : BytesView = b""[:]
     if head[4] == b'\x03' {
       pub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_pub(v.body) {
-          @protocol.Pub(_) => true
+          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; true }
           _ => false
         }
         _ => false
@@ -82,6 +86,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       state.publish_ok = state.publish_ok + 1UL
       @fs.write_file(state.visible_path, "1", sync=Full)
       @fs.write_file(state.metrics_path, "publish_ok=" + state.publish_ok.to_string() + " ack_ok=" + state.ack_ok.to_string() + "\n", sync=Full)
+      @fs.write_file(state.last_key_path, Bytes::makei(pub_key.length(), i => pub_key[i]), sync=Full)
+      @fs.write_file(state.last_value_path, Bytes::makei(pub_value.length(), i => pub_value[i]), sync=Full)
     } else if head[4] == b'\x05' && ack_ok && has_connected {
       state.acked = state.acked + 1UL
       state.ack_ok = state.ack_ok + 1UL
@@ -103,7 +109,8 @@ fn main {
     let dir = if args.length() > 2 { args[2] } else { "single-machine-state" }
     ignore(@fs.mkdir(dir, recursive=true, allow_exist=true))
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL,
-      visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt" }
+      visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt",
+      last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin" }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if read_flag(state.acked_path) { state.acked = 1UL }
     let server = @socket.TcpServer(@socket.Addr::parse(addr))
