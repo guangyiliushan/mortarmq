@@ -20,6 +20,8 @@ pub fn parse_body(BytesView) -> BodyResult
 
 pub fn parse_connect(BytesView) -> ConnectResult
 
+pub fn parse_declare(BytesView) -> DeclareResult
+
 pub fn parse_meta(BytesView) -> MetaResult
 
 pub fn parse_pub(BytesView) -> PubResult
@@ -96,6 +98,28 @@ pub(all) struct ConnectRequest {
 pub enum ConnectResult {
   Connect(ConnectRequest)
   ConnectInvalid(ConnectError)
+}
+
+pub enum DeclareError {
+  Body
+  Meta
+  FieldShape
+  FieldValue
+}
+
+pub(all) struct DeclareRequest {
+  action : UInt32
+  mutation : BytesView
+  expected_revision : UInt32
+  args : BytesView
+  topic_name : BytesView
+  partitions : UInt32
+  durability : UInt32
+}
+
+pub enum DeclareResult {
+  Declare(DeclareRequest)
+  DeclareInvalid(DeclareError)
 }
 
 pub enum FrameError {
