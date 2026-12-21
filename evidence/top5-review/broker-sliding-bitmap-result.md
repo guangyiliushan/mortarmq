@@ -21,7 +21,7 @@ No import of archive, old package, old opcode, old disk or old lease.
 - positive: out-of-order marks, duplicate mark, 256th accepted / 257th rejected,
   - independent set model; all pass.
 - negative (must red): mutate mark() to set floor = seq + 1 (max seen instead
-  of contiguous prefix) -> the out-of-order test fails (exit 1).
+  of contiguous prefix) -> Total tests: 4, passed: 1, failed: 3 (exit 2).
 
 ## Evidence
 
