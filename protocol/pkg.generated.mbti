@@ -20,6 +20,8 @@ pub fn parse_connect(BytesView) -> ConnectResult
 
 pub fn parse_meta(BytesView) -> MetaResult
 
+pub fn parse_pub(BytesView) -> PubResult
+
 // Errors
 
 // Types and methods
@@ -94,6 +96,30 @@ pub(all) struct MetaField {
 pub enum MetaResult {
   Meta(Array[MetaField])
   MetaInvalid(MetaError)
+}
+
+pub enum PubError {
+  Body
+  Meta
+  FieldShape
+  FieldValue
+}
+
+pub(all) struct PubRequest {
+  topic : UInt32
+  incarnation : BytesView
+  partition : UInt32
+  producer : UInt32
+  epoch : UInt32
+  sequence : UInt32
+  key : BytesView
+  header_count : UInt32
+  headers_raw : BytesView
+}
+
+pub enum PubResult {
+  Pub(PubRequest)
+  PubInvalid(PubError)
 }
 
 pub enum UvarError {
