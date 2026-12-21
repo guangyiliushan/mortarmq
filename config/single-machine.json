@@ -1,0 +1,14 @@
+{
+  "tenant": "a",
+  "namespace": "n",
+  "principal": "a",
+  "role": "reader",
+  "topic": "t",
+  "partition": 0,
+  "group": "g",
+  "max_count": 256,
+  "max_bytes": 2097152,
+  "listen_addr": "127.0.0.1:0",
+  "data_dir": "data/single-machine",
+  "note": "skeleton only; the single-machine walking skeleton is not implemented"
+}
