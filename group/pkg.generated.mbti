@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mortarmq/mainline/group"
+
+// Values
+pub const SLIDING_WINDOW_BITS : Int32 = 256
+
+// Errors
+
+// Types and methods
+pub struct SlidingBitmap {
+  // private fields
+}
+pub fn SlidingBitmap::is_marked(Self, UInt64) -> Bool
+pub fn SlidingBitmap::mark(Self, UInt64) -> Bool
+pub fn SlidingBitmap::new(UInt64) -> Self
+pub fn SlidingBitmap::watermark(Self) -> UInt64
+
+// Type aliases
+
+// Traits

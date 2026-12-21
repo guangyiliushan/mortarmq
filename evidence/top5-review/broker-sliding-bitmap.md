@@ -1,6 +1,6 @@
 # broker/sliding_bitmap.mbt — revalidation card
 
-- Status: REFERENCE (unverified candidate; no verdict yet)
+- Status: PORT (candidate; see result below)
 - Old source: `archive/legacy-2026-12-18/broker/sliding_bitmap.mbt`
 - Old source sha256: `b17e19095adac7fbcd7b7db2e521211b31a09f132ecdb36f40c316138f1d642b`
 - Old tests: `broker/sliding_bitmap_test.mbt`
@@ -17,4 +17,4 @@
 
 ## Verdict
 
-PENDING — write PORT / REFERENCE / DROP only after the evidence above is attached.
+PORT — candidate port group/sliding_bitmap.mbt passes its independent model tests. See [broker-sliding-bitmap-result.md](broker-sliding-bitmap-result.md).

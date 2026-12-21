@@ -1,6 +1,6 @@
 # Top five revalidation ledger
 
-State: OPEN — no candidate has a verdict yet. All five start at REFERENCE (never KEEP/PORT by default).
+State: OPEN — one of five has a verdict (broker/sliding_bitmap: PORT candidate); the other four start at REFERENCE.
 
 A candidate may become PORT only after: one non-empty revalidation, one independent re-run, a clean-tree compile+run of the row's positive and negative cases, and zero dependence on the old tree, old opcodes, old disk, or old lease.
 
