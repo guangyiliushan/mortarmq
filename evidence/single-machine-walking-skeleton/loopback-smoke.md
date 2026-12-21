@@ -46,3 +46,6 @@ LoopState has publish_ok and ack_ok; successful PUB and ACK write publish_ok=N a
 
 ## After capturing PUB key/value
 A successful PUB now writes parsed key bytes to last_key.bin and value bytes to last_value.bin. After the driver run those files are b"k1" and b"v" (the driver sent exactly those bytes): a byte-identical round trip. A real message_id was not synthesized.
+
+## After wiring DECLARE TOPIC_CREATE
+The driver now sends DECLARE action1 TOPIC_CREATE after CONNECT on the same connection: response DECLARE-OK, then the previous four steps. Full sequence is 6/6 PASS. SUB authorization and dual-window config are not implemented.

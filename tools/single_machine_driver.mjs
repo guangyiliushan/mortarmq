@@ -52,6 +52,13 @@ function ackBody() {
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }
 
+function declareBody() {
+  const name = Buffer.from('t1');
+  const args = Buffer.concat([u16(2), name, u16(1), Buffer.from([1])]);
+  const meta = Buffer.concat([fld(1, Buffer.from([1])), fld(3, Buffer.from('0123456789abcdef')), fld(5, u64(0)), fld(7, Buffer.concat([u32(args.length), args]))]);
+  return Buffer.concat([uv(meta.length), meta, uv(0)]);
+}
+
 function frameWith(op, body) {
   const b = Buffer.alloc(10 + body.length);
   b.writeUInt32BE(6 + body.length, 0); b[4] = op; b[5] = 0; b.writeUInt32BE(1, 6); body.copy(b, 10);
@@ -87,7 +94,7 @@ function runSeq(seq) {
   });
 }
 
-const seq = [[frameWith(0x01, connectBody()), 'CONNECT-OK\n'], [frameWith(0x03, pubBody()), 'PUB-OK\n'], [frameWith(0x0b, pullBody()), 'MSG\n'], [frameWith(0x05, ackBody()), 'ACK-OK\n'], [frameWith(0x0b, pullBody()), 'EMPTY\n']];
+const seq = [[frameWith(0x01, connectBody()), 'CONNECT-OK\n'], [frameWith(0x02, declareBody()), 'DECLARE-OK\n'], [frameWith(0x03, pubBody()), 'PUB-OK\n'], [frameWith(0x0b, pullBody()), 'MSG\n'], [frameWith(0x05, ackBody()), 'ACK-OK\n'], [frameWith(0x0b, pullBody()), 'EMPTY\n']];
 const ok = await runSeq(seq);
 console.log(ok ? 'single-machine driver: one-connection sequence PASS' : 'single-machine driver: one-connection sequence FAIL');
 process.exit(ok ? 0 : 1);
