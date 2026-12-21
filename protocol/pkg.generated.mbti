@@ -10,6 +10,10 @@ pub const MIN_LENGTH : UInt32 = 8
 
 pub fn decode_frame(BytesView) -> FrameResult
 
+pub fn decode_uvar32(BytesView) -> UvarResult
+
+pub fn encode_uvar32(UInt32) -> Bytes
+
 // Errors
 
 // Types and methods
@@ -31,6 +35,17 @@ pub struct FrameView {
   request_id : UInt32
   body : BytesView
   frame_len : Int32
+}
+
+pub enum UvarError {
+  Truncated
+  Overflow
+  NotMinimal
+}
+
+pub enum UvarResult {
+  Uvar(UInt32, Int32)
+  UvarInvalid(UvarError)
 }
 
 // Type aliases
