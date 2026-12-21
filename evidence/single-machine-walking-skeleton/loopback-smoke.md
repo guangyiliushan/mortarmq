@@ -49,3 +49,6 @@ A successful PUB now writes parsed key bytes to last_key.bin and value bytes to 
 
 ## After wiring DECLARE TOPIC_CREATE
 The driver now sends DECLARE action1 TOPIC_CREATE after CONNECT on the same connection: response DECLARE-OK, then the previous four steps. Full sequence is 6/6 PASS. SUB authorization and dual-window config are not implemented.
+
+## After wiring the SUB decoder
+The driver now sends SUB op 0x04 after DECLARE (topic5, incarnation16, partition FFFF, group g1, member1, mode0/life0/start0, credit_count256 credit_bytes2097152) and gets SUB-OK; sequence is 7/7 PASS. The dual-window numbers are parsed but no credit enforcement exists.

@@ -28,6 +28,8 @@ pub fn parse_pub(BytesView) -> PubResult
 
 pub fn parse_pull(BytesView) -> PullResult
 
+pub fn parse_sub(BytesView) -> SubResult
+
 // Errors
 
 // Types and methods
@@ -205,6 +207,31 @@ pub(all) struct PullRequest {
 pub enum PullResult {
   Pull(PullRequest)
   PullInvalid(PullError)
+}
+
+pub enum SubError {
+  Body
+  Meta
+  FieldShape
+  FieldValue
+}
+
+pub(all) struct SubRequest {
+  topic : UInt32
+  incarnation : BytesView
+  partition : UInt32
+  group : BytesView
+  member_id : UInt32
+  mode : UInt32
+  life : UInt32
+  start : UInt32
+  credit_count : UInt32
+  credit_bytes : UInt32
+}
+
+pub enum SubResult {
+  Sub(SubRequest)
+  SubInvalid(SubError)
 }
 
 pub enum UvarError {
