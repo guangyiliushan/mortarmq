@@ -165,3 +165,9 @@ with HTTP 200 OK; after args[6]=admin-only the admin /healthz stays 200
 while the business driver times out (exit1) -> loop fails. Normal mode
 still driver PASS. No real /healthz state, no TLS; other must-red (auto
 echo) not done.
+## After the R3 auto-echo must-red control
+
+tools/single_machine_red_auto_echo.mjs starts an in-process net server that
+answers the driver sequence with fixed OK lines (no Store/data.bin/witness).
+The driver PASSes 7/7; the server has no persistence, so it cannot fill the
+evidence -> CAUGHT. This is the last of the three must-red controls.

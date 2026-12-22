@@ -24,7 +24,7 @@ Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
 - tools/single_machine_reconcile.mjs: records=2 last_message_id=...002 key_value_byte_equal=true witness commit.0 gen2 commit_end3 end238 sha match -> reconcile PASS (self-run)
 - token-file ACL: config/single-machine.tokens (digest sha256) authorizes tenant a ns n reader; driver PASS; bad token -> CONNECT-BAD and dir before==after (commit.0/1 only) -> auth-negative PASS; valid_token_file rejects duplicate digest/unknown role/empty field (self-run)
 - telemetry/metric_registry.mbt: 15 ADR-801 metric defs + render_business; metrics.txt now Prometheus lines produced_total{topic="t"} 1 / delivered_total{topic="t"} 1 after driver (self-run)
-- must-red R2: brokerlet arg early-pub-ok skips data.bin but driver PASS; produced=1 with no data.bin -> red check caught (tools/single_machine_red_early_pub.mjs exit0; self-run)- must-red R1: admin /healthz on args[5] returns 200 OK; args[6]=admin-only keeps health 200 but driver timeout exit1 -> loop fails (self-run)
+- must-red R2: brokerlet arg early-pub-ok skips data.bin but driver PASS; produced=1 with no data.bin -> red check caught (tools/single_machine_red_early_pub.mjs exit0; self-run)- must-red R1: admin /healthz on args[5] returns 200 OK; args[6]=admin-only keeps health 200 but driver timeout exit1 -> loop fails (self-run)- must-red R3: single_machine_red_auto_echo.mjs: in-process auto-echo server passes the driver 7/7 with no data.bin/witness -> cannot fill persistence evidence (self-run)
 
 ## NOT done (still blocks calling this the gate)
 
