@@ -127,3 +127,11 @@ group_ledger.bin on claim and ack; startup loads it (then replays acked
 1..n). After one driver: 36 B, af 1, sf 1, ver 2, n 1, claimed 1.
 After restart and a second driver: 44 B, af 2, sf 2, ver 4, n 2. Still
 no committed group-log command index beyond the ledger version.
+## After the reconcile check
+
+tools/single_machine_reconcile.mjs decodes data.bin, checks base_offset
+continuity, key/value == last_key.bin/last_value.bin (byte equal), message_id
+uniqueness, and the highest witness (commit_end = records+1, end_byte =
+data length, prefix_hash = sha256). On the two-run state: records=2,
+last_message_id=...0002, key_value_byte_equal=true, witness commit.0 gen2
+commit_end3 end238; reconcile PASS. Self-run only.

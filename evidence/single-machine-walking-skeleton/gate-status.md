@@ -21,6 +21,7 @@ Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
 - docs/05 §2.1 record batches append to data.bin on PUB and restart reads visible_tail from them (two runs: 2 batches 238B, acked=2; restart PULL EMPTY; not a full durable Store yet)
 - commit.0/commit.1 128B commit witness: startup genesis gen0, after PUB writes alternate slot gen+1 (commit_end=new_tail+1, applied_end=old visible+1, visible_tail=old, end_byte=new byte len, prefix_hash=SHA-256(data.bin)); startup checks same-generation dual-slot content and prefix_hash/commit_end
 - group/ack_ledger.mbt ACK ledger wired: PULL claims ledger.next_seq, ACK acks and sets acked=ack_floor; group_ledger.bin snapshot (ack_floor settled_floor version claimed) written on claim/ack and loaded at startup
+- tools/single_machine_reconcile.mjs: records=2 last_message_id=...002 key_value_byte_equal=true witness commit.0 gen2 commit_end3 end238 sha match -> reconcile PASS (self-run)
 
 ## NOT done (still blocks calling this the gate)
 
