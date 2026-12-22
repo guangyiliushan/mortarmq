@@ -135,3 +135,11 @@ uniqueness, and the highest witness (commit_end = records+1, end_byte =
 data length, prefix_hash = sha256). On the two-run state: records=2,
 last_message_id=...0002, key_value_byte_equal=true, witness commit.0 gen2
 commit_end3 end238; reconcile PASS. Self-run only.
+## After the token-file ACL
+
+config/single-machine.tokens holds digest<TAB>tenant<TAB>principal<TAB>namespace<TAB>role
+for token "tok" (sha256 1a7674...). CONNECT now calls auth.is_authorized on
+the file bytes instead of a literal token compare. With the file: driver
+7/7 PASS. tools/single_machine_auth_negative.mjs sends token "bad" ->
+CONNECT-BAD; the state dir before and after is identical (commit.0/1 only).
+Duplicate digest, unknown role etc. validation is not implemented yet.

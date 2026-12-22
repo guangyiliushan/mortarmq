@@ -8,5 +8,6 @@ import {
   "mortarmq/mainline/protocol",
   "mortarmq/mainline/store_native",
   "mortarmq/mainline/group",
+  "mortarmq/mainline/auth",
   "moonbitlang/core/env",
 }

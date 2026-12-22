@@ -21,6 +21,7 @@ struct LoopState {
   mut witness_generation : UInt64
   mut witness_slot : Byte
   mut ledger : @group.AckLedger
+  mut token_data : Bytes
 }
 
 ///|
@@ -51,7 +52,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x01' {
       connect_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_connect(v.body) {
-          @protocol.Connect(r) => r.token.length() == 3 && r.token[0] == b't' && r.token[1] == b'o' && r.token[2] == b'k'
+          @protocol.Connect(r) => @auth.is_authorized(state.token_data, r.token, r.tenant, r.ns)
           _ => false
         }
         _ => false
@@ -191,9 +192,11 @@ fn main {
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
-      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL) }
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"" }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
+    let token_path = if args.length() > 3 { args[3] } else { dir + "/tokens" }
+    if @fs.exists(token_path) { state.token_data = @fs.read_file(token_path).binary() }
     let mut li = 1UL
     while li <= state.acked {
       ignore(state.ledger.claim(li))
