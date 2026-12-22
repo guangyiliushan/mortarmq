@@ -2,7 +2,7 @@
 
 Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
 
-## Proven so far (self-run)
+## Proven so far (self-run; not exit evidence)
 
 - [x] real loopback listener via moonbitlang/async and a 10-byte v1 header parser
 - [x] one-connection sequence CONNECT -> PUB -> PULL -> MSG -> ACK -> PULL -> EMPTY (driver PASS 5/5)
@@ -13,15 +13,21 @@ Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
 - [x] file visible/acked flag survives one process restart and PULL returns EMPTY
 - [x] three order-witness red traces (model only); negative wire tests for bad body
 
+## Partial progress toward exit items (not exit evidence; not passed)
+
+- two independent empty directories: e2-a and e2-b both 5/5 PASS (partial loop only)
+- DECLARE TOPIC_CREATE + SUB parse wired (DECLARE-OK / SUB-OK), credit_count/bytes fields parsed (no credit enforcement, no real authorization)
+- claim marker claim.txt written on the MSG-producing PULL path before reply (no group ledger); ACK-after-group-commit still missing
+
 ## NOT done (still blocks calling this the gate)
 
-- [x] two independent empty directories: e2-a and e2-b both 5/5 PASS (partial loop only)
-- [x] DECLARE TOPIC_CREATE + SUB parse wired (DECLARE-OK / SUB-OK), credit_count/bytes fields parsed (no credit enforcement, no real authorization)
 - [ ] same event id key/value byte-identical comparison
-- [x] claim marker claim.txt written on the MSG-producing PULL path before reply (no group ledger); ACK-after-group-commit still missing
 - [ ] durable Store, record, sequence, message_id, visibility guarantee
 - [ ] kill/restart reconciliation of on-disk records
 - [ ] auth failure zero disk side effect under the real token-file ACL
 - [ ] real business metric registry (metrics.txt is a minimal counter)
 - [ ] must-red: stop business listener keep health endpoint; cut STORE_APPLY -> PUB_OK; auto echo cannot pass
 - [ ] component-owner sign-off (still PENDING)
+
+Only this status line and the sign-off state count: checkbox marks above are
+not gate evidence.

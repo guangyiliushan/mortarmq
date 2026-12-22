@@ -1,7 +1,6 @@
 # Single-machine walking skeleton — gate open
 
-Date: 2026-12-21. State: OPEN — the five revalidation verdicts are done; no
-single-machine round-trip implementation exists yet.
+Date: 2026-12-21. State: see gate-status.md (PARTIAL; not signed, not the gate).
 
 ## Gate (from the roadmap)
 
@@ -44,7 +43,7 @@ interface, state write ownership, and success time point for this gate.
 ## First work items
 
 1. [DONE] Six-operation contract subset needed by the loop: append / read_range / stat / lease — see ../../store_api/contract-subset.md.
-2. [PARTIAL] Minimal config and process entry for one brokerlet (business listener) plus one native Store: config/single-machine.json and cmd/{brokerlet,controller,ctl} skeletons exist; listener and store are NOT wired.
+2. [PARTIAL] Minimal config and process entry for one brokerlet (business listener) plus one native Store: config/single-machine.json and cmd/{brokerlet,controller,ctl} skeletons exist; listener is partially wired; store is NOT wired.
 3. External driver: CONNECT -> auth -> PUB -> PULL -> ACK on loopback; unique
    event id; measure the ordering witness (claim before send; ACK after group
    commit).
@@ -52,7 +51,7 @@ interface, state write ownership, and success time point for this gate.
 5. Auth-failure negative: no acceptance, no disk write.
 6. Red controls from the gate list.
 
-Status of each: NOT STARTED.
+Status: see gate-status.md.
 
 ## Ordering witness model (not an exit-gate run)
 

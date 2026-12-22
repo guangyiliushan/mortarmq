@@ -11,6 +11,7 @@
     "MSG",
     "ACK",
     "GROUP_COMMIT",
+    "GROUP_APPLY",
     "ACK_OK",
     "KILL_RESTART",
     "REPULL_EMPTY"
@@ -27,6 +28,7 @@
     "MSG",
     "ACK",
     "GROUP_COMMIT",
+    "GROUP_APPLY",
     "ACK_OK",
     "KILL_RESTART",
     "REPULL_EMPTY"
@@ -44,6 +46,24 @@
     "ACK",
     "ACK_OK",
     "GROUP_COMMIT",
+    "GROUP_APPLY",
+    "KILL_RESTART",
+    "REPULL_EMPTY"
+  ],
+  "ack_before_group_apply": [
+    "CONNECT",
+    "AUTH",
+    "PUB",
+    "STORE_COMMIT",
+    "STORE_APPLY",
+    "PUB_OK",
+    "PULL",
+    "CLAIM",
+    "MSG",
+    "ACK",
+    "GROUP_COMMIT",
+    "ACK_OK",
+    "GROUP_APPLY",
     "KILL_RESTART",
     "REPULL_EMPTY"
   ],
@@ -59,6 +79,7 @@
     "CLAIM",
     "ACK",
     "GROUP_COMMIT",
+    "GROUP_APPLY",
     "ACK_OK",
     "KILL_RESTART",
     "REPULL_EMPTY"

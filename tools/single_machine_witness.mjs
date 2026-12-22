@@ -15,7 +15,7 @@ function check(name, a) {
   before('CONNECT', 'AUTH'); before('AUTH', 'PUB'); before('PUB', 'STORE_COMMIT');
   before('STORE_COMMIT', 'STORE_APPLY'); before('STORE_APPLY', 'PUB_OK'); before('PUB_OK', 'PULL');
   before('PULL', 'CLAIM'); before('CLAIM', 'MSG'); before('MSG', 'ACK'); before('ACK', 'GROUP_COMMIT');
-  before('GROUP_COMMIT', 'ACK_OK'); before('ACK_OK', 'KILL_RESTART'); before('KILL_RESTART', 'REPULL_EMPTY');
+  before('GROUP_COMMIT', 'GROUP_APPLY'); before('GROUP_APPLY', 'ACK_OK'); before('ACK_OK', 'KILL_RESTART'); before('KILL_RESTART', 'REPULL_EMPTY');
   return errs;
 }
 
