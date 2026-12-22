@@ -60,3 +60,15 @@ test "commit witness rejects bad crc and bad magic" {
     _ => fail("expected BadMagic")
   }
 }
+///|
+test "same-generation witness content ignores only slot" {
+  let a = @store_native.witness_initial(b'\x00')
+  let b = @store_native.witness_initial(b'\x01')
+  assert_eq(@store_native.same_witness_content(a, b), true)
+  let c : @store_native.CommitWitness = {
+    slot: b'\x01', generation: 0UL, log_id: Bytes::makei(32, i => i.to_byte()),
+    commit_end: 1UL, applied_end: 1UL, visible_tail: 0UL,
+    segment_generation: 0UL, end_byte: 0UL, prefix_hash: Bytes::makei(32, i => i.to_byte()),
+  }
+  assert_eq(@store_native.same_witness_content(a, c), false)
+}

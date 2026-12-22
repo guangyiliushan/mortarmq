@@ -192,32 +192,42 @@ fn main {
         _ => ()
       }
     }
-    let mut has_witness = false
-    let mut wg = 0UL
-    let mut wslot : Byte = b'\x00'
+    let mut has0 = false
+    let mut has1 = false
+    let mut w0 = @store_native.witness_initial(b'\x00')
+    let mut w1 = @store_native.witness_initial(b'\x01')
     if @fs.exists(state.commit0_path) {
       match @store_native.decode_witness(@fs.read_file(state.commit0_path).binary()[:]) {
-        @store_native.Witness(w) => { has_witness = true; wg = w.generation; wslot = w.slot }
+        @store_native.Witness(w) => { has0 = true; w0 = w }
         _ => ()
       }
     }
     if @fs.exists(state.commit1_path) {
       match @store_native.decode_witness(@fs.read_file(state.commit1_path).binary()[:]) {
-        @store_native.Witness(w) => {
-          if !has_witness || w.generation > wg { wg = w.generation; wslot = w.slot }
-          has_witness = true
-        }
+        @store_native.Witness(w) => { has1 = true; w1 = w }
         _ => ()
       }
     }
+    if has0 && has1 && w0.generation == w1.generation && !@store_native.same_witness_content(w0, w1) {
+      println("commit witness conflict: same generation differs")
+      return
+    }
+    let mut chosen = @store_native.witness_initial(b'\x00')
+    let mut has_witness = false
+    if has0 { chosen = w0; has_witness = true }
+    if has1 && (!has_witness || w1.generation > chosen.generation) { chosen = w1; has_witness = true }
     if !has_witness {
       @fs.write_file(state.commit0_path, @store_native.encode_witness(@store_native.witness_initial(b'\x00')), sync=Full)
       @fs.write_file(state.commit1_path, @store_native.encode_witness(@store_native.witness_initial(b'\x01')), sync=Full)
-      wg = 0UL
-      wslot = b'\x00'
+    } else {
+      if @fs.exists(state.data_path) {
+        let digest = @store_native.sha256(@fs.read_file(state.data_path).binary()[:])
+        if chosen.prefix_hash != digest { println("commit witness prefix hash mismatch"); return }
+      }
+      if chosen.commit_end != state.visible_tail + 1UL { println("commit witness commit_end mismatch"); return }
     }
-    state.witness_generation = wg
-    state.witness_slot = wslot
+    state.witness_generation = chosen.generation
+    state.witness_slot = chosen.slot
     let server = @socket.TcpServer(@socket.Addr::parse(addr))
     println("brokerlet listening on " + addr)
     while true {

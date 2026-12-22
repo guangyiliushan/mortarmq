@@ -135,3 +135,15 @@ pub fn decode_witness(data : BytesView) -> WitnessResult {
     prefix_hash: data[88:120].to_owned(),
   })
 }
+///|
+/// docs/05 §6.2: same-generation dual slots must agree except slot (and CRC).
+pub fn same_witness_content(a : CommitWitness, b : CommitWitness) -> Bool {
+  a.generation == b.generation &&
+  a.log_id == b.log_id &&
+  a.commit_end == b.commit_end &&
+  a.applied_end == b.applied_end &&
+  a.visible_tail == b.visible_tail &&
+  a.segment_generation == b.segment_generation &&
+  a.end_byte == b.end_byte &&
+  a.prefix_hash == b.prefix_hash
+}

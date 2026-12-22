@@ -96,3 +96,11 @@ the PUB witness now sets prefix_hash = SHA-256(data.bin) and matches the
 file bytes (data sha cc48e049... matches witness[88:120]). The initial
 witness still carries SHA-256 of the empty string. Same-generation dual-slot
 consistency check is still not done.
+## After the dual-slot consistency check
+
+startup now compares the two decoded witnesses when they share a generation:
+same_witness_content requires every field except slot/CRC to match; a
+mismatch prints "commit witness conflict" and returns without serving. It
+also checks chosen.prefix_hash == SHA-256(data.bin) and commit_end ==
+visible_tail + 1. One driver run + restart recheck still passes (EMPTY).
+A missing/invalid slot is still skipped rather than halted.
