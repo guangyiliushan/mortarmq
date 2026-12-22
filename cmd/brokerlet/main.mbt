@@ -84,7 +84,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x03' {
       pub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_pub(v.body) {
-          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; if has_connected { state.msg_topic = r.topic; state.msg_incarnation = r.incarnation.to_owned(); state.msg_partition = r.partition }; true }
+          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; if has_connected && state.role_code == 2U { state.msg_topic = r.topic; state.msg_incarnation = r.incarnation.to_owned(); state.msg_partition = r.partition }; true }
           _ => false
         }
         _ => false
@@ -115,12 +115,12 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       sub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_sub(v.body) {
           @protocol.Sub(r) => {
-            if has_connected && state.topic_declared && state.role_code != 0U {
+            if has_connected && state.topic_declared && state.role_code != 0U && r.credit_count > 0U && r.credit_bytes > 0U {
               state.subscription_authorized = true
               state.credit = @flow_control.CreditWindow::new(r.credit_count, r.credit_bytes)
               state.msg_group = r.group.to_owned()
               state.msg_member = r.member_id
-              r.credit_count > 0U && r.credit_bytes > 0U
+              true
             } else { false }
           }
           _ => false

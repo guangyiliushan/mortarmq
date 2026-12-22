@@ -29,3 +29,7 @@ Re-review still required; gate remains PARTIAL / not signed.
   unauth declare/sub/credit -> AUTH-REQUIRED and no persisted effect; byte-window 1B -> EMPTY;
   message-id 0A MSG has message_id/key/value; preack-restart re-delivers claim; after-ack restart EMPTY;
   reader PUB-DENIED with no data.bin; auth-negative PASS; R3 auto echo CAUGHT.
+- F-02 follow-up 2 (self red-team): a zero-window SUB returned SUB-BAD but had already set
+  subscription_authorized and a zero credit window; a following CREDIT_SET then allowed PULL. The SUB
+  condition now validates credit_count>0 && credit_bytes>0 before any state change (rejected SUB -> PULL EMPTY).
+  Connected reader PUB's msg_* assignment also requires role_code==2.

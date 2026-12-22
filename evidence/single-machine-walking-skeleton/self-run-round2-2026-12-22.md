@@ -17,6 +17,7 @@ Baseline: work/rebuild @ HEAD after cce7687, 6c6bde1 and the F-06 credit follow-
   - preack-restart: unacked persisted claim re-delivered after restart; second PULL before ACK EMPTY; ACK-OK -> floor 1 -> EMPTY
   - after-ack restart: PULL EMPTY
   - reader-pub: PUB-DENIED, no data.bin
+  - sub-zero-credit: SUB(0,0) -> SUB-BAD, CREDIT_SET -> CREDIT-OK, PULL -> EMPTY (no bypass)
 - auth-negative: CONNECT-BAD, dir before == after
 - R3 auto echo: driver 8/8 then CAUGHT (no data.bin/witness), exit 0
 - doc-lint 20 files / 62 links / 0 broken; boundary 50 source files / 0 problems
