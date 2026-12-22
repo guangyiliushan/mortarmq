@@ -22,6 +22,7 @@ Baseline: work/rebuild @ HEAD after cce7687, 6c6bde1 and the F-06 credit follow-
   - reader-after-writer: writer 119B then reader PUB -> PUB-DENIED, data.bin stays 119B
   - window boundary: MSG frame B=146 -> bytes 145 EMPTY, 146 MSG, 147 MSG
 - auth-negative: CONNECT-BAD, dir before == after
+- R2 early-pub-ok: driver 8/8 then timing witness CAUGHT (fault-key fallback; no data.bin)
 - R3 auto echo: driver 8/8 then CAUGHT (no data.bin/witness), exit 0
 - doc-lint 20 files / 62 links / 0 broken; boundary 50 source files / 0 problems
 

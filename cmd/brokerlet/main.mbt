@@ -35,6 +35,8 @@ struct LoopState {
   mut pending_seq : UInt64
   mut pending_delivery : UInt64
   mut pending_bytes : UInt64
+  mut fault_key : Bytes
+  mut fault_value : Bytes
 }
 
 ///|
@@ -183,6 +185,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       if state.fault_early_pub_ok {
         state.visible_tail = state.visible_tail + 1UL
         state.publish_ok = state.publish_ok + 1UL
+        state.fault_key = Bytes::makei(pub_key.length(), i => pub_key[i])
+        state.fault_value = Bytes::makei(pub_value.length(), i => pub_value[i])
         @fs.write_file(state.metrics_path, @telemetry.render_e2(state.publish_ok, state.ack_ok, state.visible_tail, state.visible_tail - state.acked, state.visible_tail - state.acked), sync=Full)
       } else {
       let new_tail = state.visible_tail + 1UL
@@ -254,6 +258,11 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
           }
           _ => ()
         }
+      }
+      if state.fault_early_pub_ok && rec_value.length() == 0 && rec_key.length() == 0 {
+        rec_key = state.fault_key
+        rec_value = state.fault_value
+        rec_mid = Bytes::makei(16, i => if i == 15 { seq.to_uint().to_byte() } else { b'\x00' })
       }
       let rid = (full[6].to_uint() << 24) | (full[7].to_uint() << 16) | (full[8].to_uint() << 8) | full[9].to_uint()
       let msgf : @protocol.MsgFields = {
@@ -340,7 +349,7 @@ fn main {
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
-      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U, msg_topic: 0U, msg_incarnation: b"", msg_partition: 0U, msg_group: b"", msg_member: 0U, pending_seq: 0UL, pending_delivery: 0UL, pending_bytes: 0UL }
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U, msg_topic: 0U, msg_incarnation: b"", msg_partition: 0U, msg_group: b"", msg_member: 0U, pending_seq: 0UL, pending_delivery: 0UL, pending_bytes: 0UL, fault_key: b"", fault_value: b"" }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
     let token_path = if args.length() > 3 { args[3] } else { dir + "/tokens" }

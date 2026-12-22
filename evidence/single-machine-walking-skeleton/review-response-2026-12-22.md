@@ -37,3 +37,6 @@ Re-review still required; gate remains PARTIAL / not signed.
   member_id, membership, assignment and ownership against the authenticated subscription/pending delivery; mismatches
   are ACK-BAD and the ledger is unchanged. An accepted SUB now restores msg_topic/msg_incarnation (needed after a
   restart), and the driver's SUB group instance is 16B so the G fields agree.
+- R2 follow-up: after F-04 the early-pub-ok path produced an empty 0A MSG (no data record) so the driver was not 8/8.
+  In the fault build only, state keeps fault_key/fault_value and PULL falls back to them when the record is absent;
+  driver 8/8 returns, and single_machine_red_early_pub still reports timing witness CAUGHT (no data.bin).
