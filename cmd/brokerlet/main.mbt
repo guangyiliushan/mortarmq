@@ -154,7 +154,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       state.visible_tail = new_tail
       state.publish_ok = state.publish_ok + 1UL
       @fs.write_file(state.visible_path, "1", sync=Full)
-      @fs.write_file(state.metrics_path, "publish_ok=" + state.publish_ok.to_string() + " ack_ok=" + state.ack_ok.to_string() + "\n", sync=Full)
+      @fs.write_file(state.metrics_path, @telemetry.render_business(state.publish_ok, state.ack_ok), sync=Full)
       @fs.write_file(state.last_key_path, Bytes::makei(pub_key.length(), i => pub_key[i]), sync=Full)
       @fs.write_file(state.last_value_path, Bytes::makei(pub_value.length(), i => pub_value[i]), sync=Full)
     } else if head[4] == b'\x0B' && pull_ok && has_connected && state.visible_tail > state.acked {
@@ -171,7 +171,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         state.acked = state.ledger.ack_floor()
         state.ack_ok = state.ack_ok + 1UL
         @fs.write_file(state.acked_path, state.acked.to_string(), sync=Full)
-        @fs.write_file(state.metrics_path, "publish_ok=" + state.publish_ok.to_string() + " ack_ok=" + state.ack_ok.to_string() + "\n", sync=Full)
+        @fs.write_file(state.metrics_path, @telemetry.render_business(state.publish_ok, state.ack_ok), sync=Full)
         @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     }

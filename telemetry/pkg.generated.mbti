@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mortarmq/mainline/telemetry"
+
+// Values
+pub fn core_metrics() -> Array[MetricDef]
+
+pub fn is_registered(String) -> Bool
+
+pub fn render_business(UInt64, UInt64) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct MetricDef {
+  name : String
+  kind : MetricKind
+  unit : String
+  labels : String
+}
+
+pub enum MetricKind {
+  Counter
+  Gauge
+}
+
+// Type aliases
+
+// Traits

@@ -143,3 +143,11 @@ the file bytes instead of a literal token compare. With the file: driver
 7/7 PASS. tools/single_machine_auth_negative.mjs sends token "bad" ->
 CONNECT-BAD; the state dir before and after is identical (commit.0/1 only).
 valid_token_file rejects duplicate digest, unknown role, empty field and non-64 hex digest (tests added); is_authorized rejects the whole file when invalid.
+## After the metric registry
+
+telemetry/metric_registry.mbt registers the 15 docs/09 ADR-801 core
+metric defs; render_business emits the two E2 business counters in
+Prometheus text. After a driver run metrics.txt is:
+mortarmq_topic_messages_produced_total{topic="t"} 1 and
+mortarmq_topic_messages_delivered_total{topic="t"} 1. Full scrape,
+labels validation and other 13 metrics not wired.
