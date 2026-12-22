@@ -14,6 +14,7 @@ struct LoopState {
   claim_path : String
   last_key_path : String
   last_value_path : String
+  data_path : String
 }
 
 ///|
@@ -104,7 +105,28 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     }
     if head[4] == b'\x01' && connect_ok { has_connected = true }
     if head[4] == b'\x03' && pub_ok && has_connected {
-      state.visible_tail = state.visible_tail + 1UL
+      let new_tail = state.visible_tail + 1UL
+      let message_id = Bytes::makei(16, i => if i == 15 { new_tail.to_uint().to_byte() } else { b'\x00' })
+      let record : @store_native.RecordDraft = {
+        message_id,
+        visible_time: 1UL,
+        append_time: 1UL,
+        producer_seq: new_tail,
+        key: Bytes::makei(pub_key.length(), i => pub_key[i]),
+        headers: b"",
+        value: Bytes::makei(pub_value.length(), i => pub_value[i]),
+      }
+      let meta : @store_native.BatchMeta = {
+        base_offset: 0UL,
+        producer_epoch: 1U,
+        first_timestamp: 1UL,
+        max_timestamp: 1UL,
+        producer_id: 7UL,
+        first_sequence: 1UL,
+        leader_epoch: 1UL,
+      }
+      @fs.write_file(state.data_path, @store_native.encode_batch(meta, [record]), sync=Full)
+      state.visible_tail = new_tail
       state.publish_ok = state.publish_ok + 1UL
       @fs.write_file(state.visible_path, "1", sync=Full)
       @fs.write_file(state.metrics_path, "publish_ok=" + state.publish_ok.to_string() + " ack_ok=" + state.ack_ok.to_string() + "\n", sync=Full)
@@ -135,9 +157,15 @@ fn main {
     ignore(@fs.mkdir(dir, recursive=true, allow_exist=true))
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
-      last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin" }
+      last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin" }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if read_flag(state.acked_path) { state.acked = 1UL }
+    if @fs.exists(state.data_path) {
+      match @store_native.decode_batch(@fs.read_file(state.data_path).binary()[:]) {
+        @store_native.Batch(dec) => { state.visible_tail = dec.records.length().to_uint64() }
+        _ => ()
+      }
+    }
     let server = @socket.TcpServer(@socket.Addr::parse(addr))
     println("brokerlet listening on " + addr)
     while true {

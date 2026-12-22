@@ -55,3 +55,12 @@ The driver now sends SUB op 0x04 after DECLARE (topic5, incarnation16, partition
 
 ## After the claim marker
 A MSG-producing PULL (visible_tail>acked) now writes claim.txt=claim_count (observed 1) before the MSG reply; this stands for claim-before-send. There is no group ledger or real ACK commit ordering yet.
+
+## After the record batch file
+
+A successful PUB now builds a docs/05 §2.1 v3 record batch (64 B header +
+one record, CRC32C; message_id 16 B, visible_time, producer_seq, key, value)
+and writes it to data.bin (sync=Full) before PUB-OK. Restart reads the record
+batch to set visible_tail; one connection then PULL gives EMPTY (acked.txt).
+Observed: data.bin 119 bytes, format 3, codec 0, count 1. This is one record
+batch file, not a durable Store: no append/commit witness, no group ledger.

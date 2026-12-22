@@ -6,5 +6,6 @@ import {
   "moonbitlang/async/fs",
   "moonbitlang/async/socket",
   "mortarmq/mainline/protocol",
+  "mortarmq/mainline/store_native",
   "moonbitlang/core/env",
 }

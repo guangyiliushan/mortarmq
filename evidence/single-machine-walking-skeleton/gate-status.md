@@ -18,6 +18,7 @@ Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
 - two independent empty directories: e2-a and e2-b both 5/5 PASS (partial loop only)
 - DECLARE TOPIC_CREATE + SUB parse wired (DECLARE-OK / SUB-OK), credit_count/bytes fields parsed (no credit enforcement, no real authorization)
 - claim marker claim.txt written on the MSG-producing PULL path before reply (no group ledger); ACK-after-group-commit still missing
+- one docs/05 §2.1 record batch written to data.bin on PUB (one record: message_id 16B, visible_time, producer_seq, key, value); restart reads visible_tail from it (not a full durable Store yet)
 
 ## NOT done (still blocks calling this the gate)
 
