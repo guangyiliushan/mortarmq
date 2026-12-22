@@ -80,3 +80,12 @@ applied_end, visible_tail, segment_generation, end_byte, prefix_hash,
 CRC32C) and the generation-0 initial value (commit_end/applied_end=1,
 prefix_hash=SHA-256 empty). Pure codec only: the two-slot rotation and
 write-before-apply wiring are not done yet.
+## After the commit witness wiring
+
+Startup with no witness writes commit.0 (slot 0, gen 0) and commit.1
+(slot 1, gen 0): commit_end/applied_end=1, visible_tail=0, end_byte=0.
+After one driver run commit.1 = gen 1, commit_end 2, applied_end 1,
+visible_tail 0, end_byte 119. After restart and a second driver run
+commit.0 = gen 2, commit_end 3, applied_end 2, visible_tail 1,
+end_byte 238; commit.1 keeps gen 1. Restart picks the highest generation.
+prefix_hash is still zeroed and no cross-slot same-generation check is done.

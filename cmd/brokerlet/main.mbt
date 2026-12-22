@@ -15,6 +15,10 @@ struct LoopState {
   last_key_path : String
   last_value_path : String
   data_path : String
+  commit0_path : String
+  commit1_path : String
+  mut witness_generation : UInt64
+  mut witness_slot : Byte
 }
 
 ///|
@@ -126,6 +130,23 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         leader_epoch: 1UL,
       }
       @fs.write_file(state.data_path, @store_native.encode_batch(meta, [record]), create_mode=OpenOrCreate, append=true, sync=Full)
+      let new_end = @fs.read_file(state.data_path).binary().length().to_uint64()
+      let next_slot : Byte = if state.witness_slot == b'\x00' { b'\x01' } else { b'\x00' }
+      let witness : @store_native.CommitWitness = {
+        slot: next_slot,
+        generation: state.witness_generation + 1UL,
+        log_id: Bytes::makei(32, _ => b'\x00'),
+        commit_end: new_tail + 1UL,
+        applied_end: state.visible_tail + 1UL,
+        visible_tail: state.visible_tail,
+        segment_generation: 0UL,
+        end_byte: new_end,
+        prefix_hash: Bytes::makei(32, _ => b'\x00'),
+      }
+      let cpath = if next_slot == b'\x00' { state.commit0_path } else { state.commit1_path }
+      @fs.write_file(cpath, @store_native.encode_witness(witness), sync=Full)
+      state.witness_generation = state.witness_generation + 1UL
+      state.witness_slot = next_slot
       state.visible_tail = new_tail
       state.publish_ok = state.publish_ok + 1UL
       @fs.write_file(state.visible_path, "1", sync=Full)
@@ -157,7 +178,8 @@ fn main {
     ignore(@fs.mkdir(dir, recursive=true, allow_exist=true))
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
-      last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin" }
+      last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin",
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00' }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
     if @fs.exists(state.data_path) {
@@ -170,6 +192,32 @@ fn main {
         _ => ()
       }
     }
+    let mut has_witness = false
+    let mut wg = 0UL
+    let mut wslot : Byte = b'\x00'
+    if @fs.exists(state.commit0_path) {
+      match @store_native.decode_witness(@fs.read_file(state.commit0_path).binary()[:]) {
+        @store_native.Witness(w) => { has_witness = true; wg = w.generation; wslot = w.slot }
+        _ => ()
+      }
+    }
+    if @fs.exists(state.commit1_path) {
+      match @store_native.decode_witness(@fs.read_file(state.commit1_path).binary()[:]) {
+        @store_native.Witness(w) => {
+          if !has_witness || w.generation > wg { wg = w.generation; wslot = w.slot }
+          has_witness = true
+        }
+        _ => ()
+      }
+    }
+    if !has_witness {
+      @fs.write_file(state.commit0_path, @store_native.encode_witness(@store_native.witness_initial(b'\x00')), sync=Full)
+      @fs.write_file(state.commit1_path, @store_native.encode_witness(@store_native.witness_initial(b'\x01')), sync=Full)
+      wg = 0UL
+      wslot = b'\x00'
+    }
+    state.witness_generation = wg
+    state.witness_slot = wslot
     let server = @socket.TcpServer(@socket.Addr::parse(addr))
     println("brokerlet listening on " + addr)
     while true {
