@@ -79,3 +79,5 @@ Still open from round2: PULL terminal OK/ERR; group responsibility/attempt ledge
 Round2 follow-up (this commit): F-06 now requires subscription_authorized/subscription==1/membership/assignment/credit_epoch==1
 and grant_seq continuous from 1, cached same-grant same-args returns original CREDIT-OK without re-applying; wrong grant99/epoch99
 -> CREDIT-BAD. F-07 duplicate identical terminal ACK now ACK-OK with no ledger change (last_ack cache). credits probe passes.
+Round2 F-05 follow-up: PULL now also requires its G.group_instance to equal the current subscription's derived group_instance
+(state.msg_group = sha256(group S)[0:16]); driver computes the same hash for PULL G. Wrong-group PULL is not delivered.

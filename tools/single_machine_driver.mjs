@@ -2,6 +2,7 @@
 // External loopback driver for the single-machine walking-skeleton smoke.
 // CONNECT now carries the real 10-field meta table; the other ops are shaped.
 import net from 'node:net';
+import crypto from 'node:crypto';
 
 const target = process.argv[2] || '127.0.0.1:18080';
 const [host, portText] = target.split(':');
@@ -39,7 +40,8 @@ function pubBody() {
 }
 
 function pullBody() {
-  const g = Buffer.concat([Buffer.from('0123456789abcdef'), u64(1), u64(1), u64(1), u64(1)]);
+  const gi = crypto.createHash('sha256').update('0123456789abcdef').digest().subarray(0, 16);
+  const g = Buffer.concat([gi, u64(1), u64(1), u64(1), u64(1)]);
   const meta = Buffer.concat([fld(1, u16(1)), fld(3, g), fld(5, u32(1)), fld(7, u32(1024)), fld(9, u32(0))]);
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }

@@ -113,10 +113,11 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     let mut pull_ok = true
     let mut pull_max_bytes : UInt = 0U
     let mut pull_sub : UInt = 0U
+    let mut pull_group : Bytes = b""
     if head[4] == b'\x0B' {
       pull_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_pull(v.body) {
-          @protocol.Pull(r) => { pull_max_bytes = r.max_bytes; pull_sub = r.subscription; r.max_count > 0U && r.max_bytes > 0U }
+          @protocol.Pull(r) => { pull_max_bytes = r.max_bytes; pull_sub = r.subscription; pull_group = r.group_instance.to_owned(); r.max_count > 0U && r.max_bytes > 0U }
           _ => false
         }
         _ => false
@@ -275,7 +276,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       @fs.write_file(state.last_key_path, Bytes::makei(pub_key.length(), i => pub_key[i]), sync=Full)
       @fs.write_file(state.last_value_path, Bytes::makei(pub_value.length(), i => pub_value[i]), sync=Full)
       }
-    } else if head[4] == b'\x0B' && pull_ok && pull_sub == 1U && has_connected && state.pending_seq == 0UL && state.visible_tail > state.acked && state.subscription_authorized && state.credit.free_count() > 0U {
+    } else if head[4] == b'\x0B' && pull_ok && pull_sub == 1U && pull_group == state.msg_group && has_connected && state.pending_seq == 0UL && state.visible_tail > state.acked && state.subscription_authorized && state.credit.free_count() > 0U {
       let seq = state.ledger.next_seq()
       let mut rec_mid : Bytes = b""
       let mut rec_key : Bytes = b""
