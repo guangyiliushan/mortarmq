@@ -151,3 +151,10 @@ Prometheus text. After a driver run metrics.txt is:
 mortarmq_topic_messages_produced_total{topic="t"} 1 and
 mortarmq_topic_messages_delivered_total{topic="t"} 1. Full scrape,
 labels validation and other 13 metrics not wired.
+## After the R2 must-red control
+
+brokerlet arg 5 = early-pub-ok makes PUB return PUB-OK after only bumping
+visible_tail/metrics (no data.bin, no witness). The external driver still
+PASSes; tools/single_machine_red_early_pub.mjs sees produced=1 and no
+data.bin -> "timing witness CAUGHT early PUB_OK" exit0. Other two must-red
+controls not done.

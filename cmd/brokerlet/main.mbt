@@ -22,6 +22,7 @@ struct LoopState {
   mut witness_slot : Byte
   mut ledger : @group.AckLedger
   mut token_data : Bytes
+  fault_early_pub_ok : Bool
 }
 
 ///|
@@ -113,6 +114,11 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     let mut pull_deliver = false
     if head[4] == b'\x01' && connect_ok { has_connected = true }
     if head[4] == b'\x03' && pub_ok && has_connected {
+      if state.fault_early_pub_ok {
+        state.visible_tail = state.visible_tail + 1UL
+        state.publish_ok = state.publish_ok + 1UL
+        @fs.write_file(state.metrics_path, @telemetry.render_business(state.publish_ok, state.ack_ok), sync=Full)
+      } else {
       let new_tail = state.visible_tail + 1UL
       let message_id = Bytes::makei(16, i => if i == 15 { new_tail.to_uint().to_byte() } else { b'\x00' })
       let record : @store_native.RecordDraft = {
@@ -157,6 +163,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       @fs.write_file(state.metrics_path, @telemetry.render_business(state.publish_ok, state.ack_ok), sync=Full)
       @fs.write_file(state.last_key_path, Bytes::makei(pub_key.length(), i => pub_key[i]), sync=Full)
       @fs.write_file(state.last_value_path, Bytes::makei(pub_value.length(), i => pub_value[i]), sync=Full)
+      }
     } else if head[4] == b'\x0B' && pull_ok && has_connected && state.visible_tail > state.acked {
       let seq = state.ledger.next_seq()
       if state.ledger.claim(seq) {
@@ -188,11 +195,12 @@ fn main {
     let args = @env.args()
     let addr = if args.length() > 1 { args[1] } else { "127.0.0.1:18080" }
     let dir = if args.length() > 2 { args[2] } else { "single-machine-state" }
+    let fault_early = args.length() > 4 && args[4] == "early-pub-ok"
     ignore(@fs.mkdir(dir, recursive=true, allow_exist=true))
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
-      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"" }
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
     let token_path = if args.length() > 3 { args[3] } else { dir + "/tokens" }
