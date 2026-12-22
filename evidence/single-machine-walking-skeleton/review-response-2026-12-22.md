@@ -61,3 +61,6 @@ Re-review still required; gate remains PARTIAL / not signed.
 - Astra P0 #4 follow-up (group instance): accepted SUB derives the 16-byte group_instance I as sha256(group S)[0:16]
   (non-zero) instead of using S directly; driver ACK now echoes the P/G fields from the MSG (ackBody takes pRaw/gRaw),
   not fixed constants. Group instance for group "0123456789abcdef" = 9f9f5111f7b27a781f1f1ddde5ebc2dd.
+- Astra P0 #3 follow-up: PULL now captures max_bytes/subscription, rejects max_count=0 (PULL-BAD) and blocks delivery
+  when the full MSG frame exceeds max_bytes (EMPTY); CREDIT requires subscription_authorized plus
+  subscription=1/membership/assignment and positive grant_seq/credit_epoch (SUB-BAD then CREDIT now CREDIT-BAD).

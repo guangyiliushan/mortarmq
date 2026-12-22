@@ -103,10 +103,12 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       }
     }
     let mut pull_ok = true
+    let mut pull_max_bytes : UInt = 0U
+    let mut pull_sub : UInt = 0U
     if head[4] == b'\x0B' {
       pull_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_pull(v.body) {
-          @protocol.Pull(_) => true
+          @protocol.Pull(r) => { pull_max_bytes = r.max_bytes; pull_sub = r.subscription; r.max_count > 0U && r.max_bytes > 0U }
           _ => false
         }
         _ => false
@@ -182,7 +184,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x0F' {
       credit_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_credit(v.body) {
-          @protocol.Credit(r) => if has_connected { if r.mode == 1U { state.credit.credit_add(r.count, r.bytes) } else { state.credit.credit_set(r.count, r.bytes) } } else { false }
+          @protocol.Credit(r) => if has_connected && state.subscription_authorized && r.subscription == 1U && r.membership == state.msg_member && r.assignment == 1U && r.grant_seq > 0U && r.credit_epoch > 0U { if r.mode == 1U { state.credit.credit_add(r.count, r.bytes) } else { state.credit.credit_set(r.count, r.bytes) } } else { false }
           _ => false
         }
         _ => false
@@ -248,7 +250,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       @fs.write_file(state.last_key_path, Bytes::makei(pub_key.length(), i => pub_key[i]), sync=Full)
       @fs.write_file(state.last_value_path, Bytes::makei(pub_value.length(), i => pub_value[i]), sync=Full)
       }
-    } else if head[4] == b'\x0B' && pull_ok && has_connected && state.pending_seq == 0UL && state.visible_tail > state.acked && state.subscription_authorized && state.credit.free_count() > 0U {
+    } else if head[4] == b'\x0B' && pull_ok && pull_sub == 1U && has_connected && state.pending_seq == 0UL && state.visible_tail > state.acked && state.subscription_authorized && state.credit.free_count() > 0U {
       let seq = state.ledger.next_seq()
       let mut rec_mid : Bytes = b""
       let mut rec_key : Bytes = b""
@@ -302,7 +304,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       let frame = @protocol.encode_msg_frame(msgf)
       let need_bytes = frame.length().reinterpret_as_uint()
       let was_claimed = state.ledger.is_claimed(seq)
-      if state.credit.reserve(1U, need_bytes) && (was_claimed || state.ledger.claim(seq)) {
+      if need_bytes <= pull_max_bytes && state.credit.reserve(1U, need_bytes) && (was_claimed || state.ledger.claim(seq)) {
         pull_deliver = true
         msg_frame = frame
         state.pending_seq = seq
