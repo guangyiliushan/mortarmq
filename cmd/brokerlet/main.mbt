@@ -27,6 +27,14 @@ struct LoopState {
   mut topic_declared : Bool
   mut subscription_authorized : Bool
   mut role_code : UInt
+  mut msg_topic : UInt
+  mut msg_incarnation : Bytes
+  mut msg_partition : UInt
+  mut msg_group : Bytes
+  mut msg_member : UInt
+  mut pending_seq : UInt64
+  mut pending_delivery : UInt64
+  mut pending_bytes : UInt64
 }
 
 ///|
@@ -43,6 +51,9 @@ async fn read_flag(path : String) -> Bool {
 /// same socket is read again for the next 10-byte header.
 async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
   let mut has_connected = false
+  state.role_code = 0U
+  state.subscription_authorized = false
+  state.credit = @flow_control.CreditWindow::new(0U, 0U)
   while true {
     let head = @io.Reader::read_exactly(tcp, 10) catch { _ => b"" }
     if head.length() < 10 { break }
@@ -73,7 +84,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x03' {
       pub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_pub(v.body) {
-          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; true }
+          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; state.msg_topic = r.topic; state.msg_incarnation = r.incarnation.to_owned(); state.msg_partition = r.partition; true }
           _ => false
         }
         _ => false
@@ -93,7 +104,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x02' {
       declare_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_declare(v.body) {
-          @protocol.Declare(r) => if r.action == 1U { state.topic_declared = true; true } else { false }
+          @protocol.Declare(r) => if has_connected && r.action == 1U { state.topic_declared = true; true } else { false }
           _ => false
         }
         _ => false
@@ -104,9 +115,11 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       sub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_sub(v.body) {
           @protocol.Sub(r) => {
-            if state.topic_declared && state.role_code != 0U {
+            if has_connected && state.topic_declared && state.role_code != 0U {
               state.subscription_authorized = true
               state.credit = @flow_control.CreditWindow::new(r.credit_count, r.credit_bytes)
+              state.msg_group = r.group.to_owned()
+              state.msg_member = r.member_id
               r.credit_count > 0U && r.credit_bytes > 0U
             } else { false }
           }
@@ -116,10 +129,18 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       }
     }
     let mut ack_ok = true
+    let mut ack_seq : UInt64 = 0UL
+    let mut ack_delivery : UInt64 = 0UL
     if head[4] == b'\x05' {
       ack_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_ack(v.body) {
-          @protocol.Ack(_) => true
+          @protocol.Ack(r) => {
+            if r.item_count > 0U {
+              ack_seq = r.items[0].seq.to_uint64()
+              ack_delivery = r.items[0].delivery_id.to_uint64()
+            }
+            true
+          }
           _ => false
         }
         _ => false
@@ -129,13 +150,14 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x0F' {
       credit_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_credit(v.body) {
-          @protocol.Credit(r) => if r.mode == 1U { state.credit.credit_add(r.count, r.bytes) } else { state.credit.credit_set(r.count, r.bytes) }
+          @protocol.Credit(r) => if has_connected { if r.mode == 1U { state.credit.credit_add(r.count, r.bytes) } else { state.credit.credit_set(r.count, r.bytes) } } else { false }
           _ => false
         }
         _ => false
       }
     }
     let mut pull_deliver = false
+    let mut msg_frame : Bytes = b""
     if head[4] == b'\x01' && connect_ok { has_connected = true }
     if head[4] == b'\x03' && pub_ok && has_connected && state.role_code == 2U {
       if state.fault_early_pub_ok {
@@ -190,25 +212,85 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       }
     } else if head[4] == b'\x0B' && pull_ok && has_connected && state.visible_tail > state.acked && state.subscription_authorized && state.credit.free_count() > 0U {
       let seq = state.ledger.next_seq()
-      if state.credit.reserve(1U, 1U) && state.ledger.claim(seq) {
+      let mut rec_mid : Bytes = b""
+      let mut rec_key : Bytes = b""
+      let mut rec_headers : Bytes = b""
+      let mut rec_value : Bytes = b""
+      if @fs.exists(state.data_path) {
+        match @store_native.decode_batches(@fs.read_file(state.data_path).binary()[:]) {
+          @store_native.Batches(bs) => {
+            let mut ni = 0UL
+            for b in bs {
+              for rr in b.records {
+                if ni == seq - 1UL {
+                  rec_mid = rr.message_id
+                  rec_key = rr.key
+                  rec_headers = rr.headers
+                  rec_value = rr.value
+                }
+                ni = ni + 1UL
+              }
+            }
+          }
+          _ => ()
+        }
+      }
+      let rid = (full[6].to_uint() << 24) | (full[7].to_uint() << 16) | (full[8].to_uint() << 8) | full[9].to_uint()
+      let msgf : @protocol.MsgFields = {
+        request_id: rid,
+        subscription: 1U,
+        topic: state.msg_topic,
+        incarnation: state.msg_incarnation,
+        partition: state.msg_partition,
+        group_instance: state.msg_group,
+        member_id: state.msg_member,
+        membership: 1U,
+        assignment: 1U,
+        ownership: 1U,
+        seq,
+        delivery_id: seq,
+        attempt: 1U,
+        message_id: rec_mid,
+        key: rec_key,
+        headers: rec_headers,
+        value: rec_value,
+      }
+      let frame = @protocol.encode_msg_frame(msgf)
+      let need_bytes = frame.length().reinterpret_as_uint()
+      let was_claimed = state.ledger.is_claimed(seq)
+      if was_claimed || (state.credit.reserve(1U, need_bytes) && state.ledger.claim(seq)) {
         pull_deliver = true
+        msg_frame = frame
+        state.pending_seq = seq
+        state.pending_delivery = seq
+        state.pending_bytes = need_bytes.to_uint64()
         state.claim_count = state.claim_count + 1UL
         @fs.write_file(state.claim_path, state.claim_count.to_string(), sync=Full)
         @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     } else if head[4] == b'\x05' && ack_ok && has_connected {
-      let seq = state.ledger.next_seq()
-      if state.ledger.ack(seq) {
-        ignore(state.credit.settle(1U, 1U))
+      if state.pending_seq == 0UL || ack_seq != state.pending_seq || ack_delivery != state.pending_delivery {
+        ack_ok = false
+      } else if state.ledger.ack(ack_seq) {
+        ignore(state.credit.settle(1U, state.pending_bytes.to_uint()))
         state.acked = state.ledger.ack_floor()
         state.ack_ok = state.ack_ok + 1UL
+        state.pending_seq = 0UL
+        state.pending_delivery = 0UL
+        state.pending_bytes = 0UL
         @fs.write_file(state.acked_path, state.acked.to_string(), sync=Full)
         @fs.write_file(state.metrics_path, @telemetry.render_e2(state.publish_ok, state.ack_ok, state.visible_tail, state.visible_tail - state.acked, state.visible_tail - state.acked), sync=Full)
         @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
+      } else {
+        ack_ok = false
       }
     }
-    let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if pull_deliver { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x02' { if declare_ok { "DECLARE-OK\n" } else { "DECLARE-BAD\n" } } else if head[4] == b'\x04' { if sub_ok { "SUB-OK\n" } else { "SUB-BAD\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x0F' { if credit_ok { "CREDIT-OK\n" } else { "CREDIT-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
-    @io.Writer::write(tcp, reply) catch { _ => () }
+    let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if !pub_ok { "PUB-BAD\n" } else if state.role_code != 2U { "PUB-DENIED\n" } else { "PUB-OK\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if pull_deliver { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x02' { if declare_ok { "DECLARE-OK\n" } else { "DECLARE-BAD\n" } } else if head[4] == b'\x04' { if sub_ok { "SUB-OK\n" } else { "SUB-BAD\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x0F' { if credit_ok { "CREDIT-OK\n" } else { "CREDIT-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
+    if pull_deliver {
+      @io.Writer::write(tcp, msg_frame) catch { _ => () }
+    } else {
+      @io.Writer::write(tcp, reply) catch { _ => () }
+    }
     if head[4] == b'\x01' && !connect_ok { break }
   }
   tcp.close()
@@ -238,7 +320,7 @@ fn main {
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
-      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U }
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U, msg_topic: 0U, msg_incarnation: b"", msg_partition: 0U, msg_group: b"", msg_member: 0U, pending_seq: 0UL, pending_delivery: 0UL, pending_bytes: 0UL }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
     let token_path = if args.length() > 3 { args[3] } else { dir + "/tokens" }

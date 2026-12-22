@@ -12,6 +12,8 @@ pub fn decode_frame(BytesView) -> FrameResult
 
 pub fn decode_uvar32(BytesView) -> UvarResult
 
+pub fn encode_msg_frame(MsgFields) -> Bytes
+
 pub fn encode_uvar32(UInt32) -> Bytes
 
 pub fn parse_ack(BytesView) -> AckResult
@@ -60,6 +62,7 @@ pub(all) struct AckRequest {
   mode : UInt32
   item_count : UInt32
   flags : UInt32
+  items : Array[AckItem]
 }
 
 pub enum AckResult {
@@ -183,6 +186,26 @@ pub(all) struct MetaField {
 pub enum MetaResult {
   Meta(Array[MetaField])
   MetaInvalid(MetaError)
+}
+
+pub(all) struct MsgFields {
+  request_id : UInt32
+  subscription : UInt32
+  topic : UInt32
+  incarnation : Bytes
+  partition : UInt32
+  group_instance : Bytes
+  member_id : UInt32
+  membership : UInt32
+  assignment : UInt32
+  ownership : UInt32
+  seq : UInt64
+  delivery_id : UInt64
+  attempt : UInt32
+  message_id : Bytes
+  key : Bytes
+  headers : Bytes
+  value : Bytes
 }
 
 pub enum PubError {

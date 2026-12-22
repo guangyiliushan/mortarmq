@@ -21,6 +21,7 @@ pub(all) struct AckRequest {
   mode : UInt
   item_count : UInt
   flags : UInt
+  items : Array[AckItem]
 }
 
 ///|
@@ -61,6 +62,14 @@ pub fn parse_ack(body : BytesView) -> AckResult {
   let count = be_u16(items)
   if count < 1U || count > 256U { return AckInvalid(FieldValue) }
   if 2 + count.reinterpret_as_int() * 16 != items.length() { return AckInvalid(FieldValue) }
+  let items_out : Array[AckItem] = []
+  let mut q = 2
+  let mut ii = 0
+  while ii < count.reinterpret_as_int() {
+    items_out.push({ seq: be_u64(items[q:q + 8]), delivery_id: be_u64(items[q + 8:q + 16]) })
+    q = q + 16
+    ii = ii + 1
+  }
   let p = fs[1].data
   let g = fs[2].data
   Ack({
@@ -76,5 +85,6 @@ pub fn parse_ack(body : BytesView) -> AckResult {
     mode,
     item_count: count,
     flags,
+    items: items_out,
   })
 }

@@ -19,6 +19,7 @@ pub fn AckLedger::ack_floor(Self) -> UInt64
 pub fn AckLedger::acked_list(Self) -> Array[UInt64]
 pub fn AckLedger::claim(Self, UInt64) -> Bool
 pub fn AckLedger::claimed_list(Self) -> Array[UInt64]
+pub fn AckLedger::is_claimed(Self, UInt64) -> Bool
 pub fn AckLedger::new(UInt64) -> Self
 pub fn AckLedger::next_seq(Self) -> UInt64
 pub fn AckLedger::set_version(Self, UInt64) -> Unit

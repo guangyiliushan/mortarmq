@@ -39,6 +39,9 @@ pub fn AckLedger::version(self : AckLedger) -> UInt64 { self.version }
 pub fn AckLedger::set_version(self : AckLedger, v : UInt64) -> Unit { self.version = v }
 
 ///|
+pub fn AckLedger::is_claimed(self : AckLedger, seq : UInt64) -> Bool { contains_u64(self.claimed, seq) }
+
+///|
 pub fn AckLedger::claim(self : AckLedger, seq : UInt64) -> Bool {
   if seq <= self.settled_floor { return false }
   if contains_u64(self.acked, seq) || contains_u64(self.claimed, seq) { return false }

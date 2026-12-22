@@ -1,0 +1,19 @@
+# E2 independent review response — 2026-12-22
+
+Baseline reviewed: c230db5. Verdict was 失败 (5 P0, 2 P1, 1 P2).
+
+Fixes applied in this round:
+- F-01: PUB reply now depends on execution result: non-writer gets PUB-DENIED (no side effect); writer path unchanged.
+- F-02: session state (role_code, subscription_authorized, credit) reset at serve_session start;
+  DECLARE/SUB/CREDIT require has_connected before any state change; message-group fields set on SUB.
+- F-03: protocol.AckRequest now exposes its D items; ACK_OK only when ack seq+delivery equals pending claim's D
+  (pending set from the MSG); wrong D rejected without ledger change. Driver reads real MSG D and ACKs it.
+- F-04: PULL returns a real 0A MSG frame (MsgFields: subscription/P/G/D/attempt/message/key/headers/value);
+  driver parses it and asserts message_id/key/value.
+- F-05: credit reserve/settle use actual full MSG frame bytes (len(frame)), not 1; insufficient window blocks claim.
+- F-06: AckLedger.is_claimed lets a persisted unacked claim be re-delivered after restart rather than blocking.
+- F-07: single_machine_red_auto_echo now answers 0x0F too and returns a valid 0A frame (8/8 driver PASS, no data -> CAUGHT).
+- F-08: independent-reverify baseline/counts (57 tests, 8/8), acceptance-cases status, gate-status metrics wording updated.
+- signoff.md baseline fixed: 0b9bdde (matches contract-subset sha 9ccbee…/3141B).
+
+Re-review still required; gate remains PARTIAL / not signed.

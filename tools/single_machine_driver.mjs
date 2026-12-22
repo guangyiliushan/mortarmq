@@ -44,10 +44,10 @@ function pullBody() {
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }
 
-function ackBody() {
+function ackBody(dseq = 41, ddelivery = 9) {
   const p = Buffer.concat([u64(5), Buffer.from('0123456789abcdef'), u16(0)]);
   const g = Buffer.concat([Buffer.from('0123456789abcdef'), u64(1), u64(1), u64(1), u64(1)]);
-  const one = Buffer.concat([u16(1), u64(41), u64(9)]);
+  const one = Buffer.concat([u16(1), u64(dseq), u64(ddelivery)]);
   const meta = Buffer.concat([fld(1, u16(1)), fld(3, p), fld(5, g), fld(7, Buffer.from([0])), fld(9, one), fld(11, u16(0))]);
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }
@@ -75,24 +75,73 @@ function frameWith(op, body) {
 }
 function frame(op) { return frameWith(op, Buffer.alloc(2)); }
 
+function readUvar(buf, pos) {
+  let v = 0, shift = 0, i = pos;
+  while (true) {
+    const b = buf[i++];
+    v += (b & 0x7f) * Math.pow(2, shift);
+    if ((b & 0x80) === 0) return [v, i];
+    shift += 7;
+    if (i - pos > 5) throw new Error('uvar overflow');
+  }
+}
+function parseMsg(fr) {
+  if (fr[4] !== 0x0a) throw new Error('not MSG: ' + fr[4].toString(16));
+  if (fr.readUInt32BE(0) !== fr.length - 4) throw new Error('MSG length hdr=' + fr.readUInt32BE(0) + ' len=' + fr.length);
+  const body = fr.subarray(10);
+  const [mlen, p0] = readUvar(body, 0);
+  const meta = body.subarray(p0, p0 + mlen);
+  const [vlen, p1] = readUvar(body, p0 + mlen);
+  const value = body.subarray(p1, p1 + vlen);
+  const f = {};
+  let q = 0;
+  while (q < meta.length) {
+    const [tag, q1] = readUvar(meta, q);
+    const [sz, q2] = readUvar(meta, q1);
+    f[tag] = meta.subarray(q2, q2 + sz);
+    q = q2 + sz;
+  }
+  const d = f[7];
+  const subs = f[1].readUInt16BE(0);
+  const msgId = f[11].toString('hex');
+  const klen = f[13].readUInt32BE(0);
+  const key = f[13].subarray(4, 4 + klen);
+  const did = { seq: Number(d.readBigUInt64BE(0)), delivery: Number(d.readBigUInt64BE(8)) };
+  return { subscription: subs, seq: did.seq, delivery: did.delivery, messageId: msgId, key, value };
+}
 function runSeq(seq) {
   return new Promise((resolve, reject) => {
     const c = net.connect(port, host);
     let idx = 0;
-    let buf = '';
+    let buf = Buffer.alloc(0);
     let ok = true;
+    let lastMsg = null;
     c.on('connect', () => c.write(seq[0][0]));
     c.on('data', (d) => {
-      buf += d.toString();
-      while (true) {
-        const j = buf.indexOf('\n');
-        if (j < 0) break;
-        const line = buf.slice(0, j + 1);
-        buf = buf.slice(j + 1);
+      buf = Buffer.concat([buf, d]);
+      while (idx < seq.length) {
         const want = seq[idx][1];
-        const pass = line === want;
+        let pass = false;
+        if (want === 'MSG-FRAME') {
+          if (buf.length < 4) break;
+          const total = 4 + buf.readUInt32BE(0);
+          if (buf.length < total) break;
+          const fr = buf.subarray(0, total); buf = buf.subarray(total);
+          try {
+            lastMsg = parseMsg(fr);
+            pass = fr[4] === 0x0a && lastMsg.value.toString() === 'v' && lastMsg.key.toString() === 'k1';
+            seq[idx + 1][0] = frameWith(0x05, ackBody(lastMsg.seq, lastMsg.delivery));
+            console.log('PASS msg seq=' + lastMsg.seq + ' delivery=' + lastMsg.delivery + ' message_id=' + lastMsg.messageId + ' key=' + lastMsg.key + ' value=' + lastMsg.value);
+          } catch (e) { pass = false; console.log('FAIL MSG parse: ' + e.message); }
+        } else {
+          const j = buf.indexOf(0x0a);
+          if (j < 0) break;
+          const line = buf.subarray(0, j + 1).toString();
+          buf = buf.subarray(j + 1);
+          pass = line === want;
+          console.log((pass ? 'PASS ' : 'FAIL ') + seq[idx][0][4].toString(16) + ' got ' + JSON.stringify(line));
+        }
         if (!pass) ok = false;
-        console.log((pass ? 'PASS ' : 'FAIL ') + seq[idx][0][4].toString(16) + ' got ' + JSON.stringify(line));
         idx += 1;
         if (idx < seq.length) c.write(seq[idx][0]);
         else { c.end(); resolve(ok); return; }
@@ -103,7 +152,7 @@ function runSeq(seq) {
   });
 }
 
-const seq = [[frameWith(0x01, connectBody()), 'CONNECT-OK\n'], [frameWith(0x02, declareBody()), 'DECLARE-OK\n'], [frameWith(0x04, subBody()), 'SUB-OK\n'], [frameWith(0x03, pubBody()), 'PUB-OK\n'], [frameWith(0x0b, pullBody()), 'MSG\n'], [frameWith(0x05, ackBody()), 'ACK-OK\n'], [frameWith(0x0f, creditBody()), 'CREDIT-OK\n'], [frameWith(0x0b, pullBody()), 'EMPTY\n']];
+const seq = [[frameWith(0x01, connectBody()), 'CONNECT-OK\n'], [frameWith(0x02, declareBody()), 'DECLARE-OK\n'], [frameWith(0x04, subBody()), 'SUB-OK\n'], [frameWith(0x03, pubBody()), 'PUB-OK\n'], [frameWith(0x0b, pullBody()), 'MSG-FRAME'], [frameWith(0x05, ackBody(0, 0)), 'ACK-OK\n'], [frameWith(0x0f, creditBody()), 'CREDIT-OK\n'], [frameWith(0x0b, pullBody()), 'EMPTY\n']];
 const ok = await runSeq(seq);
 console.log(ok ? 'single-machine driver: one-connection sequence PASS' : 'single-machine driver: one-connection sequence FAIL');
 process.exit(ok ? 0 : 1);

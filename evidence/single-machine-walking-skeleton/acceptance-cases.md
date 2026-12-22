@@ -1,6 +1,6 @@
 # Single-machine walking skeleton — acceptance case matrix
 
-Status: SPEC ONLY — none of these cases has a live run yet.
+Status: SPEC — live evidence is self-run only (self-run-evidence-index.md); no independent re-run.
 
 | ID | Case | Expected result |
 |---|---|---|

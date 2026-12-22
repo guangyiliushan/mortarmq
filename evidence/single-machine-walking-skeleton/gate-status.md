@@ -1,6 +1,7 @@
 # Single-machine walking skeleton — gate status
 
 Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
+2026-12-22: five P0 and two P1 from the independent review at c230db5 have fixes in the current head; re-review pending.
 
 All items below are self-run (same executor) unless stated. No independent
 re-run yet; no component-owner signature. See self-run-evidence-index.md.
@@ -14,7 +15,7 @@ re-run yet; no component-owner signature. See self-run-evidence-index.md.
 - [x] one-connection sequence with DECLARE/SUB/CREDIT: driver 8/8 PASS
 - [x] data.bin v3 record batches (append; visible_tail restored), commit.0/1 128B witness (gen0 -> gen1 -> gen2), prefix_hash = SHA-256(data.bin)
 - [x] group_ledger.bin ACK ledger snapshot (ack_floor/settled_floor/version/claimed), claim before MSG, ACK after ledger ack
-- [x] metrics.txt: mortarmq_topic_messages_produced_total{topic="t"} 1, ...delivered_total{topic="t"} 1, partition_last_seq 1, partition_depth 0, group_in_flight 0
+- [x] metrics.txt: two business counters + 3 gauges (partition_last_seq, partition_depth, group_in_flight), partition_last_seq 1, partition_depth 0, group_in_flight 0
 - [x] CREDIT 0F parse/wire: driver 8/8 PASS; ACK settles, CREDIT credit_add restores free (self-run)
 - [x] topic authorization: DECLARE sets topic_declared; SUB requires it and sets subscription_authorized; PULL requires subscription_authorized; dual-window reserve/settle wired (self-run)
 - [x] role-based ACL: role_code reader=1/writer=2 from token file; PUB requires writer, SUB requires role !=0; token now writer; driver 8/8 (self-run)
