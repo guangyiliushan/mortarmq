@@ -111,3 +111,11 @@ ack_floor / settled_floor / next_seq plus sparse acked and claimed sets.
 Out-of-order 43,41 leaves floor 41, next_seq 42; ack 42 advances to 43
 and next_seq 44; duplicate claim and ack without claim are rejected.
 Pure model only; not wired into brokerlet.
+## After wiring the ACK ledger model
+
+brokerlet now holds a group.AckLedger (start 1). PULL claims
+ledger.next_seq() before replying MSG (pull_deliver gates the reply); ACK
+acks that seq and sets state.acked = ledger.ack_floor(). Startup replays
+acked 1..n (claim+ack) to rebuild the ledger. One driver + restart recheck
+still PASS, and a second driver after restart goes 2 -> 3 (acked.txt 2).
+Still no separate group ledger file or persistent claims.
