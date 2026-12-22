@@ -15,7 +15,7 @@ Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
 
 ## Partial progress toward exit items (not exit evidence; not passed)
 
-- two independent empty directories: e2-a and e2-b both 5/5 PASS (partial loop only)
+- two independent empty directories: e2-a and e2-b both 5/5 PASS (old partial loop); current build: e2-final-a/b both 7/7 PASS + reconcile PASS (two-directory-run-current.md, self-run)
 - DECLARE TOPIC_CREATE + SUB parse wired (DECLARE-OK / SUB-OK), credit_count/bytes fields parsed (no credit enforcement, no real authorization)
 - claim marker claim.txt written on the MSG-producing PULL path before reply (no group ledger); ACK-after-group-commit still missing
 - docs/05 §2.1 record batches append to data.bin on PUB and restart reads visible_tail from them (two runs: 2 batches 238B, acked=2; restart PULL EMPTY; not a full durable Store yet)
