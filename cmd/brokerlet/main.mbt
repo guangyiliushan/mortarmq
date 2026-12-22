@@ -26,6 +26,7 @@ struct LoopState {
   mut credit : @flow_control.CreditWindow
   mut topic_declared : Bool
   mut subscription_authorized : Bool
+  mut role_code : UInt
 }
 
 ///|
@@ -56,7 +57,11 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x01' {
       connect_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_connect(v.body) {
-          @protocol.Connect(r) => @auth.is_authorized(state.token_data, r.token, r.tenant, r.ns)
+          @protocol.Connect(r) => {
+            let rc = @auth.role_code(state.token_data, r.token, r.tenant, r.ns)
+            if rc != 0U { state.role_code = rc }
+            rc != 0U
+          }
           _ => false
         }
         _ => false
@@ -99,7 +104,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       sub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_sub(v.body) {
           @protocol.Sub(r) => {
-            if state.topic_declared {
+            if state.topic_declared && state.role_code != 0U {
               state.subscription_authorized = true
               state.credit = @flow_control.CreditWindow::new(r.credit_count, r.credit_bytes)
               r.credit_count > 0U && r.credit_bytes > 0U
@@ -132,7 +137,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     }
     let mut pull_deliver = false
     if head[4] == b'\x01' && connect_ok { has_connected = true }
-    if head[4] == b'\x03' && pub_ok && has_connected {
+    if head[4] == b'\x03' && pub_ok && has_connected && state.role_code == 2U {
       if state.fault_early_pub_ok {
         state.visible_tail = state.visible_tail + 1UL
         state.publish_ok = state.publish_ok + 1UL
@@ -233,7 +238,7 @@ fn main {
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
-      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false }
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
     let token_path = if args.length() > 3 { args[3] } else { dir + "/tokens" }

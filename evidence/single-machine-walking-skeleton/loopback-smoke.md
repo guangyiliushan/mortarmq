@@ -196,3 +196,9 @@ mortarmq_partition_last_seq{topic="t",partition="0"} 1,
 mortarmq_partition_depth{topic="t",partition="0"} 0 and
 mortarmq_group_in_flight{topic="t",group="g"} 0 after a driver run.
 Still no scrape endpoint or label validation; other core metrics absent.
+## After the role-based operation ACL
+
+auth.role_code returns 1 reader / 2 writer from the token file; brokerlet
+stores it at CONNECT. PUB requires role_code == 2 (writer); SUB requires
+role_code != 0. config/single-machine.tokens role changed reader->writer;
+driver 8/8 PASS.

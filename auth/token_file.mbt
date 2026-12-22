@@ -99,3 +99,28 @@ pub fn valid_token_file(data : BytesView) -> Bool {
   }
   true
 }
+///|
+/// 0 none, 1 reader, 2 writer.
+pub fn role_code(data : BytesView, token : BytesView, tenant : BytesView, ns : BytesView) -> UInt {
+  if !valid_token_file(data) { return 0U }
+  let digest = @store_native.sha256(token)
+  let mut i = 0
+  while i < data.length() {
+    let start = i
+    while i < data.length() && data[i] != b'\n' { i = i + 1 }
+    let mut e = i
+    if e > start && data[e - 1] == b'\r' { e = e - 1 }
+    let line = data[start:e]
+    i = i + 1
+    if line.length() == 0 { continue }
+    let fields = tf_fields(line)
+    if fields.length() == 5 &&
+      tf_hex_matches(fields[0], digest) &&
+      tf_bytes_equal(fields[1], tenant) &&
+      tf_bytes_equal(fields[3], ns) {
+      if tf_bytes_equal(fields[4], b"writer") { return 2U }
+      if tf_bytes_equal(fields[4], b"reader") { return 1U }
+    }
+  }
+  0U
+}

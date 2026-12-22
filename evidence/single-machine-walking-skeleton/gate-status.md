@@ -17,6 +17,7 @@ re-run yet; no component-owner signature. See self-run-evidence-index.md.
 - [x] metrics.txt: mortarmq_topic_messages_produced_total{topic="t"} 1, ...delivered_total{topic="t"} 1, partition_last_seq 1, partition_depth 0, group_in_flight 0
 - [x] CREDIT 0F parse/wire: driver 8/8 PASS; ACK settles, CREDIT credit_add restores free (self-run)
 - [x] topic authorization: DECLARE sets topic_declared; SUB requires it and sets subscription_authorized; PULL requires subscription_authorized; dual-window reserve/settle wired (self-run)
+- [x] role-based ACL: role_code reader=1/writer=2 from token file; PUB requires writer, SUB requires role !=0; token now writer; driver 8/8 (self-run)
 - [x] current-build two independent dirs: e2-final2-a/b 8/8 PASS + reconcile PASS (docs/…/two-directory-run-current.md)
 - [x] must-red R1 admin /healthz 200 while admin-only driver times out; R2 early PUB_OK caught; R3 auto echo caught
 
