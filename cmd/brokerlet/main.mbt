@@ -84,7 +84,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x03' {
       pub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_pub(v.body) {
-          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; state.msg_topic = r.topic; state.msg_incarnation = r.incarnation.to_owned(); state.msg_partition = r.partition; true }
+          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; if has_connected { state.msg_topic = r.topic; state.msg_incarnation = r.incarnation.to_owned(); state.msg_partition = r.partition }; true }
           _ => false
         }
         _ => false
@@ -258,7 +258,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       let frame = @protocol.encode_msg_frame(msgf)
       let need_bytes = frame.length().reinterpret_as_uint()
       let was_claimed = state.ledger.is_claimed(seq)
-      if was_claimed || (state.credit.reserve(1U, need_bytes) && state.ledger.claim(seq)) {
+      if state.credit.reserve(1U, need_bytes) && (was_claimed || state.ledger.claim(seq)) {
         pull_deliver = true
         msg_frame = frame
         state.pending_seq = seq

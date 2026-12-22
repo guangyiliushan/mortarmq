@@ -1,7 +1,7 @@
 # Single-machine walking skeleton — gate status
 
 Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
-2026-12-22: five P0 and two P1 from the independent review at c230db5 have fixes in the current head; re-review pending.
+2026-12-22: five P0 and two P1 from the independent review at c230db5 have fixes (cce7687, 6c6bde1) plus an F-06 follow-up credit-accounting fix in the current head; 58 tests; re-review pending.
 
 All items below are self-run (same executor) unless stated. No independent
 re-run yet; no component-owner signature. See self-run-evidence-index.md.

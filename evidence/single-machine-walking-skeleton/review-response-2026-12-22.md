@@ -17,3 +17,15 @@ Fixes applied in this round:
 - signoff.md baseline fixed: 0b9bdde (matches contract-subset sha 9ccbee…/3141B).
 
 Re-review still required; gate remains PARTIAL / not signed.
+## Follow-up (same day)
+
+- F-06 follow-up: a persisted unacked claim is re-delivered after restart only with a fresh
+  credit reservation for the full MSG frame: `state.credit.reserve(1, need_bytes) && (was_claimed || state.ledger.claim(seq))`.
+  A second PULL before ACK is EMPTY (reserved); ACK then ACK-OK and ack floor 1.
+- F-02 follow-up: `msg_topic/msg_incarnation/msg_partition` assignments also require `has_connected`
+  (unauthenticated PUB parse no longer touches state).
+- Added an `AckLedger.is_claimed` unit test; moon test 58/58.
+- Self-run probes after the fixes: wrong-ack -> ACK-BAD floor 0 then correct D ACK-OK floor 1;
+  unauth declare/sub/credit -> AUTH-REQUIRED and no persisted effect; byte-window 1B -> EMPTY;
+  message-id 0A MSG has message_id/key/value; preack-restart re-delivers claim; after-ack restart EMPTY;
+  reader PUB-DENIED with no data.bin; auth-negative PASS; R3 auto echo CAUGHT.

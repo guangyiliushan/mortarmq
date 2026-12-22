@@ -41,3 +41,12 @@ test "ack ledger version advances on claim and ack" {
   assert_eq(l.claim(1UL), false)
   assert_eq(l.version(), 2UL)
 }
+///|
+test "ack ledger is_claimed reports a persisted claim" {
+  let l = @group.AckLedger::new(1UL)
+  assert_eq(l.is_claimed(1UL), false)
+  assert_eq(l.claim(1UL), true)
+  assert_eq(l.is_claimed(1UL), true)
+  assert_eq(l.ack(1UL), true)
+  assert_eq(l.is_claimed(1UL), true)
+}

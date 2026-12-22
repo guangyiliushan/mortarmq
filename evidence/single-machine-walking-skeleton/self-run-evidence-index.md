@@ -1,7 +1,7 @@
 # E2 single-machine walking skeleton — self-run evidence index
 
-Date: 2026-12-21. Baseline: work/rebuild @ fd4a4c4. All evidence is SELF-RUN:
-no independent re-run, no component-owner signature. This is NOT the gate.
+Date: 2026-12-21; updated 2026-12-22. Baseline: work/rebuild @ HEAD (run git rev-parse HEAD).
+All evidence is SELF-RUN: no independent re-run, no component-owner signature. This is NOT the gate.
 
 | E2 exit item | evidence | self-run |
 |---|---|---|
@@ -18,4 +18,6 @@ no independent re-run, no component-owner signature. This is NOT the gate.
 | must-red R3 auto echo / in-process direct call | single_machine_red_auto_echo.mjs: driver PASS no data/witness -> CAUGHT | PASS |
 | component-owner sign-off | signoff.md PENDING (unassigned) | 未做 |
 
-Full details: gate-status.md, loopback-smoke.md, two-directory-run-current.md.
+2026-12-22 after fixes (cce7687, 6c6bde1 + F-06 credit follow-up): 58/58 tests; two fresh dirs driver 8/8 + reconcile PASS; wrong-ack, unauth declare/sub/credit, byte-window, message-id, preack-restart, after-ack restart, reader PUB-DENIED, auth-negative, R3 auto-echo all PASS (self-run, not independent).
+
+Full details: gate-status.md, loopback-smoke.md, two-directory-run-current.md, self-run-round2-2026-12-22.md.

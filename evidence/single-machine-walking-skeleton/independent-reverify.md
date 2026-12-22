@@ -3,7 +3,7 @@
 Baseline: work/rebuild @ HEAD after 2026-12-22 P0 fixes (run git rev-parse HEAD). Run from a clean checkout.
 
 1. moon check --deny-warn --target native
-2. moon test --target native   (expect Total tests: 57, passed: 57)
+2. moon test --target native   (expect Total tests: 58, passed: 58)
 3. For each fresh empty dir: start cmd/brokerlet with 127.0.0.1:PORT DIR config/single-machine.tokens
    (plus optional admin / faults per the scripts), run:
    node tools/single_machine_driver.mjs 127.0.0.1:PORT
@@ -16,3 +16,4 @@ Baseline: work/rebuild @ HEAD after 2026-12-22 P0 fixes (run git rev-parse HEAD)
 
 Any PASS above is only a candidate until this independent re-run is recorded
 and the two component owners sign signoff.md.
+6. Local regression probes (self-run only): wrong-ack (ACK-BAD, floor stays 0); unauth declare/sub/credit (AUTH-REQUIRED, no persisted effect); byte-window 1B -> EMPTY; message-id (0A MSG carries message_id/key/value); preack-restart (claim redelivered after restart; second PULL before ACK EMPTY); after-ack restart (PULL EMPTY).
