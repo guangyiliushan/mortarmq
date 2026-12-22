@@ -33,3 +33,7 @@ Re-review still required; gate remains PARTIAL / not signed.
   subscription_authorized and a zero credit window; a following CREDIT_SET then allowed PULL. The SUB
   condition now validates credit_count>0 && credit_bytes>0 before any state change (rejected SUB -> PULL EMPTY).
   Connected reader PUB's msg_* assignment also requires role_code==2.
+- F-03 follow-up (self red-team): ACK now also compares subscription, topic, incarnation, partition, group_instance,
+  member_id, membership, assignment and ownership against the authenticated subscription/pending delivery; mismatches
+  are ACK-BAD and the ledger is unchanged. An accepted SUB now restores msg_topic/msg_incarnation (needed after a
+  restart), and the driver's SUB group instance is 16B so the G fields agree.

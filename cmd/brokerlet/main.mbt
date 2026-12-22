@@ -118,6 +118,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
             if has_connected && state.topic_declared && state.role_code != 0U && r.credit_count > 0U && r.credit_bytes > 0U {
               state.subscription_authorized = true
               state.credit = @flow_control.CreditWindow::new(r.credit_count, r.credit_bytes)
+              state.msg_topic = r.topic
+              state.msg_incarnation = r.incarnation.to_owned()
               state.msg_group = r.group.to_owned()
               state.msg_member = r.member_id
               true
@@ -131,6 +133,15 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     let mut ack_ok = true
     let mut ack_seq : UInt64 = 0UL
     let mut ack_delivery : UInt64 = 0UL
+    let mut ack_sub : UInt = 0U
+    let mut ack_topic : UInt = 0U
+    let mut ack_incarnation : Bytes = b""
+    let mut ack_partition : UInt = 0U
+    let mut ack_group : Bytes = b""
+    let mut ack_member : UInt = 0U
+    let mut ack_membership : UInt = 0U
+    let mut ack_assignment : UInt = 0U
+    let mut ack_ownership : UInt = 0U
     if head[4] == b'\x05' {
       ack_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_ack(v.body) {
@@ -139,6 +150,15 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
               ack_seq = r.items[0].seq.to_uint64()
               ack_delivery = r.items[0].delivery_id.to_uint64()
             }
+            ack_sub = r.subscription
+            ack_topic = r.topic
+            ack_incarnation = r.incarnation.to_owned()
+            ack_partition = r.partition
+            ack_group = r.group_instance.to_owned()
+            ack_member = r.member_id
+            ack_membership = r.membership
+            ack_assignment = r.assignment
+            ack_ownership = r.ownership
             true
           }
           _ => false
@@ -269,7 +289,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     } else if head[4] == b'\x05' && ack_ok && has_connected {
-      if state.pending_seq == 0UL || ack_seq != state.pending_seq || ack_delivery != state.pending_delivery {
+      if state.pending_seq == 0UL || ack_seq != state.pending_seq || ack_delivery != state.pending_delivery || ack_sub != 1U || ack_topic != state.msg_topic || ack_incarnation != state.msg_incarnation || ack_partition != state.msg_partition || ack_group != state.msg_group || ack_member != state.msg_member || ack_membership != 1U || ack_assignment != 1U || ack_ownership != 1U {
         ack_ok = false
       } else if state.ledger.ack(ack_seq) {
         ignore(state.credit.settle(1U, state.pending_bytes.to_uint()))

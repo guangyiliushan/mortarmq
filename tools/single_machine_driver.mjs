@@ -60,7 +60,7 @@ function declareBody() {
 }
 
 function subBody() {
-  const meta = Buffer.concat([fld(1, u64(5)), fld(3, Buffer.from('0123456789abcdef')), fld(5, u16(65535)), fld(7, Buffer.concat([u16(2), Buffer.from('g1')])), fld(9, u64(1)), fld(11, Buffer.from([0])), fld(13, Buffer.from([0])), fld(15, Buffer.from([0])), fld(17, u32(256)), fld(19, u32(2097152))]);
+  const meta = Buffer.concat([fld(1, u64(5)), fld(3, Buffer.from('0123456789abcdef')), fld(5, u16(65535)), fld(7, Buffer.concat([u16(16), Buffer.from('0123456789abcdef')])), fld(9, u64(1)), fld(11, Buffer.from([0])), fld(13, Buffer.from([0])), fld(15, Buffer.from([0])), fld(17, u32(256)), fld(19, u32(2097152))]);
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }
 
