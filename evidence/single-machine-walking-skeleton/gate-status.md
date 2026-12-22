@@ -19,7 +19,7 @@ Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
 - DECLARE TOPIC_CREATE + SUB parse wired (DECLARE-OK / SUB-OK), credit_count/bytes fields parsed (no credit enforcement, no real authorization)
 - claim marker claim.txt written on the MSG-producing PULL path before reply (no group ledger); ACK-after-group-commit still missing
 - docs/05 §2.1 record batches append to data.bin on PUB and restart reads visible_tail from them (two runs: 2 batches 238B, acked=2; restart PULL EMPTY; not a full durable Store yet)
-- commit.0/commit.1 128B commit witness: startup genesis gen0, after PUB writes alternate slot gen+1 (commit_end=new_tail+1, applied_end=old visible+1, visible_tail=old, end_byte=new byte len)
+- commit.0/commit.1 128B commit witness: startup genesis gen0, after PUB writes alternate slot gen+1 (commit_end=new_tail+1, applied_end=old visible+1, visible_tail=old, end_byte=new byte len, prefix_hash=SHA-256(data.bin))
 
 ## NOT done (still blocks calling this the gate)
 

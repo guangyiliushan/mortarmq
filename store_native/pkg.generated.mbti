@@ -22,6 +22,8 @@ pub fn encode_batch(BatchMeta, Array[RecordDraft]) -> Bytes
 
 pub fn encode_witness(CommitWitness) -> Bytes
 
+pub fn sha256(BytesView) -> Bytes
+
 pub fn witness_initial(Byte) -> CommitWitness
 
 // Errors

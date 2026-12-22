@@ -141,7 +141,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         visible_tail: state.visible_tail,
         segment_generation: 0UL,
         end_byte: new_end,
-        prefix_hash: Bytes::makei(32, _ => b'\x00'),
+        prefix_hash: @store_native.sha256(@fs.read_file(state.data_path).binary()[:]),
       }
       let cpath = if next_slot == b'\x00' { state.commit0_path } else { state.commit1_path }
       @fs.write_file(cpath, @store_native.encode_witness(witness), sync=Full)

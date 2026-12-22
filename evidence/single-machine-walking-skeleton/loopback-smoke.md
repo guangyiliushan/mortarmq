@@ -89,3 +89,10 @@ visible_tail 0, end_byte 119. After restart and a second driver run
 commit.0 = gen 2, commit_end 3, applied_end 2, visible_tail 1,
 end_byte 238; commit.1 keeps gen 1. Restart picks the highest generation.
 prefix_hash is still zeroed and no cross-slot same-generation check is done.
+## After the SHA-256 prefix hash
+
+store_native/sha256.mbt adds SHA-256 (standard vectors empty/abc/long pass);
+the PUB witness now sets prefix_hash = SHA-256(data.bin) and matches the
+file bytes (data sha cc48e049... matches witness[88:120]). The initial
+witness still carries SHA-256 of the empty string. Same-generation dual-slot
+consistency check is still not done.
