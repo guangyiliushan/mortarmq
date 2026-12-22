@@ -189,6 +189,17 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
   tcp.close()
 }
 
+
+///|
+async fn admin_loop(server : @socket.TcpServer) -> Unit {
+  while true {
+    let (tcp, _) = server.accept()
+    let buf = FixedArray::make(1024, b'\x00')
+    ignore(@io.Reader::read(tcp, buf, offset=0, max_len=1024) catch { _ => 0 })
+    @io.Writer::write(tcp, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK") catch { _ => () }
+    tcp.close()
+  }
+}
 ///|
 fn main {
   @async.run_async_main(async fn() {
@@ -196,6 +207,8 @@ fn main {
     let addr = if args.length() > 1 { args[1] } else { "127.0.0.1:18080" }
     let dir = if args.length() > 2 { args[2] } else { "single-machine-state" }
     let fault_early = args.length() > 4 && args[4] == "early-pub-ok"
+    let admin_addr = if args.length() > 5 { args[5] } else { "" }
+    let admin_only = args.length() > 6 && args[6] == "admin-only"
     ignore(@fs.mkdir(dir, recursive=true, allow_exist=true))
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
@@ -264,10 +277,26 @@ fn main {
     state.witness_generation = chosen.generation
     state.witness_slot = chosen.slot
     let server = @socket.TcpServer(@socket.Addr::parse(addr))
-    println("brokerlet listening on " + addr)
-    while true {
-      let (tcp, _) = server.accept()
-      serve_session(tcp, state)
+    if admin_addr == "" {
+      println("brokerlet listening on " + addr)
+      while true {
+        let (tcp, _) = server.accept()
+        serve_session(tcp, state)
+      }
+    } else {
+      let admin_server = @socket.TcpServer(@socket.Addr::parse(admin_addr))
+      @async.with_task_group(root => {
+        root.spawn_bg() <| () => { admin_loop(admin_server) }
+        if admin_only {
+          @async.sleep(600000)
+        } else {
+          println("brokerlet listening on " + addr)
+          while true {
+            let (tcp, _) = server.accept()
+            serve_session(tcp, state)
+          }
+        }
+      })
     }
   })
 }

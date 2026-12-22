@@ -158,3 +158,10 @@ visible_tail/metrics (no data.bin, no witness). The external driver still
 PASSes; tools/single_machine_red_early_pub.mjs sees produced=1 and no
 data.bin -> "timing witness CAUGHT early PUB_OK" exit0. Other two must-red
 controls not done.
+## After the R1 must-red control
+
+brokerlet optional args[5] is an admin listener that answers any request
+with HTTP 200 OK; after args[6]=admin-only the admin /healthz stays 200
+while the business driver times out (exit1) -> loop fails. Normal mode
+still driver PASS. No real /healthz state, no TLS; other must-red (auto
+echo) not done.
