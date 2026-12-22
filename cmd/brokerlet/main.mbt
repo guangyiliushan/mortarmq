@@ -44,6 +44,14 @@ struct LoopState {
   mut pending_membership : UInt
   mut pending_assignment : UInt
   mut pending_ownership : UInt
+  mut credit_next_grant : UInt
+  mut credit_has_last : Bool
+  mut credit_last_grant : UInt
+  mut credit_last_mode : UInt
+  mut credit_last_count : UInt
+  mut credit_last_bytes : UInt
+  mut last_ack_seq : UInt64
+  mut last_ack_delivery : UInt64
   mut fault_key : Bytes
   mut fault_value : Bytes
 }
@@ -184,7 +192,24 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x0F' {
       credit_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_credit(v.body) {
-          @protocol.Credit(r) => if has_connected && state.subscription_authorized && r.subscription == 1U && r.membership == state.msg_member && r.assignment == 1U && r.grant_seq > 0U && r.credit_epoch > 0U { if r.mode == 1U { state.credit.credit_add(r.count, r.bytes) } else { state.credit.credit_set(r.count, r.bytes) } } else { false }
+          @protocol.Credit(r) => {
+            if has_connected && state.subscription_authorized && r.subscription == 1U && r.membership == state.msg_member && r.assignment == 1U && r.credit_epoch == 1U {
+              if state.credit_has_last && r.grant_seq == state.credit_last_grant && r.mode == state.credit_last_mode && r.count == state.credit_last_count && r.bytes == state.credit_last_bytes {
+                true
+              } else if r.grant_seq == state.credit_next_grant {
+                let applied = if r.mode == 1U { state.credit.credit_add(r.count, r.bytes) } else { state.credit.credit_set(r.count, r.bytes) }
+                if applied {
+                  state.credit_has_last = true
+                  state.credit_last_grant = r.grant_seq
+                  state.credit_last_mode = r.mode
+                  state.credit_last_count = r.count
+                  state.credit_last_bytes = r.bytes
+                  state.credit_next_grant = r.grant_seq + 1U
+                  true
+                } else { false }
+              } else { false }
+            } else { false }
+          }
           _ => false
         }
         _ => false
@@ -324,7 +349,9 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     } else if head[4] == b'\x05' && ack_ok && has_connected {
-      if !state.subscription_authorized {
+      if state.last_ack_seq != 0UL && ack_seq == state.last_ack_seq && ack_delivery == state.last_ack_delivery {
+        ack_ok = true
+      } else if !state.subscription_authorized {
         ack_ok = false
       } else if state.pending_seq == 0UL || ack_seq != state.pending_seq || ack_delivery != state.pending_delivery || ack_sub != state.pending_sub || ack_topic != state.pending_topic.to_uint64() || ack_incarnation != state.pending_incarnation || ack_partition != state.pending_partition || ack_group != state.pending_group || ack_member != state.pending_member.to_uint64() || ack_membership != state.pending_membership.to_uint64() || ack_assignment != state.pending_assignment.to_uint64() || ack_ownership != state.pending_ownership.to_uint64() {
         ack_ok = false
@@ -332,6 +359,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         ignore(state.credit.settle(1U, state.pending_bytes.to_uint()))
         state.acked = state.ledger.ack_floor()
         state.ack_ok = state.ack_ok + 1UL
+        state.last_ack_seq = ack_seq
+        state.last_ack_delivery = ack_delivery
         state.pending_seq = 0UL
         state.pending_delivery = 0UL
         state.pending_bytes = 0UL
@@ -377,7 +406,7 @@ fn main {
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
-      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U, msg_topic: 0U, msg_incarnation: b"", msg_partition: 0U, msg_group: b"", msg_member: 0U, pending_seq: 0UL, pending_delivery: 0UL, pending_bytes: 0UL, pending_sub: 0U, pending_topic: 0U, pending_incarnation: b"", pending_partition: 0U, pending_group: b"", pending_member: 0U, pending_membership: 0U, pending_assignment: 0U, pending_ownership: 0U, fault_key: b"", fault_value: b"" }
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U, msg_topic: 0U, msg_incarnation: b"", msg_partition: 0U, msg_group: b"", msg_member: 0U, pending_seq: 0UL, pending_delivery: 0UL, pending_bytes: 0UL, pending_sub: 0U, pending_topic: 0U, pending_incarnation: b"", pending_partition: 0U, pending_group: b"", pending_member: 0U, pending_membership: 0U, pending_assignment: 0U, pending_ownership: 0U, credit_next_grant: 1U, credit_has_last: false, credit_last_grant: 0U, credit_last_mode: 0U, credit_last_count: 0U, credit_last_bytes: 0U, last_ack_seq: 0UL, last_ack_delivery: 0UL, fault_key: b"", fault_value: b"" }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
     if @fs.exists(state.claim_path) { state.claim_count = parse_u64(@fs.read_file(state.claim_path).text()) }

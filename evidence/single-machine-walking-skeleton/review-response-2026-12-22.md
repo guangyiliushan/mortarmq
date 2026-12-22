@@ -76,3 +76,6 @@ Self-run probes after these: high-bit seq/delivery/topic/member/membership/assig
 cross-session ACK-BAD; duplicate PULL EMPTY; message_id 257 wide; headers echo; pullmax -> EMPTY; SUB-BAD then CREDIT-BAD.
 Still open from round2: PULL terminal OK/ERR; group responsibility/attempt ledger (F-03); F-06 grant_seq/epoch continuity + replay
 (F-06); F-07 duplicate ACK returns original success. This is self-run only; round2 did not re-test these commits.
+Round2 follow-up (this commit): F-06 now requires subscription_authorized/subscription==1/membership/assignment/credit_epoch==1
+and grant_seq continuous from 1, cached same-grant same-args returns original CREDIT-OK without re-applying; wrong grant99/epoch99
+-> CREDIT-BAD. F-07 duplicate identical terminal ACK now ACK-OK with no ledger change (last_ack cache). credits probe passes.
