@@ -104,3 +104,10 @@ mismatch prints "commit witness conflict" and returns without serving. It
 also checks chosen.prefix_hash == SHA-256(data.bin) and commit_end ==
 visible_tail + 1. One driver run + restart recheck still passes (EMPTY).
 A missing/invalid slot is still skipped rather than halted.
+## After the ACK ledger model
+
+group/ack_ledger.mbt adds the docs/07 ADR-607 ACK ledger model:
+ack_floor / settled_floor / next_seq plus sparse acked and claimed sets.
+Out-of-order 43,41 leaves floor 41, next_seq 42; ack 42 advances to 43
+and next_seq 44; duplicate claim and ack without claim are rejected.
+Pure model only; not wired into brokerlet.

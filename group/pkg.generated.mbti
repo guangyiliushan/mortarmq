@@ -7,6 +7,16 @@ pub const SLIDING_WINDOW_BITS : Int32 = 256
 // Errors
 
 // Types and methods
+pub struct AckLedger {
+  // private fields
+}
+pub fn AckLedger::ack(Self, UInt64) -> Bool
+pub fn AckLedger::ack_floor(Self) -> UInt64
+pub fn AckLedger::claim(Self, UInt64) -> Bool
+pub fn AckLedger::new(UInt64) -> Self
+pub fn AckLedger::next_seq(Self) -> UInt64
+pub fn AckLedger::settled_floor(Self) -> UInt64
+
 pub struct SlidingBitmap {
   // private fields
 }
