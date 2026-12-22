@@ -115,6 +115,16 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         _ => false
       }
     }
+    let mut credit_ok = true
+    if head[4] == b'\x0F' {
+      credit_ok = match @protocol.decode_frame(full[:]) {
+        @protocol.Full(v) => match @protocol.parse_credit(v.body) {
+          @protocol.Credit(r) => if r.mode == 1U { state.credit.credit_add(r.count, r.bytes) } else { state.credit.credit_set(r.count, r.bytes) }
+          _ => false
+        }
+        _ => false
+      }
+    }
     let mut pull_deliver = false
     if head[4] == b'\x01' && connect_ok { has_connected = true }
     if head[4] == b'\x03' && pub_ok && has_connected {
@@ -187,7 +197,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     }
-    let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if pull_deliver { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x02' { if declare_ok { "DECLARE-OK\n" } else { "DECLARE-BAD\n" } } else if head[4] == b'\x04' { if sub_ok { "SUB-OK\n" } else { "SUB-BAD\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
+    let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if pull_deliver { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x02' { if declare_ok { "DECLARE-OK\n" } else { "DECLARE-BAD\n" } } else if head[4] == b'\x04' { if sub_ok { "SUB-OK\n" } else { "SUB-BAD\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x0F' { if credit_ok { "CREDIT-OK\n" } else { "CREDIT-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
     @io.Writer::write(tcp, reply) catch { _ => () }
     if head[4] == b'\x01' && !connect_ok { break }
   }

@@ -14,7 +14,7 @@ re-run yet; no component-owner signature. See self-run-evidence-index.md.
 - [x] one-connection sequence with DECLARE/SUB: driver 7/7 PASS
 - [x] data.bin v3 record batches (append; visible_tail restored), commit.0/1 128B witness (gen0 -> gen1 -> gen2), prefix_hash = SHA-256(data.bin)
 - [x] group_ledger.bin ACK ledger snapshot (ack_floor/settled_floor/version/claimed), claim before MSG, ACK after ledger ack
-- [x] metrics.txt: mortarmq_topic_messages_produced_total{topic="t"} 1, ...delivered_total{topic="t"} 1
+- [x] metrics.txt: mortarmq_topic_messages_produced_total{topic="t"} 1, ...delivered_total{topic="t"} 1- [x] CREDIT 0F parse/wire: driver 8/8 PASS; ACK settles, CREDIT credit_add restores free (self-run)
 - [x] current-build two independent dirs: e2-final-a/b 7/7 PASS + reconcile PASS
 - [x] must-red R1 admin /healthz 200 while admin-only driver times out; R2 early PUB_OK caught; R3 auto echo caught
 

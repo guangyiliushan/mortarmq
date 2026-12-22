@@ -177,3 +177,9 @@ SUB now sets state.credit = flow_control.CreditWindow::new(credit_count,
 credit_bytes) (zero window rejects SUB); PULL requires free_count > 0 and
 reserves (1,1) before claim; ACK settle moves the unit to returnable.
 Driver 7/7 PASS. Topic authorization and CREDIT frame still not wired.
+## After the CREDIT frame
+
+protocol/credit.mbt adds the 0F CREDIT decoder (8 tags: subscription,
+membership, assignment, grant_seq, credit_epoch, mode, count, bytes).
+brokerlet handles 0F: mode 1 -> credit_add, mode 0 -> credit_set; replies
+CREDIT-OK. Driver sequence now includes CREDIT after ACK: 8/8 PASS.
