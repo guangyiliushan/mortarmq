@@ -64,8 +64,8 @@ function subBody() {
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }
 
-function creditBody() {
-  const meta = Buffer.concat([fld(1, u16(1)), fld(3, u64(1)), fld(5, u64(1)), fld(7, u64(1)), fld(9, u64(1)), fld(11, Buffer.from([1])), fld(13, u32(1)), fld(15, u32(1))]);
+function creditBody(cc = 1, cb = 1) {
+  const meta = Buffer.concat([fld(1, u16(1)), fld(3, u64(1)), fld(5, u64(1)), fld(7, u64(1)), fld(9, u64(1)), fld(11, Buffer.from([1])), fld(13, u32(cc)), fld(15, u32(cb))]);
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }
 function frameWith(op, body) {
@@ -131,6 +131,7 @@ function runSeq(seq) {
             lastMsg = parseMsg(fr);
             pass = fr[4] === 0x0a && lastMsg.value.toString() === 'v' && lastMsg.key.toString() === 'k1';
             seq[idx + 1][0] = frameWith(0x05, ackBody(lastMsg.seq, lastMsg.delivery));
+            seq[idx + 2][0] = frameWith(0x0f, creditBody(1, fr.length));
             console.log('PASS msg seq=' + lastMsg.seq + ' delivery=' + lastMsg.delivery + ' message_id=' + lastMsg.messageId + ' key=' + lastMsg.key + ' value=' + lastMsg.value);
           } catch (e) { pass = false; console.log('FAIL MSG parse: ' + e.message); }
         } else {
