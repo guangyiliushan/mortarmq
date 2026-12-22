@@ -132,7 +132,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
               state.credit = @flow_control.CreditWindow::new(r.credit_count, r.credit_bytes)
               state.msg_topic = r.topic
               state.msg_incarnation = r.incarnation.to_owned()
-              state.msg_group = r.group.to_owned()
+              state.msg_group = @store_native.sha256(r.group[:])[:16].to_owned()
               state.msg_member = r.member_id
               true
             } else { false }

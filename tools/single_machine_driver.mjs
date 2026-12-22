@@ -44,9 +44,9 @@ function pullBody() {
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
 }
 
-function ackBody(dseq = 41, ddelivery = 9) {
-  const p = Buffer.concat([u64(5), Buffer.from('0123456789abcdef'), u16(0)]);
-  const g = Buffer.concat([Buffer.from('0123456789abcdef'), u64(1), u64(1), u64(1), u64(1)]);
+function ackBody(dseq = 41, ddelivery = 9, pRaw = null, gRaw = null) {
+  const p = pRaw ?? Buffer.concat([u64(5), Buffer.from('0123456789abcdef'), u16(0)]);
+  const g = gRaw ?? Buffer.concat([Buffer.from('0123456789abcdef'), u64(1), u64(1), u64(1), u64(1)]);
   const one = Buffer.concat([u16(1), u64(dseq), u64(ddelivery)]);
   const meta = Buffer.concat([fld(1, u16(1)), fld(3, p), fld(5, g), fld(7, Buffer.from([0])), fld(9, one), fld(11, u16(0))]);
   return Buffer.concat([uv(meta.length), meta, uv(0)]);
@@ -107,7 +107,7 @@ function parseMsg(fr) {
   const klen = f[13].readUInt32BE(0);
   const key = f[13].subarray(4, 4 + klen);
   const did = { seq: Number(d.readBigUInt64BE(0)), delivery: Number(d.readBigUInt64BE(8)) };
-  return { subscription: subs, seq: did.seq, delivery: did.delivery, messageId: msgId, key, value };
+  return { subscription: subs, seq: did.seq, delivery: did.delivery, messageId: msgId, key, value, pRaw: f[3], gRaw: f[5] };
 }
 function runSeq(seq) {
   return new Promise((resolve, reject) => {
@@ -130,7 +130,7 @@ function runSeq(seq) {
           try {
             lastMsg = parseMsg(fr);
             pass = fr[4] === 0x0a && lastMsg.value.toString() === 'v' && lastMsg.key.toString() === 'k1';
-            seq[idx + 1][0] = frameWith(0x05, ackBody(lastMsg.seq, lastMsg.delivery));
+            seq[idx + 1][0] = frameWith(0x05, ackBody(lastMsg.seq, lastMsg.delivery, lastMsg.pRaw, lastMsg.gRaw));
             seq[idx + 2][0] = frameWith(0x0f, creditBody(1, fr.length));
             console.log('PASS msg seq=' + lastMsg.seq + ' delivery=' + lastMsg.delivery + ' message_id=' + lastMsg.messageId + ' key=' + lastMsg.key + ' value=' + lastMsg.value);
           } catch (e) { pass = false; console.log('FAIL MSG parse: ' + e.message); }

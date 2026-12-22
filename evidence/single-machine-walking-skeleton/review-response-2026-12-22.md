@@ -58,3 +58,6 @@ Re-review still required; gate remains PARTIAL / not signed.
   (0x...0001 then 0x...0100 at 256, not zero). data.bin now 120B, MSG frame B=147.
 - Still NOT addressed from the Astra list: group name S vs 16-byte group instance I; PULL terminal OK/ERR;
   PULL max_bytes view checks; CREDIT subscription/grant_seq/epoch validation; persistence of attempt identity.
+- Astra P0 #4 follow-up (group instance): accepted SUB derives the 16-byte group_instance I as sha256(group S)[0:16]
+  (non-zero) instead of using S directly; driver ACK now echoes the P/G fields from the MSG (ackBody takes pRaw/gRaw),
+  not fixed constants. Group instance for group "0123456789abcdef" = 9f9f5111f7b27a781f1f1ddde5ebc2dd.
