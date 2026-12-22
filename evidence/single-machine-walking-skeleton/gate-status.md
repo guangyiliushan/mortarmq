@@ -11,13 +11,13 @@ re-run yet; no component-owner signature. See self-run-evidence-index.md.
 - [x] one-connection sequence CONNECT -> PUB -> PULL -> MSG -> ACK -> PULL -> EMPTY
 - [x] CONNECT/PUB/PULL/ACK/DECLARE/SUB meta field decoders wired
 - [x] token-file ACL (config/single-machine.tokens): good -> CONNECT-OK; bad -> CONNECT-BAD, dir before == after
-- [x] one-connection sequence with DECLARE/SUB: driver 7/7 PASS
+- [x] one-connection sequence with DECLARE/SUB/CREDIT: driver 8/8 PASS
 - [x] data.bin v3 record batches (append; visible_tail restored), commit.0/1 128B witness (gen0 -> gen1 -> gen2), prefix_hash = SHA-256(data.bin)
 - [x] group_ledger.bin ACK ledger snapshot (ack_floor/settled_floor/version/claimed), claim before MSG, ACK after ledger ack
 - [x] metrics.txt: mortarmq_topic_messages_produced_total{topic="t"} 1, ...delivered_total{topic="t"} 1
 - [x] CREDIT 0F parse/wire: driver 8/8 PASS; ACK settles, CREDIT credit_add restores free (self-run)
 - [x] topic authorization: DECLARE sets topic_declared; SUB requires it and sets subscription_authorized; PULL requires subscription_authorized; dual-window reserve/settle wired (self-run)
-- [x] current-build two independent dirs: e2-final-a/b 7/7 PASS + reconcile PASS
+- [x] current-build two independent dirs: e2-final2-a/b 8/8 PASS + reconcile PASS (docs/…/two-directory-run-current.md)
 - [x] must-red R1 admin /healthz 200 while admin-only driver times out; R2 early PUB_OK caught; R3 auto echo caught
 
 ## NOT done (still blocks calling this the gate)
