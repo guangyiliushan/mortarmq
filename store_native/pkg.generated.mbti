@@ -1,0 +1,61 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mortarmq/mainline/store_native"
+
+// Values
+pub const BATCH_HEADER_LEN : Int32 = 64
+
+pub const MAX_BATCH_BYTES : Int32 = 1048576
+
+pub const RECORD_FIXED_LEN : Int32 = 52
+
+pub fn crc32c(BytesView) -> UInt32
+
+pub fn decode_batch(BytesView) -> BatchResult
+
+pub fn encode_batch(BatchMeta, Array[RecordDraft]) -> Bytes
+
+// Errors
+
+// Types and methods
+pub enum BatchError {
+  BadLength
+  BadFormat
+  BadCodec
+  BadCount
+  BadCrc
+  BadRecord
+}
+
+pub(all) struct BatchMeta {
+  base_offset : UInt64
+  producer_epoch : UInt32
+  first_timestamp : UInt64
+  max_timestamp : UInt64
+  producer_id : UInt64
+  first_sequence : UInt64
+  leader_epoch : UInt64
+}
+
+pub enum BatchResult {
+  Batch(DecodedBatch)
+  BatchInvalid(BatchError)
+}
+
+pub(all) struct DecodedBatch {
+  meta : BatchMeta
+  records : Array[RecordDraft]
+}
+
+pub(all) struct RecordDraft {
+  message_id : Bytes
+  visible_time : UInt64
+  append_time : UInt64
+  producer_seq : UInt64
+  key : Bytes
+  headers : Bytes
+  value : Bytes
+}
+
+// Type aliases
+
+// Traits
