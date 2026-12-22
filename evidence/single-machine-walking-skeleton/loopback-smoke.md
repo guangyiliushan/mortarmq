@@ -183,3 +183,9 @@ protocol/credit.mbt adds the 0F CREDIT decoder (8 tags: subscription,
 membership, assignment, grant_seq, credit_epoch, mode, count, bytes).
 brokerlet handles 0F: mode 1 -> credit_add, mode 0 -> credit_set; replies
 CREDIT-OK. Driver sequence now includes CREDIT after ACK: 8/8 PASS.
+## After the topic authorization wiring
+
+DECLARE action1 sets state.topic_declared; SUB is accepted only when
+topic_declared (sets subscription_authorized); PULL also requires
+subscription_authorized. Driver 8/8 PASS. Role-based ACL on operations
+still not applied (token file role is checked only for CONNECT).
