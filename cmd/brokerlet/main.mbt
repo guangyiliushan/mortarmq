@@ -35,6 +35,15 @@ struct LoopState {
   mut pending_seq : UInt64
   mut pending_delivery : UInt64
   mut pending_bytes : UInt64
+  mut pending_sub : UInt
+  mut pending_topic : UInt
+  mut pending_incarnation : Bytes
+  mut pending_partition : UInt
+  mut pending_group : Bytes
+  mut pending_member : UInt
+  mut pending_membership : UInt
+  mut pending_assignment : UInt
+  mut pending_ownership : UInt
   mut fault_key : Bytes
   mut fault_value : Bytes
 }
@@ -83,10 +92,11 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     let mut pub_ok = true
     let mut pub_key : BytesView = b""[:]
     let mut pub_value : BytesView = b""[:]
+    let mut pub_headers : BytesView = b""[:]
     if head[4] == b'\x03' {
       pub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_pub(v.body) {
-          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; if has_connected && state.role_code == 2U { state.msg_topic = r.topic; state.msg_incarnation = r.incarnation.to_owned(); state.msg_partition = r.partition }; true }
+          @protocol.Pub(r) => { pub_key = r.key; pub_value = r.value; pub_headers = r.headers_raw; if has_connected && state.role_code == 2U { state.msg_topic = r.topic; state.msg_incarnation = r.incarnation.to_owned(); state.msg_partition = r.partition }; true }
           _ => false
         }
         _ => false
@@ -149,8 +159,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         @protocol.Full(v) => match @protocol.parse_ack(v.body) {
           @protocol.Ack(r) => {
             if r.item_count > 0U {
-              ack_seq = r.items[0].seq.to_uint64()
-              ack_delivery = r.items[0].delivery_id.to_uint64()
+              ack_seq = r.items[0].seq
+              ack_delivery = r.items[0].delivery_id
             }
             ack_sub = r.subscription
             ack_topic = r.topic
@@ -161,7 +171,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
             ack_membership = r.membership
             ack_assignment = r.assignment
             ack_ownership = r.ownership
-            true
+            r.mode == 0U && r.flags == 0U && r.item_count == 1U
           }
           _ => false
         }
@@ -180,7 +190,11 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     }
     let mut pull_deliver = false
     let mut msg_frame : Bytes = b""
-    if head[4] == b'\x01' && connect_ok { has_connected = true }
+    if head[4] == b'\x01' && connect_ok {
+      has_connected = true
+      state.subscription_authorized = false
+      state.credit = @flow_control.CreditWindow::new(0U, 0U)
+    }
     if head[4] == b'\x03' && pub_ok && has_connected && state.role_code == 2U {
       if state.fault_early_pub_ok {
         state.visible_tail = state.visible_tail + 1UL
@@ -190,14 +204,14 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         @fs.write_file(state.metrics_path, @telemetry.render_e2(state.publish_ok, state.ack_ok, state.visible_tail, state.visible_tail - state.acked, state.visible_tail - state.acked), sync=Full)
       } else {
       let new_tail = state.visible_tail + 1UL
-      let message_id = Bytes::makei(16, i => if i == 15 { new_tail.to_uint().to_byte() } else { b'\x00' })
+      let message_id = Bytes::makei(16, i => if i < 8 { b'\x00' } else { (new_tail >> ((15 - i) * 8)).to_uint().to_byte() })
       let record : @store_native.RecordDraft = {
         message_id,
         visible_time: 1UL,
         append_time: 1UL,
         producer_seq: new_tail,
         key: Bytes::makei(pub_key.length(), i => pub_key[i]),
-        headers: b"",
+        headers: Bytes::makei(pub_headers.length(), i => pub_headers[i]),
         value: Bytes::makei(pub_value.length(), i => pub_value[i]),
       }
       let meta : @store_native.BatchMeta = {
@@ -234,7 +248,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       @fs.write_file(state.last_key_path, Bytes::makei(pub_key.length(), i => pub_key[i]), sync=Full)
       @fs.write_file(state.last_value_path, Bytes::makei(pub_value.length(), i => pub_value[i]), sync=Full)
       }
-    } else if head[4] == b'\x0B' && pull_ok && has_connected && state.visible_tail > state.acked && state.subscription_authorized && state.credit.free_count() > 0U {
+    } else if head[4] == b'\x0B' && pull_ok && has_connected && state.pending_seq == 0UL && state.visible_tail > state.acked && state.subscription_authorized && state.credit.free_count() > 0U {
       let seq = state.ledger.next_seq()
       let mut rec_mid : Bytes = b""
       let mut rec_key : Bytes = b""
@@ -265,6 +279,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         rec_mid = Bytes::makei(16, i => if i == 15 { seq.to_uint().to_byte() } else { b'\x00' })
       }
       let rid = (full[6].to_uint() << 24) | (full[7].to_uint() << 16) | (full[8].to_uint() << 8) | full[9].to_uint()
+      let delivery_now = seq + state.claim_count
       let msgf : @protocol.MsgFields = {
         request_id: rid,
         subscription: 1U,
@@ -277,8 +292,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         assignment: 1U,
         ownership: 1U,
         seq,
-        delivery_id: seq,
-        attempt: 1U,
+        delivery_id: delivery_now,
+        attempt: (state.claim_count + 1UL).to_uint(),
         message_id: rec_mid,
         key: rec_key,
         headers: rec_headers,
@@ -291,14 +306,25 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         pull_deliver = true
         msg_frame = frame
         state.pending_seq = seq
-        state.pending_delivery = seq
+        state.pending_delivery = delivery_now
         state.pending_bytes = need_bytes.to_uint64()
+        state.pending_sub = 1U
+        state.pending_topic = state.msg_topic
+        state.pending_incarnation = state.msg_incarnation
+        state.pending_partition = state.msg_partition
+        state.pending_group = state.msg_group
+        state.pending_member = state.msg_member
+        state.pending_membership = 1U
+        state.pending_assignment = 1U
+        state.pending_ownership = 1U
         state.claim_count = state.claim_count + 1UL
         @fs.write_file(state.claim_path, state.claim_count.to_string(), sync=Full)
         @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     } else if head[4] == b'\x05' && ack_ok && has_connected {
-      if state.pending_seq == 0UL || ack_seq != state.pending_seq || ack_delivery != state.pending_delivery || ack_sub != 1U || ack_topic != state.msg_topic || ack_incarnation != state.msg_incarnation || ack_partition != state.msg_partition || ack_group != state.msg_group || ack_member != state.msg_member || ack_membership != 1U || ack_assignment != 1U || ack_ownership != 1U {
+      if !state.subscription_authorized {
+        ack_ok = false
+      } else if state.pending_seq == 0UL || ack_seq != state.pending_seq || ack_delivery != state.pending_delivery || ack_sub != state.pending_sub || ack_topic != state.pending_topic || ack_incarnation != state.pending_incarnation || ack_partition != state.pending_partition || ack_group != state.pending_group || ack_member != state.pending_member || ack_membership != state.pending_membership || ack_assignment != state.pending_assignment || ack_ownership != state.pending_ownership {
         ack_ok = false
       } else if state.ledger.ack(ack_seq) {
         ignore(state.credit.settle(1U, state.pending_bytes.to_uint()))
@@ -349,9 +375,10 @@ fn main {
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
-      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U, msg_topic: 0U, msg_incarnation: b"", msg_partition: 0U, msg_group: b"", msg_member: 0U, pending_seq: 0UL, pending_delivery: 0UL, pending_bytes: 0UL, fault_key: b"", fault_value: b"" }
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U), topic_declared: false, subscription_authorized: false, role_code: 0U, msg_topic: 0U, msg_incarnation: b"", msg_partition: 0U, msg_group: b"", msg_member: 0U, pending_seq: 0UL, pending_delivery: 0UL, pending_bytes: 0UL, pending_sub: 0U, pending_topic: 0U, pending_incarnation: b"", pending_partition: 0U, pending_group: b"", pending_member: 0U, pending_membership: 0U, pending_assignment: 0U, pending_ownership: 0U, fault_key: b"", fault_value: b"" }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
+    if @fs.exists(state.claim_path) { state.claim_count = parse_u64(@fs.read_file(state.claim_path).text()) }
     let token_path = if args.length() > 3 { args[3] } else { dir + "/tokens" }
     if @fs.exists(token_path) { state.token_data = @fs.read_file(token_path).binary() }
     let mut li = 1UL

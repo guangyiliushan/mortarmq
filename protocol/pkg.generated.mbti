@@ -45,8 +45,8 @@ pub enum AckError {
 }
 
 pub(all) struct AckItem {
-  seq : UInt32
-  delivery_id : UInt32
+  seq : UInt64
+  delivery_id : UInt64
 }
 
 pub(all) struct AckRequest {

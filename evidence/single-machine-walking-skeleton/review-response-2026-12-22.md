@@ -45,3 +45,16 @@ Re-review still required; gate remains PARTIAL / not signed.
   05 §6.2, fixes the timeout citation (03:109/01:201) and notes Fault.effect (03:100, 03:109).
   New sha256 35b6e7716292c17c47aec4e5a0a2995edc4718f40701e81cc8e665a873eb8d71 (3874 B), baseline 0cfe9c5;
   signoff.md updated to that baseline/sha.
+## Astra decision P0 follow-up (partial, 2026-12-22)
+
+- Session vs responsibility: pending identity is now a claim-time snapshot (pending_topic/incarnation/partition/group/member/
+  membership/assignment/ownership/sub); ACK compares against it (not current mutable fields), requires
+  subscription_authorized, and a repeated CONNECT clears subscription authority/credit.
+- ACK: seq/delivery_id decoded as full UInt64 (ack_be_u64, no 32-bit truncation); only mode=0, flags=0,
+  item_count=1 is accepted (PROGRESS/batch is ACK-BAD). High-bit seq and PROGRESS probes pass.
+- One outstanding: PULL requires pending_seq==0; second PULL before ACK is EMPTY. delivery_id = seq + claim_count,
+  attempt = claim_count+1 (claim_count reloaded from claim.txt); after restart the redelivered D is seq1/delivery2.
+- MSG: PUB headers (H incl. count byte) are preserved into the record and MSG; message_id is a 16-byte counter
+  (0x...0001 then 0x...0100 at 256, not zero). data.bin now 120B, MSG frame B=147.
+- Still NOT addressed from the Astra list: group name S vs 16-byte group instance I; PULL terminal OK/ERR;
+  PULL max_bytes view checks; CREDIT subscription/grant_seq/epoch validation; persistence of attempt identity.

@@ -3,8 +3,8 @@
 
 ///|
 pub(all) struct AckItem {
-  seq : UInt
-  delivery_id : UInt
+  seq : UInt64
+  delivery_id : UInt64
 }
 
 ///|
@@ -39,6 +39,13 @@ pub enum AckResult {
 }
 
 ///|
+fn ack_be_u64(d : BytesView) -> UInt64 {
+  let mut v = 0UL
+  let mut i = 0
+  while i < 8 { v = (v << 8) + d[i].to_uint().to_uint64(); i = i + 1 }
+  v
+}
+///|
 pub fn parse_ack(body : BytesView) -> AckResult {
   let (meta, value) = match parse_body(body) {
     Body(m, v) => (m, v)
@@ -66,7 +73,7 @@ pub fn parse_ack(body : BytesView) -> AckResult {
   let mut q = 2
   let mut ii = 0
   while ii < count.reinterpret_as_int() {
-    items_out.push({ seq: be_u64(items[q:q + 8]), delivery_id: be_u64(items[q + 8:q + 16]) })
+    items_out.push({ seq: ack_be_u64(items[q:q + 8]), delivery_id: ack_be_u64(items[q + 8:q + 16]) })
     q = q + 16
     ii = ii + 1
   }
