@@ -22,7 +22,7 @@ re-run yet; no component-owner signature. See self-run-evidence-index.md.
 
 - [ ] independent re-run by a non-author
 - [ ] component-owner sign-off (still PENDING)
-- [ ] topic authorization and dual-window enforcement (parsers only, no enforcement)
+- [ ] topic authorization not implemented; dual-window wired: SUB credit_count/bytes -> CreditWindow, PULL reserve 1/1 (free>0), ACK settle (self-run)
 - [ ] full durable Store guarantee (checkpoints/segments/etc. not complete; only record/witness slices)
 - [ ] full metric registry (only 2 business counters; no scrape/label validation)
 - [ ] remaining must-red from a real build (current three are script self-run only)

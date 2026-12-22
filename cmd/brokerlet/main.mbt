@@ -23,6 +23,7 @@ struct LoopState {
   mut ledger : @group.AckLedger
   mut token_data : Bytes
   fault_early_pub_ok : Bool
+  mut credit : @flow_control.CreditWindow
 }
 
 ///|
@@ -95,7 +96,10 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     if head[4] == b'\x04' {
       sub_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_sub(v.body) {
-          @protocol.Sub(_) => true
+          @protocol.Sub(r) => {
+            state.credit = @flow_control.CreditWindow::new(r.credit_count, r.credit_bytes)
+            r.credit_count > 0U && r.credit_bytes > 0U
+          }
           _ => false
         }
         _ => false
@@ -164,9 +168,9 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       @fs.write_file(state.last_key_path, Bytes::makei(pub_key.length(), i => pub_key[i]), sync=Full)
       @fs.write_file(state.last_value_path, Bytes::makei(pub_value.length(), i => pub_value[i]), sync=Full)
       }
-    } else if head[4] == b'\x0B' && pull_ok && has_connected && state.visible_tail > state.acked {
+    } else if head[4] == b'\x0B' && pull_ok && has_connected && state.visible_tail > state.acked && state.credit.free_count() > 0U {
       let seq = state.ledger.next_seq()
-      if state.ledger.claim(seq) {
+      if state.credit.reserve(1U, 1U) && state.ledger.claim(seq) {
         pull_deliver = true
         state.claim_count = state.claim_count + 1UL
         @fs.write_file(state.claim_path, state.claim_count.to_string(), sync=Full)
@@ -175,6 +179,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     } else if head[4] == b'\x05' && ack_ok && has_connected {
       let seq = state.ledger.next_seq()
       if state.ledger.ack(seq) {
+        ignore(state.credit.settle(1U, 1U))
         state.acked = state.ledger.ack_floor()
         state.ack_ok = state.ack_ok + 1UL
         @fs.write_file(state.acked_path, state.acked.to_string(), sync=Full)
@@ -213,7 +218,7 @@ fn main {
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
-      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early }
+      commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL), token_data: b"", fault_early_pub_ok: fault_early, credit: @flow_control.CreditWindow::new(0U, 0U) }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
     let token_path = if args.length() > 3 { args[3] } else { dir + "/tokens" }

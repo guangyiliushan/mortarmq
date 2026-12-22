@@ -171,3 +171,9 @@ tools/single_machine_red_auto_echo.mjs starts an in-process net server that
 answers the driver sequence with fixed OK lines (no Store/data.bin/witness).
 The driver PASSes 7/7; the server has no persistence, so it cannot fill the
 evidence -> CAUGHT. This is the last of the three must-red controls.
+## After the dual-credit-window wiring
+
+SUB now sets state.credit = flow_control.CreditWindow::new(credit_count,
+credit_bytes) (zero window rejects SUB); PULL requires free_count > 0 and
+reserves (1,1) before claim; ACK settle moves the unit to returnable.
+Driver 7/7 PASS. Topic authorization and CREDIT frame still not wired.
