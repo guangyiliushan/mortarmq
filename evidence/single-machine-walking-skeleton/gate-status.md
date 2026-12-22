@@ -3,8 +3,8 @@
 Date: 2026-12-21. Status: PARTIAL. Contract sign-off 3/3 SIGNED 2026-12-22 (signoff.md) — not the gate.
 2026-12-22: five P0 and two P1 from the independent review at c230db5 have fixes (cce7687, 6c6bde1) plus follow-up fixes (ACK identity fields; credit accounting on claimed redelivery; no state change on rejected SUB; PUB msg fields role-gated; R2 early-pub compat; contract-subset lease/persistence wording; Astra decision P0 partial: session snapshot, ACK 64-bit/mode gate, one-outstanding, headers/message_id) in the current head; 58 tests; re-review pending. Current review baseline: work/rebuild @ fed0da7; contract-subset.md sha256 35b6e7716292c17c47aec4e5a0a2995edc4718f40701e81cc8e665a873eb8d71 (signoff.md:3).
 
-All items below are self-run (same executor) unless stated. No independent
-re-run yet; component-owner sign-off 3/3 SIGNED 2026-12-22 (signoff-2026-12-22.md). See self-run-evidence-index.md.
+All items below are self-run (same executor) unless stated. Independent re-run 2026-12-22 at 1228e61: 失败 (6 P0/1 P1; later commits not re-reviewed);
+component-owner sign-off 3/3 SIGNED 2026-12-22 (signoff-2026-12-22.md). See self-run-evidence-index.md.
 
 ## Self-run evidence (not exit evidence)
 
@@ -24,7 +24,7 @@ re-run yet; component-owner sign-off 3/3 SIGNED 2026-12-22 (signoff-2026-12-22.m
 
 ## NOT done (still blocks calling this the gate)
 
-- [ ] independent re-run by a non-author
+- [x] independent re-run by a non-author: 2026-12-22 gpt-6.1-sol round2 at 1228e61 — 失败 (6 P0/1 P1)
 - [x] component-owner sign-off: SIGNED 2026-12-22 (signoff.md)
 
 - [ ] full durable Store guarantee (checkpoints/segments/etc. not complete; only record/witness slices)
