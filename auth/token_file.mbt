@@ -35,6 +35,7 @@ fn tf_hex_matches(field : BytesView, digest : Bytes) -> Bool {
 
 ///|
 pub fn is_authorized(data : BytesView, token : BytesView, tenant : BytesView, ns : BytesView) -> Bool {
+  if !valid_token_file(data) { return false }
   let digest = @store_native.sha256(token)
   let mut i = 0
   while i < data.length() {
@@ -64,4 +65,37 @@ pub fn is_authorized(data : BytesView, token : BytesView, tenant : BytesView, ns
     }
   }
   false
+}
+///|
+fn tf_fields(line : BytesView) -> Array[BytesView] {
+  let fields : Array[BytesView] = []
+  let mut fs = 0
+  let mut k = 0
+  while k <= line.length() {
+    if k == line.length() || line[k] == b'\t' { fields.push(line[fs:k]); fs = k + 1 }
+    k = k + 1
+  }
+  fields
+}
+
+///|
+pub fn valid_token_file(data : BytesView) -> Bool {
+  let digests : Array[BytesView] = []
+  let mut i = 0
+  while i < data.length() {
+    let start = i
+    while i < data.length() && data[i] != b'\n' { i = i + 1 }
+    let mut e = i
+    if e > start && data[e - 1] == b'\r' { e = e - 1 }
+    let line = data[start:e]
+    i = i + 1
+    if line.length() == 0 { continue }
+    let fields = tf_fields(line)
+    if fields.length() != 5 { return false }
+    if fields[0].length() != 64 || fields[1].length() == 0 || fields[2].length() == 0 || fields[3].length() == 0 { return false }
+    if !(tf_bytes_equal(fields[4], b"reader") || tf_bytes_equal(fields[4], b"writer")) { return false }
+    for d in digests { if tf_bytes_equal(d, fields[0]) { return false } }
+    digests.push(fields[0])
+  }
+  true
 }

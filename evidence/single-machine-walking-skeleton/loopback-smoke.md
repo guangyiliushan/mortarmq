@@ -142,4 +142,4 @@ for token "tok" (sha256 1a7674...). CONNECT now calls auth.is_authorized on
 the file bytes instead of a literal token compare. With the file: driver
 7/7 PASS. tools/single_machine_auth_negative.mjs sends token "bad" ->
 CONNECT-BAD; the state dir before and after is identical (commit.0/1 only).
-Duplicate digest, unknown role etc. validation is not implemented yet.
+valid_token_file rejects duplicate digest, unknown role, empty field and non-64 hex digest (tests added); is_authorized rejects the whole file when invalid.

@@ -4,6 +4,8 @@ package "mortarmq/mainline/auth"
 // Values
 pub fn is_authorized(BytesView, BytesView, BytesView, BytesView) -> Bool
 
+pub fn valid_token_file(BytesView) -> Bool
+
 // Errors
 
 // Types and methods
