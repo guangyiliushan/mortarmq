@@ -189,3 +189,10 @@ DECLARE action1 sets state.topic_declared; SUB is accepted only when
 topic_declared (sets subscription_authorized); PULL also requires
 subscription_authorized. Driver 8/8 PASS. Role-based ACL on operations
 still not applied (token file role is checked only for CONNECT).
+## After the metric registry expansion
+
+render_e2 now emits five lines: the two business counters plus
+mortarmq_partition_last_seq{topic="t",partition="0"} 1,
+mortarmq_partition_depth{topic="t",partition="0"} 0 and
+mortarmq_group_in_flight{topic="t",group="g"} 0 after a driver run.
+Still no scrape endpoint or label validation; other core metrics absent.

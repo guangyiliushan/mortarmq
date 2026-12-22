@@ -8,6 +8,8 @@ pub fn is_registered(String) -> Bool
 
 pub fn render_business(UInt64, UInt64) -> String
 
+pub fn render_e2(UInt64, UInt64, UInt64, UInt64, UInt64) -> String
+
 // Errors
 
 // Types and methods

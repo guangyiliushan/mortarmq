@@ -49,3 +49,10 @@ pub fn render_business(produced : UInt64, delivered : UInt64) -> String {
   "mortarmq_topic_messages_produced_total{topic=\"t\"} " + produced.to_string() + "\n" +
   "mortarmq_topic_messages_delivered_total{topic=\"t\"} " + delivered.to_string() + "\n"
 }
+///|
+pub fn render_e2(produced : UInt64, delivered : UInt64, last_seq : UInt64, depth : UInt64, inflight : UInt64) -> String {
+  render_business(produced, delivered) +
+  "mortarmq_partition_last_seq{topic=\"t\",partition=\"0\"} " + last_seq.to_string() + "\n" +
+  "mortarmq_partition_depth{topic=\"t\",partition=\"0\"} " + depth.to_string() + "\n" +
+  "mortarmq_group_in_flight{topic=\"t\",group=\"g\"} " + inflight.to_string() + "\n"
+}

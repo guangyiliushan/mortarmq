@@ -136,7 +136,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       if state.fault_early_pub_ok {
         state.visible_tail = state.visible_tail + 1UL
         state.publish_ok = state.publish_ok + 1UL
-        @fs.write_file(state.metrics_path, @telemetry.render_business(state.publish_ok, state.ack_ok), sync=Full)
+        @fs.write_file(state.metrics_path, @telemetry.render_e2(state.publish_ok, state.ack_ok, state.visible_tail, state.visible_tail - state.acked, state.visible_tail - state.acked), sync=Full)
       } else {
       let new_tail = state.visible_tail + 1UL
       let message_id = Bytes::makei(16, i => if i == 15 { new_tail.to_uint().to_byte() } else { b'\x00' })
@@ -179,7 +179,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       state.visible_tail = new_tail
       state.publish_ok = state.publish_ok + 1UL
       @fs.write_file(state.visible_path, "1", sync=Full)
-      @fs.write_file(state.metrics_path, @telemetry.render_business(state.publish_ok, state.ack_ok), sync=Full)
+      @fs.write_file(state.metrics_path, @telemetry.render_e2(state.publish_ok, state.ack_ok, state.visible_tail, state.visible_tail - state.acked, state.visible_tail - state.acked), sync=Full)
       @fs.write_file(state.last_key_path, Bytes::makei(pub_key.length(), i => pub_key[i]), sync=Full)
       @fs.write_file(state.last_value_path, Bytes::makei(pub_value.length(), i => pub_value[i]), sync=Full)
       }
@@ -198,7 +198,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         state.acked = state.ledger.ack_floor()
         state.ack_ok = state.ack_ok + 1UL
         @fs.write_file(state.acked_path, state.acked.to_string(), sync=Full)
-        @fs.write_file(state.metrics_path, @telemetry.render_business(state.publish_ok, state.ack_ok), sync=Full)
+        @fs.write_file(state.metrics_path, @telemetry.render_e2(state.publish_ok, state.ack_ok, state.visible_tail, state.visible_tail - state.acked, state.visible_tail - state.acked), sync=Full)
         @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     }
