@@ -8,13 +8,21 @@ pub const MAX_BATCH_BYTES : Int32 = 1048576
 
 pub const RECORD_FIXED_LEN : Int32 = 52
 
+pub const WITNESS_BYTES : Int32 = 128
+
 pub fn crc32c(BytesView) -> UInt32
 
 pub fn decode_batch(BytesView) -> BatchResult
 
 pub fn decode_batches(BytesView) -> BatchesResult
 
+pub fn decode_witness(BytesView) -> WitnessResult
+
 pub fn encode_batch(BatchMeta, Array[RecordDraft]) -> Bytes
+
+pub fn encode_witness(CommitWitness) -> Bytes
+
+pub fn witness_initial(Byte) -> CommitWitness
 
 // Errors
 
@@ -49,6 +57,18 @@ pub enum BatchesResult {
   BatchesInvalid(BatchError)
 }
 
+pub(all) struct CommitWitness {
+  slot : Byte
+  generation : UInt64
+  log_id : Bytes
+  commit_end : UInt64
+  applied_end : UInt64
+  visible_tail : UInt64
+  segment_generation : UInt64
+  end_byte : UInt64
+  prefix_hash : Bytes
+}
+
 pub(all) struct DecodedBatch {
   meta : BatchMeta
   records : Array[RecordDraft]
@@ -62,6 +82,20 @@ pub(all) struct RecordDraft {
   key : Bytes
   headers : Bytes
   value : Bytes
+}
+
+pub enum WitnessError {
+  BadLength
+  BadMagic
+  BadFormat
+  BadReserved
+  BadCrc
+  BadField
+}
+
+pub enum WitnessResult {
+  Witness(CommitWitness)
+  WitnessInvalid(WitnessError)
 }
 
 // Type aliases

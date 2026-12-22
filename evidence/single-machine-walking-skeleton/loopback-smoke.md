@@ -72,3 +72,11 @@ instead of overwriting. After two driver runs data.bin is 238 bytes (two
 ack_ok=2. Restart reads both batches to set visible_tail=2 and CONNECT + PULL
 returns EMPTY. Still no commit witness, group ledger or visibility rule beyond
 this file.
+## After the commit witness codec
+
+store_native/commit_witness.mbt adds the docs/05 §6.2 128-byte witness
+codec (magic MMQS, format 3, slot, generation, log_id, commit_end,
+applied_end, visible_tail, segment_generation, end_byte, prefix_hash,
+CRC32C) and the generation-0 initial value (commit_end/applied_end=1,
+prefix_hash=SHA-256 empty). Pure codec only: the two-slot rotation and
+write-before-apply wiring are not done yet.
