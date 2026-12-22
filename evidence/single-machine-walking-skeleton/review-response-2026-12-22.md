@@ -40,3 +40,8 @@ Re-review still required; gate remains PARTIAL / not signed.
 - R2 follow-up: after F-04 the early-pub-ok path produced an empty 0A MSG (no data record) so the driver was not 8/8.
   In the fault build only, state keeps fault_key/fault_value and PULL falls back to them when the record is absent;
   driver 8/8 returns, and single_machine_red_early_pub still reports timing witness CAUGHT (no data.bin).
+- Access-owner CONDITIONAL follow-up (A-03/A-04/A-05/A-06): store_api/contract-subset.md now lists the
+  INSTALL/ACTIVATE/RENEW/RELEASE success points (03:184), defines the persistence point via docs 06:26 and
+  05 §6.2, fixes the timeout citation (03:109/01:201) and notes Fault.effect (03:100, 03:109).
+  New sha256 35b6e7716292c17c47aec4e5a0a2995edc4718f40701e81cc8e665a873eb8d71 (3874 B), baseline 0cfe9c5;
+  signoff.md updated to that baseline/sha.

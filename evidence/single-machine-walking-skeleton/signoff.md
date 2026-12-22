@@ -1,6 +1,6 @@
 # Single-machine walking skeleton — sign-off sheet
 
-Baseline: work/rebuild @ 0b9bdde · contract-subset.md sha256 9ccbee008d7d66ec0d14c6bb9343af2f5993fdbbb821ffd75f83088cf8f4ff1e
+Baseline: work/rebuild @ 0cfe9c5 · contract-subset.md sha256 35b6e7716292c17c47aec4e5a0a2995edc4718f40701e81cc8e665a873eb8d71
 
 | Role | Field | Signer | State |
 |---|---|---|---|
