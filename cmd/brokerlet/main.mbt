@@ -217,6 +217,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       }
     }
     let mut pull_deliver = false
+    let mut pull_sent : UInt = 0U
+    let mut pull_sent_bytes : UInt = 0U
     let mut msg_frame : Bytes = b""
     if head[4] == b'\x01' && connect_ok {
       has_connected = true
@@ -332,6 +334,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
       let was_claimed = state.ledger.is_claimed(seq)
       if need_bytes <= pull_max_bytes && state.credit.reserve(1U, need_bytes) && (was_claimed || state.ledger.claim(seq)) {
         pull_deliver = true
+        pull_sent = 1U
+        pull_sent_bytes = need_bytes
         msg_frame = frame
         state.pending_seq = seq
         state.pending_delivery = delivery_now
@@ -375,6 +379,8 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if !pub_ok { "PUB-BAD\n" } else if state.role_code != 2U { "PUB-DENIED\n" } else { "PUB-OK\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if pull_deliver { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x02' { if declare_ok { "DECLARE-OK\n" } else { "DECLARE-BAD\n" } } else if head[4] == b'\x04' { if sub_ok { "SUB-OK\n" } else { "SUB-BAD\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x0F' { if credit_ok { "CREDIT-OK\n" } else { "CREDIT-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
     if pull_deliver {
       @io.Writer::write(tcp, msg_frame) catch { _ => () }
+      let rid_end = (full[6].to_uint() << 24) | (full[7].to_uint() << 16) | (full[8].to_uint() << 8) | full[9].to_uint()
+      @io.Writer::write(tcp, encode_pull_end(rid_end, pull_sent, pull_sent_bytes)) catch { _ => () }
     } else {
       @io.Writer::write(tcp, reply) catch { _ => () }
     }
@@ -505,4 +511,34 @@ fn parse_u64(s : String) -> UInt64 {
     }
   }
   v
+}
+///|
+fn encode_pull_end(req_id : UInt, sent : UInt, nbytes : UInt) -> Bytes {
+  let out : Array[Byte] = []
+  let total = 20U
+  out.push((total >> 24).to_byte())
+  out.push((total >> 16).to_byte())
+  out.push((total >> 8).to_byte())
+  out.push(total.to_byte())
+  out.push(0x09)
+  out.push(0)
+  out.push((req_id >> 24).to_byte())
+  out.push((req_id >> 16).to_byte())
+  out.push((req_id >> 8).to_byte())
+  out.push(req_id.to_byte())
+  out.push(0x0B)
+  out.push(0)
+  out.push(0)
+  out.push(0)
+  out.push(0)
+  out.push(8)
+  out.push((sent >> 24).to_byte())
+  out.push((sent >> 16).to_byte())
+  out.push((sent >> 8).to_byte())
+  out.push(sent.to_byte())
+  out.push((nbytes >> 24).to_byte())
+  out.push((nbytes >> 16).to_byte())
+  out.push((nbytes >> 8).to_byte())
+  out.push(nbytes.to_byte())
+  Bytes::from_array(out)
 }

@@ -81,3 +81,6 @@ and grant_seq continuous from 1, cached same-grant same-args returns original CR
 -> CREDIT-BAD. F-07 duplicate identical terminal ACK now ACK-OK with no ledger change (last_ack cache). credits probe passes.
 Round2 F-05 follow-up: PULL now also requires its G.group_instance to equal the current subscription's derived group_instance
 (state.msg_group = sha256(group S)[0:16]); driver computes the same hash for PULL G. Wrong-group PULL is not delivered.
+Round2 F-04 follow-up: after a delivering PULL's MSG frame the server now emits the PULL terminal OK frame
+(0x09, original_op=0x0B, status=0, result B(u32 sent, u32 bytes)); driver consumes/ignores the 0x09 frame between MSG and ACK.
+Probe sees extra terminal bytes after MSG; driver 8/8 stays.

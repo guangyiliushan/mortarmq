@@ -122,6 +122,12 @@ function runSeq(seq) {
     c.on('data', (d) => {
       buf = Buffer.concat([buf, d]);
       while (idx < seq.length) {
+        if (buf.length >= 4 && buf[4] === 0x09) {
+          const total9 = 4 + buf.readUInt32BE(0);
+          if (buf.length < total9) break;
+          buf = buf.subarray(total9);
+          continue;
+        }
         const want = seq[idx][1];
         let pass = false;
         if (want === 'MSG-FRAME') {
