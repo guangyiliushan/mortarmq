@@ -64,3 +64,15 @@ Re-review still required; gate remains PARTIAL / not signed.
 - Astra P0 #3 follow-up: PULL now captures max_bytes/subscription, rejects max_count=0 (PULL-BAD) and blocks delivery
   when the full MSG frame exceeds max_bytes (EMPTY); CREDIT requires subscription_authorized plus
   subscription=1/membership/assignment and positive grant_seq/credit_epoch (SUB-BAD then CREDIT now CREDIT-BAD).
+## Round2 independent re-verification response (baseline 1228e61 → after)
+
+Round2 (gpt-6.1-sol, 1228e61) verdict 失败: 6 P0 (F-01..F-06) + 1 P1 (F-07). Later commits (not in that round's scope):
+- 3402393: F-01 pending identity snapshot + subscription_authorized ACK gate + repeat CONNECT reset;
+  F-02 seq/delivery UInt64 + mode/flags/item_count gate; F-03 one-outstanding PULL; F-04 headers + 16-byte message_id.
+- 7da5a4f: F-04 group_instance = sha256(group S)[0:16].
+- fed0da7: F-05 PULL subscription/max_count/max_bytes checks; F-06 partial CREDIT identity/positive checks.
+- 90fa097: F-02 remaining UInt64 ACK identity fields (topic/member/membership/assignment/ownership) + test cu64 UInt64 helper.
+Self-run probes after these: high-bit seq/delivery/topic/member/membership/assignment/ownership -> ACK-BAD; PROGRESS -> ACK-BAD;
+cross-session ACK-BAD; duplicate PULL EMPTY; message_id 257 wide; headers echo; pullmax -> EMPTY; SUB-BAD then CREDIT-BAD.
+Still open from round2: PULL terminal OK/ERR; group responsibility/attempt ledger (F-03); F-06 grant_seq/epoch continuity + replay
+(F-06); F-07 duplicate ACK returns original success. This is self-run only; round2 did not re-test these commits.
