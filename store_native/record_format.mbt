@@ -41,6 +41,7 @@ pub enum BatchError {
   BadCount
   BadCrc
   BadRecord
+  BadOffset
 }
 
 ///|
@@ -226,4 +227,31 @@ pub fn decode_batch(data : BytesView) -> BatchResult {
     },
     records,
   })
+}
+///|
+pub enum BatchesResult {
+  Batches(Array[DecodedBatch])
+  BatchesInvalid(BatchError)
+}
+
+///|
+pub fn decode_batches(data : BytesView) -> BatchesResult {
+  let out : Array[DecodedBatch] = []
+  let mut o = 0
+  let mut expect = 0UL
+  while o < data.length() {
+    if o + BATCH_HEADER_LEN > data.length() { return BatchesInvalid(BadLength) }
+    let total = read_u32(data, o + 8).reinterpret_as_int()
+    if total < BATCH_HEADER_LEN || o + total > data.length() { return BatchesInvalid(BadLength) }
+    match decode_batch(data[o:o + total]) {
+      Batch(b) => {
+        if b.meta.base_offset != expect { return BatchesInvalid(BadOffset) }
+        out.push(b)
+        expect = expect + b.records.length().to_uint64()
+        o = o + total
+      }
+      BatchInvalid(e) => return BatchesInvalid(e)
+    }
+  }
+  Batches(out)
 }

@@ -74,3 +74,53 @@ test "record batch rejects a corrupted crc" {
     _ => fail("expected BadCrc")
   }
 }
+///|
+test "decode_batches reads two appended batches" {
+  let r1 : @store_native.RecordDraft = {
+    message_id: Bytes::makei(16, i => i.to_byte()),
+    visible_time: 10UL,
+    append_time: 10UL,
+    producer_seq: 1UL,
+    key: b"a",
+    headers: b"",
+    value: b"1",
+  }
+  let r2 : @store_native.RecordDraft = {
+    message_id: Bytes::makei(16, i => if i == 15 { b'\x01' } else { i.to_byte() }),
+    visible_time: 20UL,
+    append_time: 20UL,
+    producer_seq: 2UL,
+    key: b"b",
+    headers: b"",
+    value: b"2",
+  }
+  let m1 : @store_native.BatchMeta = {
+    base_offset: 0UL, producer_epoch: 1U, first_timestamp: 10UL, max_timestamp: 10UL,
+    producer_id: 7UL, first_sequence: 1UL, leader_epoch: 1UL,
+  }
+  let m2 : @store_native.BatchMeta = {
+    base_offset: 1UL, producer_epoch: 1U, first_timestamp: 20UL, max_timestamp: 20UL,
+    producer_id: 7UL, first_sequence: 2UL, leader_epoch: 1UL,
+  }
+  let both : Array[Byte] = []
+  for b in @store_native.encode_batch(m1, [r1]) { both.push(b) }
+  for b in @store_native.encode_batch(m2, [r2]) { both.push(b) }
+  match @store_native.decode_batches(Bytes::from_array(both)[:]) {
+    @store_native.Batches(bs) => {
+      assert_eq(bs.length(), 2)
+      assert_eq(bs[0].meta.base_offset, 0UL)
+      assert_eq(bs[1].meta.base_offset, 1UL)
+      assert_eq(bs[1].records[0].producer_seq, 2UL)
+    }
+    _ => fail("expected Batches")
+  }
+  let wrong : @store_native.BatchMeta = {
+    base_offset: 5UL, producer_epoch: 1U, first_timestamp: 20UL, max_timestamp: 20UL,
+    producer_id: 7UL, first_sequence: 2UL, leader_epoch: 1UL,
+  }
+  let bad = @store_native.encode_batch(wrong, [r2])
+  match @store_native.decode_batches(bad[:]) {
+    @store_native.BatchesInvalid(@store_native.BadOffset) => ()
+    _ => fail("expected BadOffset")
+  }
+}

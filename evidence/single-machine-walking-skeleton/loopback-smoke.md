@@ -64,3 +64,11 @@ and writes it to data.bin (sync=Full) before PUB-OK. Restart reads the record
 batch to set visible_tail; one connection then PULL gives EMPTY (acked.txt).
 Observed: data.bin 119 bytes, format 3, codec 0, count 1. This is one record
 batch file, not a durable Store: no append/commit witness, no group ledger.
+## After the appendable record batch file
+
+PUB now appends a second v3 record batch (base_offset = visible_tail) to data.bin
+instead of overwriting. After two driver runs data.bin is 238 bytes (two
+119-byte batches, base_offset 0 and 1), acked.txt=2, metrics publish_ok=2
+ack_ok=2. Restart reads both batches to set visible_tail=2 and CONNECT + PULL
+returns EMPTY. Still no commit witness, group ledger or visibility rule beyond
+this file.

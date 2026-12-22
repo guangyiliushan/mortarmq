@@ -12,6 +12,8 @@ pub fn crc32c(BytesView) -> UInt32
 
 pub fn decode_batch(BytesView) -> BatchResult
 
+pub fn decode_batches(BytesView) -> BatchesResult
+
 pub fn encode_batch(BatchMeta, Array[RecordDraft]) -> Bytes
 
 // Errors
@@ -24,6 +26,7 @@ pub enum BatchError {
   BadCount
   BadCrc
   BadRecord
+  BadOffset
 }
 
 pub(all) struct BatchMeta {
@@ -39,6 +42,11 @@ pub(all) struct BatchMeta {
 pub enum BatchResult {
   Batch(DecodedBatch)
   BatchInvalid(BatchError)
+}
+
+pub enum BatchesResult {
+  Batches(Array[DecodedBatch])
+  BatchesInvalid(BatchError)
 }
 
 pub(all) struct DecodedBatch {

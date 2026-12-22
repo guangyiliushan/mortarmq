@@ -117,7 +117,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         value: Bytes::makei(pub_value.length(), i => pub_value[i]),
       }
       let meta : @store_native.BatchMeta = {
-        base_offset: 0UL,
+        base_offset: state.visible_tail,
         producer_epoch: 1U,
         first_timestamp: 1UL,
         max_timestamp: 1UL,
@@ -125,7 +125,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         first_sequence: 1UL,
         leader_epoch: 1UL,
       }
-      @fs.write_file(state.data_path, @store_native.encode_batch(meta, [record]), sync=Full)
+      @fs.write_file(state.data_path, @store_native.encode_batch(meta, [record]), create_mode=OpenOrCreate, append=true, sync=Full)
       state.visible_tail = new_tail
       state.publish_ok = state.publish_ok + 1UL
       @fs.write_file(state.visible_path, "1", sync=Full)
@@ -138,7 +138,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     } else if head[4] == b'\x05' && ack_ok && has_connected {
       state.acked = state.acked + 1UL
       state.ack_ok = state.ack_ok + 1UL
-      @fs.write_file(state.acked_path, "1", sync=Full)
+      @fs.write_file(state.acked_path, state.acked.to_string(), sync=Full)
       @fs.write_file(state.metrics_path, "publish_ok=" + state.publish_ok.to_string() + " ack_ok=" + state.ack_ok.to_string() + "\n", sync=Full)
     }
     let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if state.visible_tail > state.acked { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x02' { if declare_ok { "DECLARE-OK\n" } else { "DECLARE-BAD\n" } } else if head[4] == b'\x04' { if sub_ok { "SUB-OK\n" } else { "SUB-BAD\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
@@ -159,10 +159,14 @@ fn main {
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
       last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin" }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
-    if read_flag(state.acked_path) { state.acked = 1UL }
+    if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
     if @fs.exists(state.data_path) {
-      match @store_native.decode_batch(@fs.read_file(state.data_path).binary()[:]) {
-        @store_native.Batch(dec) => { state.visible_tail = dec.records.length().to_uint64() }
+      match @store_native.decode_batches(@fs.read_file(state.data_path).binary()[:]) {
+        @store_native.Batches(bs) => {
+          let mut n = 0UL
+          for b in bs { n = n + b.records.length().to_uint64() }
+          state.visible_tail = n
+        }
         _ => ()
       }
     }
@@ -173,4 +177,15 @@ fn main {
       serve_session(tcp, state)
     }
   })
+}
+
+///|
+fn parse_u64(s : String) -> UInt64 {
+  let mut v = 0UL
+  for c in s {
+    if c >= '0' && c <= '9' {
+      v = v * 10UL + (c.to_int() - '0'.to_int()).to_uint64()
+    }
+  }
+  v
 }
