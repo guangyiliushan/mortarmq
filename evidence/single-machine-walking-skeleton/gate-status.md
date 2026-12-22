@@ -1,7 +1,7 @@
 # Single-machine walking skeleton — gate status
 
 Date: 2026-12-21. Status: PARTIAL. Not signed, not the gate.
-2026-12-22: five P0 and two P1 from the independent review at c230db5 have fixes (cce7687, 6c6bde1) plus follow-up fixes (credit accounting on claimed redelivery; no state change on rejected SUB; PUB msg fields role-gated) in the current head; 58 tests; re-review pending.
+2026-12-22: five P0 and two P1 from the independent review at c230db5 have fixes (cce7687, 6c6bde1) plus follow-up fixes (ACK identity fields; credit accounting on claimed redelivery; no state change on rejected SUB; PUB msg fields role-gated; R2 early-pub compat; contract-subset lease/persistence wording) in the current head; 58 tests; re-review pending. Current review baseline: work/rebuild @ 0d4d5ec; contract-subset.md sha256 35b6e7716292c17c47aec4e5a0a2995edc4718f40701e81cc8e665a873eb8d71 (signoff.md:3).
 
 All items below are self-run (same executor) unless stated. No independent
 re-run yet; no component-owner signature. See self-run-evidence-index.md.
