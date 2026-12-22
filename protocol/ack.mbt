@@ -10,14 +10,14 @@ pub(all) struct AckItem {
 ///|
 pub(all) struct AckRequest {
   subscription : UInt
-  topic : UInt
+  topic : UInt64
   incarnation : BytesView
   partition : UInt
   group_instance : BytesView
-  member_id : UInt
-  membership : UInt
-  assignment : UInt
-  ownership : UInt
+  member_id : UInt64
+  membership : UInt64
+  assignment : UInt64
+  ownership : UInt64
   mode : UInt
   item_count : UInt
   flags : UInt
@@ -42,7 +42,7 @@ pub enum AckResult {
 fn ack_be_u64(d : BytesView) -> UInt64 {
   let mut v = 0UL
   let mut i = 0
-  while i < 8 { v = (v << 8) + d[i].to_uint().to_uint64(); i = i + 1 }
+  while i < 8 { v = v * 256UL + d[i].to_uint().to_uint64(); i = i + 1 }
   v
 }
 ///|
@@ -81,14 +81,14 @@ pub fn parse_ack(body : BytesView) -> AckResult {
   let g = fs[2].data
   Ack({
     subscription: be_u16(fs[0].data),
-    topic: be_u64(p[0:8]),
+    topic: ack_be_u64(p[0:8]),
     incarnation: p[8:24],
     partition: be_u16(p[24:26]),
     group_instance: g[0:16],
-    member_id: be_u64(g[16:24]),
-    membership: be_u64(g[24:32]),
-    assignment: be_u64(g[32:40]),
-    ownership: be_u64(g[40:48]),
+    member_id: ack_be_u64(g[16:24]),
+    membership: ack_be_u64(g[24:32]),
+    assignment: ack_be_u64(g[32:40]),
+    ownership: ack_be_u64(g[40:48]),
     mode,
     item_count: count,
     flags,

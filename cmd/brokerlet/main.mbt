@@ -148,14 +148,14 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     let mut ack_seq : UInt64 = 0UL
     let mut ack_delivery : UInt64 = 0UL
     let mut ack_sub : UInt = 0U
-    let mut ack_topic : UInt = 0U
+    let mut ack_topic : UInt64 = 0UL
     let mut ack_incarnation : Bytes = b""
     let mut ack_partition : UInt = 0U
     let mut ack_group : Bytes = b""
-    let mut ack_member : UInt = 0U
-    let mut ack_membership : UInt = 0U
-    let mut ack_assignment : UInt = 0U
-    let mut ack_ownership : UInt = 0U
+    let mut ack_member : UInt64 = 0UL
+    let mut ack_membership : UInt64 = 0UL
+    let mut ack_assignment : UInt64 = 0UL
+    let mut ack_ownership : UInt64 = 0UL
     if head[4] == b'\x05' {
       ack_ok = match @protocol.decode_frame(full[:]) {
         @protocol.Full(v) => match @protocol.parse_ack(v.body) {
@@ -326,7 +326,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
     } else if head[4] == b'\x05' && ack_ok && has_connected {
       if !state.subscription_authorized {
         ack_ok = false
-      } else if state.pending_seq == 0UL || ack_seq != state.pending_seq || ack_delivery != state.pending_delivery || ack_sub != state.pending_sub || ack_topic != state.pending_topic || ack_incarnation != state.pending_incarnation || ack_partition != state.pending_partition || ack_group != state.pending_group || ack_member != state.pending_member || ack_membership != state.pending_membership || ack_assignment != state.pending_assignment || ack_ownership != state.pending_ownership {
+      } else if state.pending_seq == 0UL || ack_seq != state.pending_seq || ack_delivery != state.pending_delivery || ack_sub != state.pending_sub || ack_topic != state.pending_topic.to_uint64() || ack_incarnation != state.pending_incarnation || ack_partition != state.pending_partition || ack_group != state.pending_group || ack_member != state.pending_member.to_uint64() || ack_membership != state.pending_membership.to_uint64() || ack_assignment != state.pending_assignment.to_uint64() || ack_ownership != state.pending_ownership.to_uint64() {
         ack_ok = false
       } else if state.ledger.ack(ack_seq) {
         ignore(state.credit.settle(1U, state.pending_bytes.to_uint()))

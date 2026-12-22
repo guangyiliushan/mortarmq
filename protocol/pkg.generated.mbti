@@ -51,14 +51,14 @@ pub(all) struct AckItem {
 
 pub(all) struct AckRequest {
   subscription : UInt32
-  topic : UInt32
+  topic : UInt64
   incarnation : BytesView
   partition : UInt32
   group_instance : BytesView
-  member_id : UInt32
-  membership : UInt32
-  assignment : UInt32
-  ownership : UInt32
+  member_id : UInt64
+  membership : UInt64
+  assignment : UInt64
+  ownership : UInt64
   mode : UInt32
   item_count : UInt32
   flags : UInt32

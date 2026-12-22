@@ -1,7 +1,7 @@
 ///|
 fn pub_body() -> Bytes {
-  let p = cjoin([cu64(5U), b"0123456789abcdef", cu16(0U)])
-  let w = cjoin([cu64(9U), cu16(1U), cu64(1U)])
+  let p = cjoin([cu64(5UL), b"0123456789abcdef", cu16(0U)])
+  let w = cjoin([cu64(9UL), cu16(1U), cu64(1UL)])
   let k = cjoin([cu32(2U), b"k1"])
   let hs = b"\x00"
   let meta = cjoin([cfield(1U, p), cfield(3U, w), cfield(5U, k), cfield(7U, hs)])
@@ -27,8 +27,8 @@ test "PUB fields decode from the meta table" {
 
 ///|
 test "PUB rejects a broken header count slice" {
-  let p = cjoin([cu64(5U), b"0123456789abcdef", cu16(0U)])
-  let w = cjoin([cu64(9U), cu16(1U), cu64(1U)])
+  let p = cjoin([cu64(5UL), b"0123456789abcdef", cu16(0U)])
+  let w = cjoin([cu64(9UL), cu16(1U), cu64(1UL)])
   let k = cjoin([cu32(2U), b"k1"])
   let meta = cjoin([cfield(1U, p), cfield(3U, w), cfield(5U, k), cfield(7U, b"\x01")])
   let b = cjoin([@protocol.encode_uvar32(meta.length().reinterpret_as_uint()), meta, @protocol.encode_uvar32(0U)])

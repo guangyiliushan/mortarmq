@@ -1,6 +1,6 @@
 ///|
 fn pull_body() -> Bytes {
-  let g = cjoin([b"0123456789abcdef", cu64(1U), cu64(1U), cu64(1U), cu64(1U)])
+  let g = cjoin([b"0123456789abcdef", cu64(1UL), cu64(1UL), cu64(1UL), cu64(1UL)])
   let meta = cjoin([cfield(1U, cu16(1U)), cfield(3U, g), cfield(5U, cu32(1U)), cfield(7U, cu32(1024U)), cfield(9U, cu32(0U))])
   cjoin([@protocol.encode_uvar32(meta.length().reinterpret_as_uint()), meta, @protocol.encode_uvar32(0U)])
 }
@@ -19,7 +19,7 @@ test "PULL fields decode from the meta table" {
 
 ///|
 test "PULL rejects wait_ms above 5000" {
-  let g = cjoin([b"0123456789abcdef", cu64(1U), cu64(1U), cu64(1U), cu64(1U)])
+  let g = cjoin([b"0123456789abcdef", cu64(1UL), cu64(1UL), cu64(1UL), cu64(1UL)])
   let meta = cjoin([cfield(1U, cu16(1U)), cfield(3U, g), cfield(5U, cu32(1U)), cfield(7U, cu32(1024U)), cfield(9U, cu32(5001U))])
   let b = cjoin([@protocol.encode_uvar32(meta.length().reinterpret_as_uint()), meta, @protocol.encode_uvar32(0U)])
   match @protocol.parse_pull(b[:]) {

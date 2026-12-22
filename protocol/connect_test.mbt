@@ -8,7 +8,7 @@ fn cjoin(parts : Array[Bytes]) -> Bytes {
 ///|
 fn cu16(v : UInt) -> Bytes { Bytes::makei(2, i => (v >> ((1 - i) * 8)).to_byte()) }
 fn cu32(v : UInt) -> Bytes { Bytes::makei(4, i => (v >> ((3 - i) * 8)).to_byte()) }
-fn cu64(v : UInt) -> Bytes { Bytes::makei(8, i => (v >> ((7 - i) * 8)).to_byte()) }
+fn cu64(v : UInt64) -> Bytes { Bytes::makei(8, i => (v >> ((7 - i) * 8)).to_byte()) }
 
 ///|
 fn cfield(tag : UInt, data : Bytes) -> Bytes {
@@ -19,8 +19,8 @@ fn cfield(tag : UInt, data : Bytes) -> Bytes {
 fn connect_body() -> Bytes {
   let meta = cjoin([
     cfield(1U, b"\x01"),
-    cfield(3U, cu64(7U)),
-    cfield(5U, cu64(0U)),
+    cfield(3U, cu64(7UL)),
+    cfield(5U, cu64(0UL)),
     cfield(7U, cjoin([cu32(3U), b"tok"])),
     cfield(9U, cjoin([cu16(1U), b"a"])),
     cfield(11U, cjoin([cu16(1U), b"n"])),
