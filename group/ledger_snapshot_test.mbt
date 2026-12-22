@@ -8,6 +8,7 @@ test "ledger snapshot round trip restores floors and claims" {
       assert_eq(x.ack_floor(), 1UL)
       assert_eq(x.settled_floor(), 1UL)
       assert_eq(x.next_seq(), 2UL)
+      assert_eq(x.version(), 3UL)
       assert_eq(x.claim(2UL), false)
     }
     _ => fail("expected LedgerSnapshot")

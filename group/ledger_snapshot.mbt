@@ -36,6 +36,7 @@ pub fn encode_ledger_snapshot(l : AckLedger) -> Bytes {
   let out : Array[Byte] = []
   ls_push_u64(out, l.ack_floor())
   ls_push_u64(out, l.settled_floor())
+  ls_push_u64(out, l.version())
   let claimed = l.claimed_list()
   ls_push_u32(out, claimed.length().reinterpret_as_uint())
   for c in claimed { ls_push_u64(out, c) }
@@ -44,11 +45,12 @@ pub fn encode_ledger_snapshot(l : AckLedger) -> Bytes {
 
 ///|
 pub fn decode_ledger_snapshot(data : BytesView, start : UInt64) -> LedgerSnapshotResult {
-  if data.length() < 20 { return LedgerSnapshotInvalid }
+  if data.length() < 28 { return LedgerSnapshotInvalid }
   let af = ls_read_u64(data, 0)
   let sf = ls_read_u64(data, 8)
-  let n = ls_read_u32(data, 16).reinterpret_as_int()
-  if n < 0 || 20 + n * 8 != data.length() { return LedgerSnapshotInvalid }
+  let ver = ls_read_u64(data, 16)
+  let n = ls_read_u32(data, 24).reinterpret_as_int()
+  if n < 0 || 28 + n * 8 != data.length() { return LedgerSnapshotInvalid }
   let l = AckLedger::new(start)
   let mut i = start
   while i <= af {
@@ -59,8 +61,9 @@ pub fn decode_ledger_snapshot(data : BytesView, start : UInt64) -> LedgerSnapsho
   if l.ack_floor() != af || l.settled_floor() != sf { return LedgerSnapshotInvalid }
   let mut k = 0
   while k < n {
-    ignore(l.claim(ls_read_u64(data, 20 + k * 8)))
+    ignore(l.claim(ls_read_u64(data, 28 + k * 8)))
     k = k + 1
   }
+  l.set_version(ver)
   LedgerSnapshot(l)
 }

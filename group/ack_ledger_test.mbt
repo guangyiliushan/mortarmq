@@ -30,3 +30,14 @@ test "ack ledger rejects duplicate claim and ack without claim" {
   assert_eq(l.ack(1UL), false)
   assert_eq(l.ack_floor(), 1UL)
 }
+///|
+test "ack ledger version advances on claim and ack" {
+  let l = @group.AckLedger::new(1UL)
+  assert_eq(l.version(), 0UL)
+  assert_eq(l.claim(1UL), true)
+  assert_eq(l.version(), 1UL)
+  assert_eq(l.ack(1UL), true)
+  assert_eq(l.version(), 2UL)
+  assert_eq(l.claim(1UL), false)
+  assert_eq(l.version(), 2UL)
+}
