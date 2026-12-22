@@ -119,3 +119,11 @@ acks that seq and sets state.acked = ledger.ack_floor(). Startup replays
 acked 1..n (claim+ack) to rebuild the ledger. One driver + restart recheck
 still PASS, and a second driver after restart goes 2 -> 3 (acked.txt 2).
 Still no separate group ledger file or persistent claims.
+## After the group ledger snapshot file
+
+group/ledger_snapshot.mbt encodes ack_floor, settled_floor and the claimed
+list (20 B header + 8 B per claim). brokerlet writes group_ledger.bin on
+claim and ack; startup loads it (then replays acked 1..n). After one
+driver: 28 B, af 1, sf 1, n 1, claimed 1. After restart and a second
+driver: 36 B, af 2, sf 2, n 2. Still no committed group-log command
+index or per-claim version.

@@ -4,6 +4,10 @@ package "mortarmq/mainline/group"
 // Values
 pub const SLIDING_WINDOW_BITS : Int32 = 256
 
+pub fn decode_ledger_snapshot(BytesView, UInt64) -> LedgerSnapshotResult
+
+pub fn encode_ledger_snapshot(AckLedger) -> Bytes
+
 // Errors
 
 // Types and methods
@@ -12,10 +16,17 @@ pub struct AckLedger {
 }
 pub fn AckLedger::ack(Self, UInt64) -> Bool
 pub fn AckLedger::ack_floor(Self) -> UInt64
+pub fn AckLedger::acked_list(Self) -> Array[UInt64]
 pub fn AckLedger::claim(Self, UInt64) -> Bool
+pub fn AckLedger::claimed_list(Self) -> Array[UInt64]
 pub fn AckLedger::new(UInt64) -> Self
 pub fn AckLedger::next_seq(Self) -> UInt64
 pub fn AckLedger::settled_floor(Self) -> UInt64
+
+pub enum LedgerSnapshotResult {
+  LedgerSnapshot(AckLedger)
+  LedgerSnapshotInvalid
+}
 
 pub struct SlidingBitmap {
   // private fields

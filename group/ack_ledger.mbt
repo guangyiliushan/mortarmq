@@ -50,3 +50,8 @@ pub fn AckLedger::ack(self : AckLedger, seq : UInt64) -> Bool {
   if self.ack_floor > self.settled_floor { self.settled_floor = self.ack_floor }
   true
 }
+///|
+pub fn AckLedger::acked_list(self : AckLedger) -> Array[UInt64] { self.acked }
+
+///|
+pub fn AckLedger::claimed_list(self : AckLedger) -> Array[UInt64] { self.claimed }

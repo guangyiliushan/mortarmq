@@ -15,11 +15,12 @@ struct LoopState {
   last_key_path : String
   last_value_path : String
   data_path : String
+  group_ledger_path : String
   commit0_path : String
   commit1_path : String
   mut witness_generation : UInt64
   mut witness_slot : Byte
-  ledger : @group.AckLedger
+  mut ledger : @group.AckLedger
 }
 
 ///|
@@ -161,6 +162,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         pull_deliver = true
         state.claim_count = state.claim_count + 1UL
         @fs.write_file(state.claim_path, state.claim_count.to_string(), sync=Full)
+        @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     } else if head[4] == b'\x05' && ack_ok && has_connected {
       let seq = state.ledger.next_seq()
@@ -169,6 +171,7 @@ async fn serve_session(tcp : @socket.Tcp, state : LoopState) -> Unit {
         state.ack_ok = state.ack_ok + 1UL
         @fs.write_file(state.acked_path, state.acked.to_string(), sync=Full)
         @fs.write_file(state.metrics_path, "publish_ok=" + state.publish_ok.to_string() + " ack_ok=" + state.ack_ok.to_string() + "\n", sync=Full)
+        @fs.write_file(state.group_ledger_path, @group.encode_ledger_snapshot(state.ledger), sync=Full)
       }
     }
     let reply = if head[4] == b'\x01' { if connect_ok { "CONNECT-OK\n" } else { "CONNECT-BAD\n" } } else if !has_connected { "AUTH-REQUIRED\n" } else if head[4] == b'\x03' { if pub_ok { "PUB-OK\n" } else { "PUB-BAD\n" } } else if head[4] == b'\x0B' { if !pull_ok { "PULL-BAD\n" } else if pull_deliver { "MSG\n" } else { "EMPTY\n" } } else if head[4] == b'\x02' { if declare_ok { "DECLARE-OK\n" } else { "DECLARE-BAD\n" } } else if head[4] == b'\x04' { if sub_ok { "SUB-OK\n" } else { "SUB-BAD\n" } } else if head[4] == b'\x05' { if ack_ok { "ACK-OK\n" } else { "ACK-BAD\n" } } else if head[4] == b'\x07' { "PING-OK\n" } else { "BAD-FRAME\n" }
@@ -187,7 +190,7 @@ fn main {
     ignore(@fs.mkdir(dir, recursive=true, allow_exist=true))
     let state = LoopState::{ visible_tail: 0UL, acked: 0UL, publish_ok: 0UL, ack_ok: 0UL, claim_count: 0UL,
       visible_path: dir + "/visible.txt", acked_path: dir + "/acked.txt", metrics_path: dir + "/metrics.txt", claim_path: dir + "/claim.txt",
-      last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin",
+      last_key_path: dir + "/last_key.bin", last_value_path: dir + "/last_value.bin", data_path: dir + "/data.bin", group_ledger_path: dir + "/group_ledger.bin",
       commit0_path: dir + "/commit.0", commit1_path: dir + "/commit.1", witness_generation: 0UL, witness_slot: b'\x00', ledger: @group.AckLedger::new(1UL) }
     if read_flag(state.visible_path) { state.visible_tail = 1UL }
     if @fs.exists(state.acked_path) { state.acked = parse_u64(@fs.read_file(state.acked_path).text()) }
@@ -196,6 +199,12 @@ fn main {
       ignore(state.ledger.claim(li))
       ignore(state.ledger.ack(li))
       li = li + 1UL
+    }
+    if @fs.exists(state.group_ledger_path) {
+      match @group.decode_ledger_snapshot(@fs.read_file(state.group_ledger_path).binary()[:], 1UL) {
+        @group.LedgerSnapshot(l) => { state.ledger = l; state.acked = l.ack_floor() }
+        _ => ()
+      }
     }
     if @fs.exists(state.data_path) {
       match @store_native.decode_batches(@fs.read_file(state.data_path).binary()[:]) {
